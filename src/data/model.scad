@@ -65,15 +65,37 @@ module profile(points) {
     linear_extrude(panel_height) scale([scale_xy, scale_xy]) polygon(points);
 }
 
+// Folga por lado entre a ponta da divisória e a ranhura do conector.
+fit = min(max(0, connector_clearance), 0.3 * panel_thickness);
+// Comprimento da ponta que fica dentro do braço do conector (inclui margem).
+fit_reach = (connector_arm - socket_inset) * scale_xy + 0.4;
+
+// Ponta encaixada: perfil e pescoço até sair do braço, recuados `fit` em todo o contorno.
+module fitted_tip(reach) {
+    linear_extrude(panel_height) offset(delta = -fit) union() {
+        scale([scale_xy, scale_xy]) polygon(tip_profile);
+        translate([tip_depth * scale_xy - 0.08, -panel_thickness / 2])
+            square([reach + fit - tip_depth * scale_xy + 0.08, panel_thickness]);
+    }
+}
+
+// Pontas: 0 livre, 1 conector, 2 sapata de parede.
+function end_inset(kind) = kind == 2 ? wall_inset : kind == 1 ? socket_inset * scale_xy : 0;
+
 module panel_shape(length, connected_start, connected_end) {
-    begin = connected_start ? socket_inset * scale_xy : 0;
-    end = length - (connected_end ? socket_inset * scale_xy : 0);
+    begin = end_inset(connected_start);
+    end = length - end_inset(connected_end);
     tip = tip_depth * scale_xy;
-    first = max(begin, begin + tip - 0.08);
-    last = min(end, end - tip + 0.08);
+    reach = max(tip, min(fit_reach, (end - begin) / 2));
+    fitted_start = connected_start && fit > 0;
+    fitted_end = connected_end && fit > 0;
+    first = begin + (fitted_start ? reach : tip) - 0.08;
+    last = end - (fitted_end ? reach : tip) + 0.08;
     if (last > first) translate([first, 0, 0]) wall_body(last - first);
-    translate([begin, 0, 0]) profile(tip_profile);
-    translate([end, 0, 0]) rotate([0, 0, 180]) profile(tip_profile);
+    if (fitted_start) translate([begin, 0, 0]) fitted_tip(reach);
+    else translate([begin, 0, 0]) profile(tip_profile);
+    if (fitted_end) translate([end, 0, 0]) rotate([0, 0, 180]) fitted_tip(reach);
+    else translate([end, 0, 0]) rotate([0, 0, 180]) profile(tip_profile);
 }
 
 module engraving(label, x) {
@@ -92,33 +114,33 @@ module panel_model(row) {
     }
 }
 
-module clip_band(x, length, z, height) {
-    if (length > 0 && height > 0)
-        translate([x, 0, z]) wall(length, max(40, 4 * panel_thickness), height);
+// Janela de um segmento no plano XZ, extrudida através da espessura.
+// `left` e `right` são listas [x em z=0, x a meia altura, x em z=altura].
+// Fronteira do corte em x = corte + chevron(z): -reach a meia altura, +reach em baixo e em cima.
+function chevron(cut, reach, shift) = [cut + reach + shift, cut - reach + shift, cut + reach + shift];
+
+module piece_window(left, right) {
+    mid = panel_height / 2;
+    rotate([90, 0, 0]) linear_extrude(max(40, 4 * panel_thickness), center = true)
+        polygon([[left[0], -1], [left[0], 0], [left[1], mid], [left[2], panel_height], [left[2], panel_height + 1],
+                 [right[2], panel_height + 1], [right[2], panel_height], [right[1], mid], [right[0], 0], [right[0], -1]]);
 }
 
 module panel_piece(length, first_connected, last_connected, start, end, index, count, label) {
     if (count == 1) panel_model([0, 0, length, 0, length, first_connected, last_connected, label]);
     else {
+        // Emenda em chevron na vista lateral: o segmento seguinte entra com uma língua em cunha
+        // a meia altura e o anterior abraça-a por cima e por baixo. Todas as faces ficam a
+        // pelo menos 45°, por isso a emenda imprime sem suportes e trava nos dois sentidos em Z.
         first = index == 0;
         last = index == count - 1;
-        left = start + (first ? 0 : joint_length);
-        right = end - (last ? 0 : joint_length);
-        band = panel_height / 3;
         clearance = max(0.12, connector_clearance);
+        reach = min(joint_length, panel_height / 4);
         difference() {
             intersection() {
                 panel_shape(length, first_connected, last_connected);
-                union() {
-                    clip_band(left - (first ? 1 : 0), right - left + (first ? 1 : 0) + (last ? 1 : 0), 0, panel_height);
-                    if (!first)
-                        clip_band(start - joint_length, 2 * joint_length, band + clearance / 2, max(0.01, band - clearance));
-                    if (!last) {
-                        upper = 2 * band + clearance / 2;
-                        clip_band(end - joint_length, 2 * joint_length, 0, max(0.01, band - clearance / 2));
-                        clip_band(end - joint_length, 2 * joint_length, upper, max(0.01, panel_height - upper));
-                    }
-                }
+                piece_window(first ? [-1, -1, -1] : chevron(start, reach, clearance / 2),
+                             last ? [length + 1, length + 1, length + 1] : chevron(end, reach, -clearance / 2));
             }
             engraving(label, (start + end) / 2);
         }
@@ -128,6 +150,44 @@ module panel_piece(length, first_connected, last_connected, start, end, index, c
 module connector_model(row) {
     translate([row[0], row[1], 0]) rotate([0, 0, row[3]])
         profile(row[2] == "L" ? l_profile : row[2] == "T" ? t_profile : x_profile);
+}
+
+// Sapata de parede. Referencial local: parede em x = 0, divisória a sair em +x.
+module wall_spring_leaf(half) {
+    back = wall_inset - wall_plate;
+    sag = back + wall_preload;
+    radius = (half * half + sag * sag) / (2 * sag);
+    if (sag > wall_leaf) intersection() {
+        translate([radius - wall_preload, 0]) difference() {
+            circle(r = radius, $fa = 1, $fs = 0.3);
+            circle(r = radius - wall_leaf, $fa = 1, $fs = 0.3);
+        }
+        translate([-wall_preload - 1, -half]) square([back + wall_preload + 1.5, 2 * half]);
+    }
+}
+
+module wall_profile(half) {
+    tip = tip_depth * scale_xy;
+    boss_half = 3.1 * scale_xy + wall_boss_wall;
+    boss_start = wall_inset - wall_plate / 2;
+    boss_end = wall_inset + tip + wall_collar;
+    difference() {
+        union() {
+            translate([wall_inset - wall_plate, -half]) square([wall_plate, 2 * half]);
+            translate([boss_start, -boss_half]) offset(r = 0.6) offset(delta = -0.6)
+                square([boss_end - boss_start, 2 * boss_half]);
+            if (wall_spring) wall_spring_leaf(half);
+        }
+        // Cavidade com a forma nominal da ponta: a ponta encaixada recua `fit`, que fica como folga.
+        translate([wall_inset, 0]) union() {
+            scale([scale_xy, scale_xy]) polygon(tip_profile);
+            translate([tip - 0.08, -panel_thickness / 2]) square([boss_end, panel_thickness]);
+        }
+    }
+}
+
+module wall_model(row) {
+    translate([row[0], row[1], 0]) rotate([0, 0, row[2]]) linear_extrude(panel_height) wall_profile(row[3]);
 }
 
 module offset_model(row) {
@@ -155,6 +215,12 @@ module scene(mode) {
         color([0.10, 0.35, 0.27])
             if (flat) connector_model([(i % 8) * 30, -40 - floor(i / 8) * 30, c[2], c[3]]);
             else translate([0, 0, raised ? (i % 3 + 1) * 22 : 0]) connector_model(c);
+    }
+    if (len(walls)) for (i = [0 : len(walls) - 1]) {
+        w = walls[i];
+        color([0.10, 0.35, 0.27])
+            if (flat) translate([(i % 8) * 30, -130 - floor(i / 8) * 30, 0]) wall_model([0, 0, 0, w[3]]);
+            else translate([0, 0, raised ? (i % 3 + 1) * 22 : 0]) wall_model(w);
     }
     if (len(offsets)) for (i = [0 : len(offsets) - 1]) {
         a = offsets[i][0];

@@ -1,7 +1,7 @@
 import { createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { Analysis, Region } from "./geometry.ts";
-import { changeType, newCell, nodeNames, printers, structureNames, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
+import { changeType, newCell, nodeNames, printers, structureNames, wallMode, wallModes, type WallMode, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
 import type { PrintProject } from "./packing.ts";
 import { connectorNames, type ConnectorItem } from "./connectors.ts";
 import { aria, Field, Icon, measure } from "./ui.tsx";
@@ -18,7 +18,7 @@ const dimensions: [Dimension, string][] = [["width", "Largura (mm)"], ["depth", 
 const parameters: [ManufacturingNumber, string, number, number][] = [
   ["bedMargin", "Margem (mm)", 0, 0.1],
   ["panelThickness", "Espessura física (mm)", 0.5, 0.1],
-  ["connectorClearance", "Folga (mm)", 0, 0.05],
+  ["connectorClearance", "Folga de encaixe (mm)", 0, 0.05],
   ["connectorMergeDistance", "Consolidação T–T (mm)", 0, 0.1],
 ];
 
@@ -216,6 +216,12 @@ const structureNotes = {
   honeycomb: "Duas capas e uma rede hexagonal com células vazias no interior.",
 };
 
+const wallNotes: Record<WallMode, string> = {
+  spring: "Cada ponta encostada à parede encaixa numa sapata com base larga e lâmina flexível. A lâmina comprime cerca de 1 mm ao montar e mantém a grelha sob pressão entre as paredes.",
+  plate: "Cada ponta encostada à parede encaixa numa sapata de base larga e plana, rente à parede. Exige medidas internas exatas.",
+  none: "As pontas tocam a parede diretamente, sem peça de apoio.",
+};
+
 export function PrintEditor(props: {
   analysis: Analysis; project: PrintProject | undefined; preset: (printer: Printer) => void;
   update: (key: keyof Manufacturing, value: string | number, draft?: boolean) => void;
@@ -254,6 +260,14 @@ export function PrintEditor(props: {
         </Field>
       </div>
       <p class="note">{structureNotes[manufacturing().panelStructure]}</p>
+      <div class="form-grid">
+        <Field label="Pontas na parede da gaveta" full>
+          <select value={wallMode(manufacturing())} onChange={event => props.update("wallConnectors", event.currentTarget.value)}>
+            <For each={Object.entries(wallModes)}>{([value, label]) => <option value={value}>{label}</option>}</For>
+          </select>
+        </Field>
+      </div>
+      <p class="note">{wallNotes[wallMode(manufacturing())]}</p>
     </section>
   </div>;
 }

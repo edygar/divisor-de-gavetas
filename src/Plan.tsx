@@ -164,6 +164,10 @@ export default function Plan(props: {
               </Show>;
             }}</For>
           </g>}</Show>
+          <For each={props.analysis.wallConnectors}>{wall =>
+            <rect class="wall-shoe" aria-hidden="true" transform={`translate(${wall.x} ${wall.y}) rotate(${wall.rotation})`}
+              x="0.6" y={-wall.half} width="2.4" height={2 * wall.half} rx="0.6" />
+          }</For>
           <For each={props.analysis.cells}>{cell => <CellLabel cell={cell} />}</For>
           <g class="outer-dimension">
             <path d={`M0 -9V-21M0 -15H${width()}M${width()} -9V-21M-2 -13L2 -17M${width() - 2} -13L${width() + 2} -17`} />
