@@ -1,0 +1,147 @@
+{
+  "id": "root",
+  "type": "h",
+  "children": [
+    {
+      "id": "left-strip",
+      "type": "v",
+      "fixed": 80,
+      "children": [
+        {
+          "id": "left-top",
+          "type": "cell"
+        },
+        {
+          "id": "left-middle",
+          "type": "cell",
+          "fixed": 293
+        },
+        {
+          "id": "left-bottom",
+          "type": "cell",
+          "fixed": 0
+        }
+      ]
+    },
+    {
+      "id": "main-area",
+      "type": "v",
+      "children": [
+        {
+          "id": "top-row",
+          "type": "h",
+          "fixed": 62,
+          "children": [
+            {
+              "id": "top-empty",
+              "type": "cell"
+            },
+            {
+              "id": "table-knives",
+              "type": "cell",
+              "fixed": 240,
+              "label": "Facas de mesa"
+            }
+          ]
+        },
+        {
+          "id": "main-row",
+          "type": "h",
+          "children": [
+            {
+              "id": "dessert-area",
+              "type": "v",
+              "fixed": 200,
+              "children": [
+                {
+                  "id": "dessert-stack",
+                  "type": "v",
+                  "children": [
+                    {
+                      "id": "dessert-forks",
+                      "type": "cell",
+                      "label": "Garfos sobremesa"
+                    },
+                    {
+                      "id": "dessert-spoons",
+                      "type": "cell",
+                      "label": "Colheres sobremesa"
+                    },
+                    {
+                      "id": "dessert-knives",
+                      "type": "cell",
+                      "label": "Facas sobremesa"
+                    },
+                    {
+                      "id": "butter-spatula",
+                      "type": "cell",
+                      "label": "Espátula de manteiga"
+                    }
+                  ]
+                },
+                {
+                  "id": "small-spoons",
+                  "type": "h",
+                  "fixed": 140,
+                  "children": [
+                    {
+                      "id": "small-empty",
+                      "type": "cell"
+                    },
+                    {
+                      "id": "coffee-spoons",
+                      "type": "cell",
+                      "label": "Colheres de café"
+                    },
+                    {
+                      "id": "tea-spoons",
+                      "type": "cell",
+                      "label": "Colheres de chá"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "table-area",
+              "type": "v",
+              "fixed": 200,
+              "children": [
+                {
+                  "id": "table-forks",
+                  "type": "cell",
+                  "label": "Garfos de mesa"
+                },
+                {
+                  "id": "table-spoons",
+                  "type": "cell",
+                  "label": "Colheres de mesa"
+                },
+                {
+                  "id": "child-knives",
+                  "type": "cell",
+                  "label": "Facas infantis"
+                },
+                {
+                  "id": "child-forks",
+                  "type": "cell",
+                  "label": "Garfos infantis"
+                },
+                {
+                  "id": "child-spoons",
+                  "type": "cell",
+                  "label": "Colheres infantis"
+                },
+                {
+                  "id": "long-spoons",
+                  "type": "cell",
+                  "label": "Colheres alongadas"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
