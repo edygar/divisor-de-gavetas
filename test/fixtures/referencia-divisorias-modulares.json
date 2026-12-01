@@ -1,0 +1,7437 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "url": "https://editor-divisorias-modulares.edygar.chatgpt.site/",
+    "sitesVersion": 26,
+    "commit": "f1abfa6f8e061d56c850529c1d5e5531a1e72fb6"
+  },
+  "referenceProfiles": {
+    "unit": "mm",
+    "basePanelThickness": 2,
+    "tipDepth": 4.57,
+    "socketAxisInset": 3.1,
+    "plateEnd": [
+      [
+        4.4576,
+        -1.0486
+      ],
+      [
+        3.9815,
+        -1.2024
+      ],
+      [
+        3.5493,
+        -1.4742
+      ],
+      [
+        3.1624,
+        -1.8616
+      ],
+      [
+        2.4766,
+        -2.7707
+      ],
+      [
+        2.3013,
+        -2.9375
+      ],
+      [
+        2.1164,
+        -3.0447
+      ],
+      [
+        1.8236,
+        -3.0852
+      ],
+      [
+        1.5242,
+        -2.9962
+      ],
+      [
+        1.33,
+        -2.8813
+      ],
+      [
+        0.9781,
+        -2.5724
+      ],
+      [
+        0.6904,
+        -2.2104
+      ],
+      [
+        0.458,
+        -1.8085
+      ],
+      [
+        0.1246,
+        -0.9051
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0.1246,
+        0.9052
+      ],
+      [
+        0.458,
+        1.8086
+      ],
+      [
+        0.6904,
+        2.2104
+      ],
+      [
+        0.9781,
+        2.5724
+      ],
+      [
+        1.33,
+        2.8813
+      ],
+      [
+        1.5242,
+        2.9962
+      ],
+      [
+        1.8236,
+        3.0852
+      ],
+      [
+        2.0205,
+        3.074
+      ],
+      [
+        2.2101,
+        2.9991
+      ],
+      [
+        2.4766,
+        2.7707
+      ],
+      [
+        3.1624,
+        1.8616
+      ],
+      [
+        3.5493,
+        1.4742
+      ],
+      [
+        3.9815,
+        1.2024
+      ],
+      [
+        4.4576,
+        1.0486
+      ],
+      [
+        4.57,
+        1.038
+      ],
+      [
+        4.57,
+        -1.038
+      ]
+    ],
+    "L": [
+      [
+        -0.5748,
+        11.0769
+      ],
+      [
+        -1.1693,
+        10.9752
+      ],
+      [
+        -1.5194,
+        10.6907
+      ],
+      [
+        -1.7088,
+        10.2812
+      ],
+      [
+        -2.1207,
+        8.839
+      ],
+      [
+        -2.7366,
+        7.4713
+      ],
+      [
+        -3.5435,
+        6.2069
+      ],
+      [
+        -4.5246,
+        5.0722
+      ],
+      [
+        -5.0741,
+        4.5612
+      ],
+      [
+        -6.2768,
+        3.6648
+      ],
+      [
+        -7.5963,
+        2.9515
+      ],
+      [
+        -8.2913,
+        2.6684
+      ],
+      [
+        -9.9491,
+        2.1851
+      ],
+      [
+        -10.3053,
+        1.9083
+      ],
+      [
+        -10.5035,
+        1.5031
+      ],
+      [
+        -10.5293,
+        1.1225
+      ],
+      [
+        -6.8068,
+        1.248
+      ],
+      [
+        -6.158,
+        1.495
+      ],
+      [
+        -5.7719,
+        1.7862
+      ],
+      [
+        -4.6613,
+        3.1258
+      ],
+      [
+        -4.3408,
+        3.2754
+      ],
+      [
+        -3.8297,
+        3.1971
+      ],
+      [
+        -3.2232,
+        2.7382
+      ],
+      [
+        -2.8081,
+        2.1725
+      ],
+      [
+        -2.5106,
+        1.5306
+      ],
+      [
+        -2.2691,
+        0.5901
+      ],
+      [
+        -2.243,
+        -0.1082
+      ],
+      [
+        -2.3683,
+        -0.8297
+      ],
+      [
+        -2.6968,
+        -1.7206
+      ],
+      [
+        -2.9325,
+        -2.126
+      ],
+      [
+        -3.2232,
+        -2.4932
+      ],
+      [
+        -3.6984,
+        -2.8842
+      ],
+      [
+        -4.1023,
+        -3.0342
+      ],
+      [
+        -4.3072,
+        -3.0358
+      ],
+      [
+        -4.5081,
+        -2.9756
+      ],
+      [
+        -4.8047,
+        -2.7537
+      ],
+      [
+        -5.8096,
+        -1.5068
+      ],
+      [
+        -6.5403,
+        -1.0743
+      ],
+      [
+        -7.1642,
+        -0.9631
+      ],
+      [
+        -10.5293,
+        -0.8775
+      ],
+      [
+        -10.4275,
+        -1.472
+      ],
+      [
+        -10.143,
+        -1.8221
+      ],
+      [
+        -9.7336,
+        -2.0115
+      ],
+      [
+        -8.2936,
+        -2.4226
+      ],
+      [
+        -6.4089,
+        -3.2901
+      ],
+      [
+        -5.3173,
+        -3.6641
+      ],
+      [
+        -4.179,
+        -3.8537
+      ],
+      [
+        -1.9647,
+        -3.8509
+      ],
+      [
+        -0.7631,
+        -3.639
+      ],
+      [
+        0.3835,
+        -3.2217
+      ],
+      [
+        0.9252,
+        -2.9397
+      ],
+      [
+        1.9247,
+        -2.2398
+      ],
+      [
+        2.3749,
+        -1.8273
+      ],
+      [
+        3.1593,
+        -0.8925
+      ],
+      [
+        3.7693,
+        0.1642
+      ],
+      [
+        4.003,
+        0.7284
+      ],
+      [
+        4.3188,
+        1.907
+      ],
+      [
+        4.4252,
+        3.1225
+      ],
+      [
+        4.4014,
+        4.7267
+      ],
+      [
+        4.3301,
+        5.2997
+      ],
+      [
+        4.0473,
+        6.4185
+      ],
+      [
+        2.9702,
+        8.8412
+      ],
+      [
+        2.4878,
+        10.4968
+      ],
+      [
+        2.211,
+        10.8529
+      ],
+      [
+        1.8058,
+        11.0512
+      ],
+      [
+        1.4252,
+        11.0769
+      ],
+      [
+        1.5507,
+        7.3545
+      ],
+      [
+        1.7977,
+        6.7057
+      ],
+      [
+        2.0889,
+        6.3196
+      ],
+      [
+        3.1493,
+        5.4882
+      ],
+      [
+        3.5232,
+        5.0557
+      ],
+      [
+        3.5864,
+        4.8307
+      ],
+      [
+        3.5604,
+        4.5458
+      ],
+      [
+        3.2615,
+        4.0039
+      ],
+      [
+        2.7959,
+        3.567
+      ],
+      [
+        1.9583,
+        3.106
+      ],
+      [
+        1.134,
+        2.8589
+      ],
+      [
+        0.1945,
+        2.7907
+      ],
+      [
+        -0.527,
+        2.916
+      ],
+      [
+        -1.6249,
+        3.3558
+      ],
+      [
+        -2.1906,
+        3.7709
+      ],
+      [
+        -2.6777,
+        4.4455
+      ],
+      [
+        -2.7331,
+        4.8549
+      ],
+      [
+        -2.5781,
+        5.209
+      ],
+      [
+        -1.2041,
+        6.3572
+      ],
+      [
+        -0.7717,
+        7.0879
+      ],
+      [
+        -0.667,
+        7.5803
+      ],
+      [
+        -0.5748,
+        9.9815
+      ]
+    ],
+    "T": [
+      [
+        -1.2454,
+        -10.5731
+      ],
+      [
+        -0.6508,
+        -10.6748
+      ],
+      [
+        -0.7764,
+        -6.9524
+      ],
+      [
+        -1.0234,
+        -6.3036
+      ],
+      [
+        -1.3145,
+        -5.9175
+      ],
+      [
+        -2.375,
+        -5.0861
+      ],
+      [
+        -2.7489,
+        -4.6536
+      ],
+      [
+        -2.7863,
+        -4.1447
+      ],
+      [
+        -2.5278,
+        -3.6526
+      ],
+      [
+        -2.0883,
+        -3.2162
+      ],
+      [
+        -1.4939,
+        -2.8423
+      ],
+      [
+        -0.6031,
+        -2.5139
+      ],
+      [
+        0.3492,
+        -2.3797
+      ],
+      [
+        1.3014,
+        -2.5139
+      ],
+      [
+        2.1923,
+        -2.8423
+      ],
+      [
+        2.9649,
+        -3.3688
+      ],
+      [
+        3.3558,
+        -3.8439
+      ],
+      [
+        3.5138,
+        -4.3505
+      ],
+      [
+        3.3525,
+        -4.8069
+      ],
+      [
+        1.9784,
+        -5.9551
+      ],
+      [
+        1.546,
+        -6.6858
+      ],
+      [
+        1.4348,
+        -7.3098
+      ],
+      [
+        1.3492,
+        -10.6748
+      ],
+      [
+        1.9437,
+        -10.5731
+      ],
+      [
+        2.2937,
+        -10.2885
+      ],
+      [
+        2.4118,
+        -10.0947
+      ],
+      [
+        2.8942,
+        -8.4391
+      ],
+      [
+        3.9713,
+        -6.0163
+      ],
+      [
+        4.2541,
+        -4.8976
+      ],
+      [
+        4.3253,
+        -4.3246
+      ],
+      [
+        4.3492,
+        4.3068
+      ],
+      [
+        4.2541,
+        5.4568
+      ],
+      [
+        3.9713,
+        6.5756
+      ],
+      [
+        2.8942,
+        8.9984
+      ],
+      [
+        2.4118,
+        10.6539
+      ],
+      [
+        2.2937,
+        10.8478
+      ],
+      [
+        1.9437,
+        11.1323
+      ],
+      [
+        1.5042,
+        11.2341
+      ],
+      [
+        1.3492,
+        11.2341
+      ],
+      [
+        1.3492,
+        10.1386
+      ],
+      [
+        1.4404,
+        7.7467
+      ],
+      [
+        1.5326,
+        7.286
+      ],
+      [
+        1.7217,
+        6.8628
+      ],
+      [
+        2.0128,
+        6.4767
+      ],
+      [
+        3.2254,
+        5.5095
+      ],
+      [
+        3.4472,
+        5.2129
+      ],
+      [
+        3.5103,
+        4.9878
+      ],
+      [
+        3.3674,
+        4.4234
+      ],
+      [
+        2.7199,
+        3.7242
+      ],
+      [
+        2.1759,
+        3.3935
+      ],
+      [
+        1.3014,
+        3.0731
+      ],
+      [
+        0.5798,
+        2.9478
+      ],
+      [
+        -0.1184,
+        2.9739
+      ],
+      [
+        -1.059,
+        3.2154
+      ],
+      [
+        -1.7009,
+        3.5129
+      ],
+      [
+        -2.2666,
+        3.928
+      ],
+      [
+        -2.6575,
+        4.4032
+      ],
+      [
+        -2.8075,
+        4.8071
+      ],
+      [
+        -2.7489,
+        5.2129
+      ],
+      [
+        -2.375,
+        5.6454
+      ],
+      [
+        -1.2801,
+        6.5144
+      ],
+      [
+        -0.9551,
+        6.9881
+      ],
+      [
+        -0.7831,
+        7.4794
+      ],
+      [
+        -0.6508,
+        11.2341
+      ],
+      [
+        -1.0314,
+        11.2083
+      ],
+      [
+        -1.4366,
+        11.01
+      ],
+      [
+        -1.7135,
+        10.6539
+      ],
+      [
+        -2.1967,
+        8.9961
+      ],
+      [
+        -2.4799,
+        8.3011
+      ],
+      [
+        -3.1931,
+        6.9816
+      ],
+      [
+        -3.6195,
+        6.364
+      ],
+      [
+        -4.6006,
+        5.2294
+      ],
+      [
+        -5.7352,
+        4.2483
+      ],
+      [
+        -6.9996,
+        3.4414
+      ],
+      [
+        -8.3673,
+        2.8255
+      ],
+      [
+        -9.8096,
+        2.4136
+      ],
+      [
+        -10.219,
+        2.2242
+      ],
+      [
+        -10.5035,
+        1.8741
+      ],
+      [
+        -10.6053,
+        1.4347
+      ],
+      [
+        -10.6053,
+        1.2796
+      ],
+      [
+        -9.5098,
+        1.2796
+      ],
+      [
+        -7.1179,
+        1.3709
+      ],
+      [
+        -6.6572,
+        1.463
+      ],
+      [
+        -6.2341,
+        1.6522
+      ],
+      [
+        -5.8479,
+        1.9433
+      ],
+      [
+        -4.8807,
+        3.1558
+      ],
+      [
+        -4.4169,
+        3.4325
+      ],
+      [
+        -4.0751,
+        3.4151
+      ],
+      [
+        -3.7409,
+        3.2662
+      ],
+      [
+        -3.1466,
+        2.7171
+      ],
+      [
+        -2.7728,
+        2.1227
+      ],
+      [
+        -2.4443,
+        1.2318
+      ],
+      [
+        -2.319,
+        0.5103
+      ],
+      [
+        -2.3451,
+        -0.188
+      ],
+      [
+        -2.5866,
+        -1.1285
+      ],
+      [
+        -2.8841,
+        -1.7704
+      ],
+      [
+        -3.2992,
+        -2.3361
+      ],
+      [
+        -3.7744,
+        -2.727
+      ],
+      [
+        -4.1783,
+        -2.8771
+      ],
+      [
+        -4.5841,
+        -2.8184
+      ],
+      [
+        -5.0166,
+        -2.4445
+      ],
+      [
+        -5.8856,
+        -1.3496
+      ],
+      [
+        -6.3593,
+        -1.0246
+      ],
+      [
+        -6.8506,
+        -0.8526
+      ],
+      [
+        -10.6053,
+        -0.7204
+      ],
+      [
+        -10.5795,
+        -1.101
+      ],
+      [
+        -10.3813,
+        -1.5062
+      ],
+      [
+        -10.0251,
+        -1.783
+      ],
+      [
+        -8.3673,
+        -2.2663
+      ],
+      [
+        -7.6723,
+        -2.5494
+      ],
+      [
+        -6.3528,
+        -3.2627
+      ],
+      [
+        -5.1501,
+        -4.159
+      ],
+      [
+        -4.6006,
+        -4.6701
+      ],
+      [
+        -3.6195,
+        -5.8048
+      ],
+      [
+        -2.8126,
+        -7.0692
+      ],
+      [
+        -2.1967,
+        -8.4368
+      ],
+      [
+        -1.7848,
+        -9.8791
+      ],
+      [
+        -1.5954,
+        -10.2885
+      ]
+    ],
+    "X": [
+      [
+        -1.5945,
+        -10.8527
+      ],
+      [
+        -1,
+        -10.9545
+      ],
+      [
+        -1,
+        -8.8325
+      ],
+      [
+        -1.0607,
+        -7.472
+      ],
+      [
+        -1.1478,
+        -7.0186
+      ],
+      [
+        -1.3269,
+        -6.6003
+      ],
+      [
+        -1.6029,
+        -6.218
+      ],
+      [
+        -2.86,
+        -5.2026
+      ],
+      [
+        -3.0511,
+        -4.9547
+      ],
+      [
+        -3.1256,
+        -4.6996
+      ],
+      [
+        -3.0059,
+        -4.1765
+      ],
+      [
+        -2.4729,
+        -3.5601
+      ],
+      [
+        -1.8317,
+        -3.153
+      ],
+      [
+        -0.92,
+        -2.8148
+      ],
+      [
+        -0.2225,
+        -2.6976
+      ],
+      [
+        0.4515,
+        -2.7218
+      ],
+      [
+        1.3864,
+        -2.9609
+      ],
+      [
+        2.1477,
+        -3.3284
+      ],
+      [
+        2.7053,
+        -3.7751
+      ],
+      [
+        3.0059,
+        -4.1765
+      ],
+      [
+        3.1266,
+        -4.568
+      ],
+      [
+        3.0511,
+        -4.9547
+      ],
+      [
+        2.7828,
+        -5.2752
+      ],
+      [
+        1.6029,
+        -6.218
+      ],
+      [
+        1.3269,
+        -6.6003
+      ],
+      [
+        1.0931,
+        -7.241
+      ],
+      [
+        1,
+        -8.8325
+      ],
+      [
+        1,
+        -10.9545
+      ],
+      [
+        1.3806,
+        -10.9287
+      ],
+      [
+        1.7858,
+        -10.7304
+      ],
+      [
+        2.0627,
+        -10.3743
+      ],
+      [
+        2.3276,
+        -9.3821
+      ],
+      [
+        2.8917,
+        -7.885
+      ],
+      [
+        3.6794,
+        -6.4927
+      ],
+      [
+        4.6722,
+        -5.2382
+      ],
+      [
+        5.8463,
+        -4.1516
+      ],
+      [
+        7.1736,
+        -3.2586
+      ],
+      [
+        8.6226,
+        -2.5807
+      ],
+      [
+        10.1587,
+        -2.134
+      ],
+      [
+        10.5682,
+        -1.9446
+      ],
+      [
+        10.8527,
+        -1.5945
+      ],
+      [
+        10.9545,
+        -1.155
+      ],
+      [
+        10.9545,
+        -1
+      ],
+      [
+        8.8325,
+        -1
+      ],
+      [
+        7.472,
+        -1.0607
+      ],
+      [
+        7.0186,
+        -1.1478
+      ],
+      [
+        6.6003,
+        -1.3269
+      ],
+      [
+        6.218,
+        -1.6029
+      ],
+      [
+        5.2026,
+        -2.86
+      ],
+      [
+        4.9547,
+        -3.0511
+      ],
+      [
+        4.6996,
+        -3.1256
+      ],
+      [
+        4.1765,
+        -3.0059
+      ],
+      [
+        3.5601,
+        -2.4729
+      ],
+      [
+        3.153,
+        -1.8317
+      ],
+      [
+        2.8148,
+        -0.92
+      ],
+      [
+        2.6976,
+        -0.2225
+      ],
+      [
+        2.7218,
+        0.4515
+      ],
+      [
+        2.9609,
+        1.3864
+      ],
+      [
+        3.3284,
+        2.1477
+      ],
+      [
+        3.7751,
+        2.7053
+      ],
+      [
+        4.1765,
+        3.0059
+      ],
+      [
+        4.568,
+        3.1266
+      ],
+      [
+        4.9547,
+        3.0511
+      ],
+      [
+        5.2751,
+        2.7828
+      ],
+      [
+        6.218,
+        1.6029
+      ],
+      [
+        6.6003,
+        1.3269
+      ],
+      [
+        7.241,
+        1.0931
+      ],
+      [
+        8.8325,
+        1
+      ],
+      [
+        10.9545,
+        1
+      ],
+      [
+        10.9287,
+        1.3806
+      ],
+      [
+        10.7304,
+        1.7858
+      ],
+      [
+        10.3743,
+        2.0627
+      ],
+      [
+        9.382,
+        2.3276
+      ],
+      [
+        7.885,
+        2.8917
+      ],
+      [
+        6.4927,
+        3.6794
+      ],
+      [
+        5.2382,
+        4.6722
+      ],
+      [
+        4.1516,
+        5.8463
+      ],
+      [
+        3.2586,
+        7.1736
+      ],
+      [
+        2.5807,
+        8.6226
+      ],
+      [
+        2.134,
+        10.1587
+      ],
+      [
+        1.9446,
+        10.5682
+      ],
+      [
+        1.5945,
+        10.8527
+      ],
+      [
+        1.155,
+        10.9545
+      ],
+      [
+        1,
+        10.9545
+      ],
+      [
+        1,
+        8.8325
+      ],
+      [
+        1.0607,
+        7.472
+      ],
+      [
+        1.1478,
+        7.0186
+      ],
+      [
+        1.3269,
+        6.6003
+      ],
+      [
+        1.6029,
+        6.218
+      ],
+      [
+        2.86,
+        5.2026
+      ],
+      [
+        3.0511,
+        4.9547
+      ],
+      [
+        3.1256,
+        4.6996
+      ],
+      [
+        3.0059,
+        4.1765
+      ],
+      [
+        2.4729,
+        3.56
+      ],
+      [
+        1.8317,
+        3.153
+      ],
+      [
+        0.92,
+        2.8148
+      ],
+      [
+        0.2225,
+        2.6976
+      ],
+      [
+        -0.4515,
+        2.7219
+      ],
+      [
+        -1.3864,
+        2.9609
+      ],
+      [
+        -2.1477,
+        3.3284
+      ],
+      [
+        -2.7053,
+        3.7751
+      ],
+      [
+        -3.0059,
+        4.1765
+      ],
+      [
+        -3.1266,
+        4.568
+      ],
+      [
+        -3.0511,
+        4.9547
+      ],
+      [
+        -2.7828,
+        5.2752
+      ],
+      [
+        -1.6029,
+        6.218
+      ],
+      [
+        -1.3269,
+        6.6003
+      ],
+      [
+        -1.0931,
+        7.241
+      ],
+      [
+        -1,
+        8.8325
+      ],
+      [
+        -1,
+        10.9545
+      ],
+      [
+        -1.3806,
+        10.9287
+      ],
+      [
+        -1.7858,
+        10.7304
+      ],
+      [
+        -2.0627,
+        10.3743
+      ],
+      [
+        -2.3276,
+        9.3821
+      ],
+      [
+        -2.8917,
+        7.885
+      ],
+      [
+        -3.6794,
+        6.4927
+      ],
+      [
+        -4.6722,
+        5.2382
+      ],
+      [
+        -5.8463,
+        4.1516
+      ],
+      [
+        -7.1736,
+        3.2586
+      ],
+      [
+        -8.6226,
+        2.5807
+      ],
+      [
+        -10.1588,
+        2.134
+      ],
+      [
+        -10.5682,
+        1.9446
+      ],
+      [
+        -10.8527,
+        1.5945
+      ],
+      [
+        -10.9544,
+        1.155
+      ],
+      [
+        -10.9544,
+        1
+      ],
+      [
+        -8.8325,
+        1
+      ],
+      [
+        -7.472,
+        1.0607
+      ],
+      [
+        -7.0186,
+        1.1478
+      ],
+      [
+        -6.6003,
+        1.3269
+      ],
+      [
+        -6.218,
+        1.6029
+      ],
+      [
+        -5.2026,
+        2.86
+      ],
+      [
+        -4.9547,
+        3.0511
+      ],
+      [
+        -4.6996,
+        3.1256
+      ],
+      [
+        -4.1765,
+        3.0059
+      ],
+      [
+        -3.5601,
+        2.473
+      ],
+      [
+        -3.153,
+        1.8317
+      ],
+      [
+        -2.8148,
+        0.92
+      ],
+      [
+        -2.6976,
+        0.2225
+      ],
+      [
+        -2.7218,
+        -0.4515
+      ],
+      [
+        -2.9609,
+        -1.3864
+      ],
+      [
+        -3.3284,
+        -2.1477
+      ],
+      [
+        -3.7751,
+        -2.7053
+      ],
+      [
+        -4.1765,
+        -3.0059
+      ],
+      [
+        -4.5681,
+        -3.1266
+      ],
+      [
+        -4.9547,
+        -3.0511
+      ],
+      [
+        -5.2751,
+        -2.7828
+      ],
+      [
+        -6.218,
+        -1.6029
+      ],
+      [
+        -6.6003,
+        -1.3269
+      ],
+      [
+        -7.241,
+        -1.0931
+      ],
+      [
+        -8.8325,
+        -1
+      ],
+      [
+        -10.9544,
+        -1
+      ],
+      [
+        -10.9287,
+        -1.3806
+      ],
+      [
+        -10.7304,
+        -1.7858
+      ],
+      [
+        -10.3743,
+        -2.0627
+      ],
+      [
+        -9.382,
+        -2.3276
+      ],
+      [
+        -7.885,
+        -2.8917
+      ],
+      [
+        -6.4927,
+        -3.6794
+      ],
+      [
+        -5.2382,
+        -4.6722
+      ],
+      [
+        -4.1516,
+        -5.8463
+      ],
+      [
+        -3.2586,
+        -7.1736
+      ],
+      [
+        -2.5807,
+        -8.6226
+      ],
+      [
+        -2.134,
+        -10.1587
+      ],
+      [
+        -1.9446,
+        -10.5682
+      ]
+    ]
+  },
+  "printerProjectSettings": {
+    "a1-mini": {
+      "from": "project",
+      "name": "project_settings",
+      "printer_model": "Bambu Lab A1 mini",
+      "printer_settings_id": "Bambu Lab A1 mini 0.4 nozzle",
+      "nozzle_diameter": [
+        "0.4"
+      ],
+      "print_settings_id": "0.20mm Standard @BBL A1M",
+      "default_print_profile": "0.20mm Standard @BBL A1M",
+      "print_compatible_printers": [
+        "Bambu Lab A1 mini 0.4 nozzle"
+      ],
+      "filament_settings_id": [
+        "Bambu PLA Basic @BBL A1M"
+      ],
+      "default_filament_profile": [
+        "Bambu PLA Basic @BBL A1M"
+      ],
+      "filament_type": [
+        "PLA"
+      ],
+      "filament_colour": [
+        "#FFFFFF"
+      ],
+      "filament_colour_type": [
+        "1"
+      ],
+      "filament_vendor": [
+        "Bambu Lab"
+      ],
+      "filament_density": [
+        "1.24"
+      ],
+      "filament_diameter": [
+        "1.75"
+      ],
+      "filament_ids": [
+        "GFA00"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "enable_support": "1",
+      "support_type": "normal(auto)",
+      "support_on_build_plate_only": "1",
+      "support_threshold_angle": "30",
+      "different_settings_to_system": [
+        "enable_support;support_on_build_plate_only;support_threshold_angle;support_type",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "a1": {
+      "from": "project",
+      "name": "project_settings",
+      "printer_model": "Bambu Lab A1",
+      "printer_settings_id": "Bambu Lab A1 0.4 nozzle",
+      "nozzle_diameter": [
+        "0.4"
+      ],
+      "print_settings_id": "0.20mm Standard @BBL A1",
+      "default_print_profile": "0.20mm Standard @BBL A1",
+      "print_compatible_printers": [
+        "Bambu Lab A1 0.4 nozzle"
+      ],
+      "filament_settings_id": [
+        "Bambu PLA Basic @BBL A1"
+      ],
+      "default_filament_profile": [
+        "Bambu PLA Basic @BBL A1"
+      ],
+      "filament_type": [
+        "PLA"
+      ],
+      "filament_colour": [
+        "#FFFFFF"
+      ],
+      "filament_colour_type": [
+        "1"
+      ],
+      "filament_vendor": [
+        "Bambu Lab"
+      ],
+      "filament_density": [
+        "1.24"
+      ],
+      "filament_diameter": [
+        "1.75"
+      ],
+      "filament_ids": [
+        "GFA00"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "enable_support": "1",
+      "support_type": "normal(auto)",
+      "support_on_build_plate_only": "1",
+      "support_threshold_angle": "30",
+      "different_settings_to_system": [
+        "enable_support;support_on_build_plate_only;support_threshold_angle;support_type",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "p1s": {
+      "from": "project",
+      "name": "project_settings",
+      "printer_model": "Bambu Lab P1S",
+      "printer_settings_id": "Bambu Lab P1S 0.4 nozzle",
+      "nozzle_diameter": [
+        "0.4"
+      ],
+      "print_settings_id": "0.20mm Standard @BBL P1P",
+      "default_print_profile": "0.20mm Standard @BBL P1P",
+      "print_compatible_printers": [
+        "Bambu Lab P1S 0.4 nozzle"
+      ],
+      "filament_settings_id": [
+        "Bambu PLA Basic @BBL X1C"
+      ],
+      "default_filament_profile": [
+        "Bambu PLA Basic @BBL X1C"
+      ],
+      "filament_type": [
+        "PLA"
+      ],
+      "filament_colour": [
+        "#FFFFFF"
+      ],
+      "filament_colour_type": [
+        "1"
+      ],
+      "filament_vendor": [
+        "Bambu Lab"
+      ],
+      "filament_density": [
+        "1.24"
+      ],
+      "filament_diameter": [
+        "1.75"
+      ],
+      "filament_ids": [
+        "GFA00"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "enable_support": "1",
+      "support_type": "normal(auto)",
+      "support_on_build_plate_only": "1",
+      "support_threshold_angle": "30",
+      "different_settings_to_system": [
+        "enable_support;support_on_build_plate_only;support_threshold_angle;support_type",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "x1c": {
+      "from": "project",
+      "name": "project_settings",
+      "printer_model": "Bambu Lab X1 Carbon",
+      "printer_settings_id": "Bambu Lab X1 Carbon 0.4 nozzle",
+      "nozzle_diameter": [
+        "0.4"
+      ],
+      "print_settings_id": "0.20mm Standard @BBL X1C",
+      "default_print_profile": "0.20mm Standard @BBL X1C",
+      "print_compatible_printers": [
+        "Bambu Lab X1 Carbon 0.4 nozzle"
+      ],
+      "filament_settings_id": [
+        "Bambu PLA Basic @BBL X1C"
+      ],
+      "default_filament_profile": [
+        "Bambu PLA Basic @BBL X1C"
+      ],
+      "filament_type": [
+        "PLA"
+      ],
+      "filament_colour": [
+        "#FFFFFF"
+      ],
+      "filament_colour_type": [
+        "1"
+      ],
+      "filament_vendor": [
+        "Bambu Lab"
+      ],
+      "filament_density": [
+        "1.24"
+      ],
+      "filament_diameter": [
+        "1.75"
+      ],
+      "filament_ids": [
+        "GFA00"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "enable_support": "1",
+      "support_type": "normal(auto)",
+      "support_on_build_plate_only": "1",
+      "support_threshold_angle": "30",
+      "different_settings_to_system": [
+        "enable_support;support_on_build_plate_only;support_threshold_angle;support_type",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+  "defaultHash": "#state=eyJ2ZXJzaW9uIjoxLCJzZXR0aW5ncyI6eyJ3aWR0aCI6NDM2LCJkZXB0aCI6NDgwLCJoZWlnaHQiOjUwLCJ0aGlja25lc3MiOjN9LCJsYXlvdXQiOnsiaWQiOiJyb290IiwidHlwZSI6ImgiLCJjaGlsZHJlbiI6W3siaWQiOiJsZWZ0LXN0cmlwIiwidHlwZSI6InYiLCJmaXhlZCI6ODAsImNoaWxkcmVuIjpbeyJpZCI6ImxlZnQtdG9wIiwidHlwZSI6ImNlbGwifSx7ImlkIjoibGVmdC1taWRkbGUiLCJ0eXBlIjoiY2VsbCIsImZpeGVkIjoyOTN9LHsiaWQiOiJsZWZ0LWJvdHRvbSIsInR5cGUiOiJjZWxsIiwiZml4ZWQiOjB9XX0seyJpZCI6Im1haW4tYXJlYSIsInR5cGUiOiJ2IiwiY2hpbGRyZW4iOlt7ImlkIjoidG9wLXJvdyIsInR5cGUiOiJoIiwiZml4ZWQiOjYyLCJjaGlsZHJlbiI6W3siaWQiOiJ0b3AtZW1wdHkiLCJ0eXBlIjoiY2VsbCJ9LHsiaWQiOiJ0YWJsZS1rbml2ZXMiLCJ0eXBlIjoiY2VsbCIsImZpeGVkIjoyNDAsImxhYmVsIjoiRmFjYXMgZGUgbWVzYSJ9XX0seyJpZCI6Im1haW4tcm93IiwidHlwZSI6ImgiLCJjaGlsZHJlbiI6W3siaWQiOiJkZXNzZXJ0LWFyZWEiLCJ0eXBlIjoidiIsImZpeGVkIjoyMDAsImNoaWxkcmVuIjpbeyJpZCI6ImRlc3NlcnQtc3RhY2siLCJ0eXBlIjoidiIsImNoaWxkcmVuIjpbeyJpZCI6ImRlc3NlcnQtZm9ya3MiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiR2FyZm9zIHNvYnJlbWVzYSJ9LHsiaWQiOiJkZXNzZXJ0LXNwb29ucyIsInR5cGUiOiJjZWxsIiwibGFiZWwiOiJDb2xoZXJlcyBzb2JyZW1lc2EifSx7ImlkIjoiZGVzc2VydC1rbml2ZXMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiRmFjYXMgc29icmVtZXNhIn0seyJpZCI6ImJ1dHRlci1zcGF0dWxhIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkVzcMOhdHVsYSBkZSBtYW50ZWlnYSJ9XX0seyJpZCI6InNtYWxsLXNwb29ucyIsInR5cGUiOiJoIiwiZml4ZWQiOjE0MCwiY2hpbGRyZW4iOlt7ImlkIjoic21hbGwtZW1wdHkiLCJ0eXBlIjoiY2VsbCJ9LHsiaWQiOiJjb2ZmZWUtc3Bvb25zIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkNvbGhlcmVzIGRlIGNhZsOpIn0seyJpZCI6InRlYS1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgZGUgY2jDoSJ9XX1dfSx7ImlkIjoidGFibGUtYXJlYSIsInR5cGUiOiJ2IiwiZml4ZWQiOjIwMCwiY2hpbGRyZW4iOlt7ImlkIjoidGFibGUtZm9ya3MiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiR2FyZm9zIGRlIG1lc2EifSx7ImlkIjoidGFibGUtc3Bvb25zIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkNvbGhlcmVzIGRlIG1lc2EifSx7ImlkIjoiY2hpbGQta25pdmVzIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkZhY2FzIGluZmFudGlzIn0seyJpZCI6ImNoaWxkLWZvcmtzIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkdhcmZvcyBpbmZhbnRpcyJ9LHsiaWQiOiJjaGlsZC1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgaW5mYW50aXMifSx7ImlkIjoibG9uZy1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgYWxvbmdhZGFzIn1dfV19XX1dfSwibWFudWZhY3R1cmluZyI6eyJwcmludGVyIjoiYTEtbWluaSIsInByaW50ZXJOYW1lIjoiQmFtYnUgTGFiIEExIG1pbmkiLCJiZWRXaWR0aCI6MTgwLCJiZWREZXB0aCI6MTgwLCJiZWRNYXJnaW4iOjQsInVzYWJsZVdpZHRoIjoxNzIsInVzYWJsZURlcHRoIjoxNzIsInBhbmVsVGhpY2tuZXNzIjoyLCJjb25uZWN0b3JDbGVhcmFuY2UiOjAuMiwiY29ubmVjdG9ySGVpZ2h0Ijo1MCwiY29ubmVjdG9yTWVyZ2VEaXN0YW5jZSI6MTgsIm1pbmltdW1QYW5lbFNlZ21lbnQiOjE2LCJwYW5lbFN0cnVjdHVyZSI6InNvbGlkIiwibGlnaHR3ZWlnaHRQYW5lbHMiOmZhbHNlfX0",
+  "cases": [
+    {
+      "id": "default",
+      "input": {
+        "version": 1,
+        "settings": {
+          "width": 436,
+          "depth": 480,
+          "height": 50,
+          "thickness": 3
+        },
+        "layout": {
+          "id": "root",
+          "type": "h",
+          "children": [
+            {
+              "id": "left-strip",
+              "type": "v",
+              "fixed": 80,
+              "children": [
+                {
+                  "id": "left-top",
+                  "type": "cell"
+                },
+                {
+                  "id": "left-middle",
+                  "type": "cell",
+                  "fixed": 293
+                },
+                {
+                  "id": "left-bottom",
+                  "type": "cell",
+                  "fixed": 0
+                }
+              ]
+            },
+            {
+              "id": "main-area",
+              "type": "v",
+              "children": [
+                {
+                  "id": "top-row",
+                  "type": "h",
+                  "fixed": 62,
+                  "children": [
+                    {
+                      "id": "top-empty",
+                      "type": "cell"
+                    },
+                    {
+                      "id": "table-knives",
+                      "type": "cell",
+                      "fixed": 240,
+                      "label": "Facas de mesa"
+                    }
+                  ]
+                },
+                {
+                  "id": "main-row",
+                  "type": "h",
+                  "children": [
+                    {
+                      "id": "dessert-area",
+                      "type": "v",
+                      "fixed": 200,
+                      "children": [
+                        {
+                          "id": "dessert-stack",
+                          "type": "v",
+                          "children": [
+                            {
+                              "id": "dessert-forks",
+                              "type": "cell",
+                              "label": "Garfos sobremesa"
+                            },
+                            {
+                              "id": "dessert-spoons",
+                              "type": "cell",
+                              "label": "Colheres sobremesa"
+                            },
+                            {
+                              "id": "dessert-knives",
+                              "type": "cell",
+                              "label": "Facas sobremesa"
+                            },
+                            {
+                              "id": "butter-spatula",
+                              "type": "cell",
+                              "label": "Espátula de manteiga"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "small-spoons",
+                          "type": "h",
+                          "fixed": 140,
+                          "children": [
+                            {
+                              "id": "small-empty",
+                              "type": "cell"
+                            },
+                            {
+                              "id": "coffee-spoons",
+                              "type": "cell",
+                              "label": "Colheres de café"
+                            },
+                            {
+                              "id": "tea-spoons",
+                              "type": "cell",
+                              "label": "Colheres de chá"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "table-area",
+                      "type": "v",
+                      "fixed": 200,
+                      "children": [
+                        {
+                          "id": "table-forks",
+                          "type": "cell",
+                          "label": "Garfos de mesa"
+                        },
+                        {
+                          "id": "table-spoons",
+                          "type": "cell",
+                          "label": "Colheres de mesa"
+                        },
+                        {
+                          "id": "child-knives",
+                          "type": "cell",
+                          "label": "Facas infantis"
+                        },
+                        {
+                          "id": "child-forks",
+                          "type": "cell",
+                          "label": "Garfos infantis"
+                        },
+                        {
+                          "id": "child-spoons",
+                          "type": "cell",
+                          "label": "Colheres infantis"
+                        },
+                        {
+                          "id": "long-spoons",
+                          "type": "cell",
+                          "label": "Colheres alongadas"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "manufacturing": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "bedMargin": 4,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "panelThickness": 2,
+          "connectorClearance": 0.2,
+          "connectorHeight": 50,
+          "connectorMergeDistance": 18,
+          "minimumPanelSegment": 16,
+          "panelStructure": "solid",
+          "lightweightPanels": false
+        }
+      },
+      "expected": {
+        "document": {
+          "version": 1,
+          "settings": {
+            "width": 436,
+            "depth": 480,
+            "height": 50,
+            "thickness": 3
+          },
+          "layout": {
+            "id": "root",
+            "type": "h",
+            "children": [
+              {
+                "id": "left-strip",
+                "type": "v",
+                "fixed": 80,
+                "children": [
+                  {
+                    "id": "left-top",
+                    "type": "cell"
+                  },
+                  {
+                    "id": "left-middle",
+                    "type": "cell",
+                    "fixed": 293
+                  },
+                  {
+                    "id": "left-bottom",
+                    "type": "cell",
+                    "fixed": 0
+                  }
+                ]
+              },
+              {
+                "id": "main-area",
+                "type": "v",
+                "children": [
+                  {
+                    "id": "top-row",
+                    "type": "h",
+                    "fixed": 62,
+                    "children": [
+                      {
+                        "id": "top-empty",
+                        "type": "cell"
+                      },
+                      {
+                        "id": "table-knives",
+                        "type": "cell",
+                        "fixed": 240,
+                        "label": "Facas de mesa"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "main-row",
+                    "type": "h",
+                    "children": [
+                      {
+                        "id": "dessert-area",
+                        "type": "v",
+                        "fixed": 200,
+                        "children": [
+                          {
+                            "id": "dessert-stack",
+                            "type": "v",
+                            "children": [
+                              {
+                                "id": "dessert-forks",
+                                "type": "cell",
+                                "label": "Garfos sobremesa"
+                              },
+                              {
+                                "id": "dessert-spoons",
+                                "type": "cell",
+                                "label": "Colheres sobremesa"
+                              },
+                              {
+                                "id": "dessert-knives",
+                                "type": "cell",
+                                "label": "Facas sobremesa"
+                              },
+                              {
+                                "id": "butter-spatula",
+                                "type": "cell",
+                                "label": "Espátula de manteiga"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "small-spoons",
+                            "type": "h",
+                            "fixed": 140,
+                            "children": [
+                              {
+                                "id": "small-empty",
+                                "type": "cell"
+                              },
+                              {
+                                "id": "coffee-spoons",
+                                "type": "cell",
+                                "label": "Colheres de café"
+                              },
+                              {
+                                "id": "tea-spoons",
+                                "type": "cell",
+                                "label": "Colheres de chá"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "table-area",
+                        "type": "v",
+                        "fixed": 200,
+                        "children": [
+                          {
+                            "id": "table-forks",
+                            "type": "cell",
+                            "label": "Garfos de mesa"
+                          },
+                          {
+                            "id": "table-spoons",
+                            "type": "cell",
+                            "label": "Colheres de mesa"
+                          },
+                          {
+                            "id": "child-knives",
+                            "type": "cell",
+                            "label": "Facas infantis"
+                          },
+                          {
+                            "id": "child-forks",
+                            "type": "cell",
+                            "label": "Garfos infantis"
+                          },
+                          {
+                            "id": "child-spoons",
+                            "type": "cell",
+                            "label": "Colheres infantis"
+                          },
+                          {
+                            "id": "long-spoons",
+                            "type": "cell",
+                            "label": "Colheres alongadas"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "manufacturing": {
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          }
+        },
+        "cells": [
+          {
+            "id": "left-top",
+            "x": 0,
+            "y": 0,
+            "w": 143,
+            "h": 80
+          },
+          {
+            "id": "left-middle",
+            "x": 143,
+            "y": 0,
+            "w": 293,
+            "h": 80
+          },
+          {
+            "id": "left-bottom",
+            "x": 436,
+            "y": 0,
+            "w": 0,
+            "h": 80
+          },
+          {
+            "id": "top-empty",
+            "x": 0,
+            "y": 80,
+            "w": 62,
+            "h": 160
+          },
+          {
+            "id": "table-knives",
+            "x": 0,
+            "y": 240,
+            "w": 62,
+            "h": 240
+          },
+          {
+            "id": "dessert-forks",
+            "x": 62,
+            "y": 80,
+            "w": 58.5,
+            "h": 200
+          },
+          {
+            "id": "dessert-spoons",
+            "x": 120.5,
+            "y": 80,
+            "w": 58.5,
+            "h": 200
+          },
+          {
+            "id": "dessert-knives",
+            "x": 179,
+            "y": 80,
+            "w": 58.5,
+            "h": 200
+          },
+          {
+            "id": "butter-spatula",
+            "x": 237.5,
+            "y": 80,
+            "w": 58.5,
+            "h": 200
+          },
+          {
+            "id": "small-empty",
+            "x": 296,
+            "y": 80,
+            "w": 140,
+            "h": 66.66666666666667
+          },
+          {
+            "id": "coffee-spoons",
+            "x": 296,
+            "y": 146.66666666666669,
+            "w": 140,
+            "h": 66.66666666666667
+          },
+          {
+            "id": "tea-spoons",
+            "x": 296,
+            "y": 213.33333333333337,
+            "w": 140,
+            "h": 66.66666666666663
+          },
+          {
+            "id": "table-forks",
+            "x": 62,
+            "y": 280,
+            "w": 62.333333333333336,
+            "h": 200
+          },
+          {
+            "id": "table-spoons",
+            "x": 124.33333333333334,
+            "y": 280,
+            "w": 62.333333333333336,
+            "h": 200
+          },
+          {
+            "id": "child-knives",
+            "x": 186.66666666666669,
+            "y": 280,
+            "w": 62.333333333333336,
+            "h": 200
+          },
+          {
+            "id": "child-forks",
+            "x": 249.00000000000003,
+            "y": 280,
+            "w": 62.333333333333336,
+            "h": 200
+          },
+          {
+            "id": "child-spoons",
+            "x": 311.33333333333337,
+            "y": 280,
+            "w": 62.333333333333336,
+            "h": 200
+          },
+          {
+            "id": "long-spoons",
+            "x": 373.6666666666667,
+            "y": 280,
+            "w": 62.333333333333314,
+            "h": 200
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "h",
+            "c": 80,
+            "a": 0,
+            "b": 436,
+            "id": "h_80.000_0.000_436.000"
+          },
+          {
+            "axis": "v",
+            "c": 143,
+            "a": 0,
+            "b": 80,
+            "id": "v_143.000_0.000_80.000"
+          },
+          {
+            "axis": "v",
+            "c": 436,
+            "a": 0,
+            "b": 80,
+            "id": "v_436.000_0.000_80.000"
+          },
+          {
+            "axis": "v",
+            "c": 62,
+            "a": 80,
+            "b": 480,
+            "id": "v_62.000_80.000_480.000"
+          },
+          {
+            "axis": "h",
+            "c": 240,
+            "a": 0,
+            "b": 62,
+            "id": "h_240.000_0.000_62.000"
+          },
+          {
+            "axis": "h",
+            "c": 280,
+            "a": 62,
+            "b": 436,
+            "id": "h_280.000_62.000_436.000"
+          },
+          {
+            "axis": "v",
+            "c": 296,
+            "a": 80,
+            "b": 280,
+            "id": "v_296.000_80.000_280.000"
+          },
+          {
+            "axis": "v",
+            "c": 120.5,
+            "a": 80,
+            "b": 280,
+            "id": "v_120.500_80.000_280.000"
+          },
+          {
+            "axis": "v",
+            "c": 179,
+            "a": 80,
+            "b": 280,
+            "id": "v_179.000_80.000_280.000"
+          },
+          {
+            "axis": "v",
+            "c": 237.5,
+            "a": 80,
+            "b": 280,
+            "id": "v_237.500_80.000_280.000"
+          },
+          {
+            "axis": "h",
+            "c": 146.667,
+            "a": 296,
+            "b": 436,
+            "id": "h_146.667_296.000_436.000"
+          },
+          {
+            "axis": "h",
+            "c": 213.333,
+            "a": 296,
+            "b": 436,
+            "id": "h_213.333_296.000_436.000"
+          },
+          {
+            "axis": "v",
+            "c": 124.333,
+            "a": 280,
+            "b": 480,
+            "id": "v_124.333_280.000_480.000"
+          },
+          {
+            "axis": "v",
+            "c": 186.667,
+            "a": 280,
+            "b": 480,
+            "id": "v_186.667_280.000_480.000"
+          },
+          {
+            "axis": "v",
+            "c": 249,
+            "a": 280,
+            "b": 480,
+            "id": "v_249.000_280.000_480.000"
+          },
+          {
+            "axis": "v",
+            "c": 311.333,
+            "a": 280,
+            "b": 480,
+            "id": "v_311.333_280.000_480.000"
+          },
+          {
+            "axis": "v",
+            "c": 373.667,
+            "a": 280,
+            "b": 480,
+            "id": "v_373.667_280.000_480.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 0,
+            "y": 80,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 62,
+            "y": 80,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j2",
+            "x": 120.5,
+            "y": 80,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j3",
+            "x": 143,
+            "y": 80,
+            "mask": 11,
+            "kind": "T"
+          },
+          {
+            "id": "j4",
+            "x": 179,
+            "y": 80,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j5",
+            "x": 237.5,
+            "y": 80,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j6",
+            "x": 296,
+            "y": 80,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j7",
+            "x": 436,
+            "y": 80,
+            "mask": 10,
+            "kind": "L"
+          },
+          {
+            "id": "j8",
+            "x": 143,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j9",
+            "x": 436,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j10",
+            "x": 62,
+            "y": 240,
+            "mask": 14,
+            "kind": "T"
+          },
+          {
+            "id": "j11",
+            "x": 62,
+            "y": 280,
+            "mask": 13,
+            "kind": "T"
+          },
+          {
+            "id": "j12",
+            "x": 62,
+            "y": 480,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j13",
+            "x": 0,
+            "y": 240,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j14",
+            "x": 120.5,
+            "y": 280,
+            "mask": 11,
+            "kind": "T"
+          },
+          {
+            "id": "j15",
+            "x": 124.333,
+            "y": 280,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j16",
+            "x": 179,
+            "y": 280,
+            "mask": 11,
+            "kind": "T"
+          },
+          {
+            "id": "j17",
+            "x": 186.667,
+            "y": 280,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j18",
+            "x": 237.5,
+            "y": 280,
+            "mask": 11,
+            "kind": "T"
+          },
+          {
+            "id": "j19",
+            "x": 249,
+            "y": 280,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j20",
+            "x": 296,
+            "y": 280,
+            "mask": 11,
+            "kind": "T"
+          },
+          {
+            "id": "j21",
+            "x": 311.333,
+            "y": 280,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j22",
+            "x": 373.667,
+            "y": 280,
+            "mask": 7,
+            "kind": "T"
+          },
+          {
+            "id": "j23",
+            "x": 436,
+            "y": 280,
+            "mask": 2,
+            "kind": "END"
+          },
+          {
+            "id": "j24",
+            "x": 296,
+            "y": 146.667,
+            "mask": 13,
+            "kind": "T"
+          },
+          {
+            "id": "j25",
+            "x": 296,
+            "y": 213.333,
+            "mask": 13,
+            "kind": "T"
+          },
+          {
+            "id": "j26",
+            "x": 436,
+            "y": 146.667,
+            "mask": 2,
+            "kind": "END"
+          },
+          {
+            "id": "j27",
+            "x": 436,
+            "y": 213.333,
+            "mask": 2,
+            "kind": "END"
+          },
+          {
+            "id": "j28",
+            "x": 124.333,
+            "y": 480,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j29",
+            "x": 186.667,
+            "y": 480,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j30",
+            "x": 249,
+            "y": 480,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j31",
+            "x": 311.333,
+            "y": 480,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j32",
+            "x": 373.667,
+            "y": 480,
+            "mask": 8,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 0,
+            "y1": 80,
+            "x2": 62,
+            "y2": 80,
+            "length": 62,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 62,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P2",
+            "sourceId": "P2",
+            "x1": 62,
+            "y1": 80,
+            "x2": 120.5,
+            "y2": 80,
+            "length": 58.5,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 58.5,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P3",
+            "sourceId": "P3",
+            "x1": 62,
+            "y1": 80,
+            "x2": 62,
+            "y2": 240,
+            "length": 160,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 160,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P4",
+            "sourceId": "P4",
+            "x1": 120.5,
+            "y1": 80,
+            "x2": 143,
+            "y2": 80,
+            "length": 22.5,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 22.5,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P5",
+            "sourceId": "P5",
+            "x1": 120.5,
+            "y1": 80,
+            "x2": 120.5,
+            "y2": 280,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P6",
+            "sourceId": "P6",
+            "x1": 143,
+            "y1": 80,
+            "x2": 179,
+            "y2": 80,
+            "length": 36,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 36,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P7",
+            "sourceId": "P7",
+            "x1": 143,
+            "y1": 80,
+            "x2": 143,
+            "y2": 0,
+            "length": 80,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 80,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P8",
+            "sourceId": "P8",
+            "x1": 179,
+            "y1": 80,
+            "x2": 237.5,
+            "y2": 80,
+            "length": 58.5,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 58.5,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P9",
+            "sourceId": "P9",
+            "x1": 179,
+            "y1": 80,
+            "x2": 179,
+            "y2": 280,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P10",
+            "sourceId": "P10",
+            "x1": 237.5,
+            "y1": 80,
+            "x2": 296,
+            "y2": 80,
+            "length": 58.5,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 58.5,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P11",
+            "sourceId": "P11",
+            "x1": 237.5,
+            "y1": 80,
+            "x2": 237.5,
+            "y2": 280,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P12",
+            "sourceId": "P12",
+            "x1": 296,
+            "y1": 80,
+            "x2": 436,
+            "y2": 80,
+            "length": 140,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 140,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P13",
+            "sourceId": "P13",
+            "x1": 296,
+            "y1": 80,
+            "x2": 296,
+            "y2": 146.667,
+            "length": 66.667,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 66.667,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P14",
+            "sourceId": "P14",
+            "x1": 436,
+            "y1": 80,
+            "x2": 436,
+            "y2": 0,
+            "length": 80,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 80,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P15",
+            "sourceId": "P15",
+            "x1": 62,
+            "y1": 240,
+            "x2": 62,
+            "y2": 280,
+            "length": 40,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P16",
+            "sourceId": "P16",
+            "x1": 62,
+            "y1": 240,
+            "x2": 0,
+            "y2": 240,
+            "length": 62,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 62,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P17",
+            "sourceId": "P17",
+            "x1": 62,
+            "y1": 280,
+            "x2": 62,
+            "y2": 480,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P18",
+            "sourceId": "P18",
+            "x1": 62,
+            "y1": 280,
+            "x2": 120.5,
+            "y2": 280,
+            "length": 58.5,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 58.5,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P19",
+            "sourceId": "P20",
+            "x1": 124.333,
+            "y1": 280,
+            "x2": 179,
+            "y2": 280,
+            "length": 54.667,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 54.667,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P20",
+            "sourceId": "P21",
+            "x1": 124.333,
+            "y1": 280,
+            "x2": 124.333,
+            "y2": 480,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P21",
+            "sourceId": "P23",
+            "x1": 186.667,
+            "y1": 280,
+            "x2": 237.5,
+            "y2": 280,
+            "length": 50.833,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50.833,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P22",
+            "sourceId": "P24",
+            "x1": 186.667,
+            "y1": 280,
+            "x2": 186.667,
+            "y2": 480,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P23",
+            "sourceId": "P26",
+            "x1": 249,
+            "y1": 280,
+            "x2": 296,
+            "y2": 280,
+            "length": 47,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 47,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P24",
+            "sourceId": "P27",
+            "x1": 249,
+            "y1": 280,
+            "x2": 249,
+            "y2": 480,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P25",
+            "sourceId": "P29",
+            "x1": 296,
+            "y1": 280,
+            "x2": 296,
+            "y2": 213.333,
+            "length": 66.667,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 66.667,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P26",
+            "sourceId": "P30",
+            "x1": 311.333,
+            "y1": 280,
+            "x2": 373.667,
+            "y2": 280,
+            "length": 62.334,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 62.334,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P27",
+            "sourceId": "P31",
+            "x1": 311.333,
+            "y1": 280,
+            "x2": 311.333,
+            "y2": 480,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P28",
+            "sourceId": "P32",
+            "x1": 373.667,
+            "y1": 280,
+            "x2": 436,
+            "y2": 280,
+            "length": 62.333,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 62.333,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P29",
+            "sourceId": "P33",
+            "x1": 373.667,
+            "y1": 280,
+            "x2": 373.667,
+            "y2": 480,
+            "length": 200,
+            "fit": {
+              "fits": true,
+              "angle": 32.6,
+              "width": 171.831,
+              "depth": 112.977,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P30",
+            "sourceId": "P34",
+            "x1": 296,
+            "y1": 146.667,
+            "x2": 296,
+            "y2": 213.333,
+            "length": 66.666,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 66.666,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P31",
+            "sourceId": "P35",
+            "x1": 296,
+            "y1": 146.667,
+            "x2": 436,
+            "y2": 146.667,
+            "length": 140,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 140,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P32",
+            "sourceId": "P36",
+            "x1": 296,
+            "y1": 213.333,
+            "x2": 436,
+            "y2": 213.333,
+            "length": 140,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 140,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "XO1",
+            "plateId": "P19",
+            "x": 122.4165,
+            "y": 280,
+            "length": 3.833,
+            "externalMaskA": 10,
+            "externalMaskB": 5
+          },
+          {
+            "id": "XO2",
+            "plateId": "P22",
+            "x": 182.83350000000002,
+            "y": 280,
+            "length": 7.667,
+            "externalMaskA": 10,
+            "externalMaskB": 5
+          },
+          {
+            "id": "XO3",
+            "plateId": "P25",
+            "x": 243.25,
+            "y": 280,
+            "length": 11.5,
+            "externalMaskA": 10,
+            "externalMaskB": 5
+          },
+          {
+            "id": "XO4",
+            "plateId": "P28",
+            "x": 303.66650000000004,
+            "y": 280,
+            "length": 15.333,
+            "externalMaskA": 10,
+            "externalMaskB": 5
+          }
+        ],
+        "logicalPanelCount": 36,
+        "physicalConnectorCount": 16,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 58,
+          "panelPieceCount": 42,
+          "connectorCount": 16,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 11,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P12",
+                  "sourceId": "P12",
+                  "start": 0,
+                  "end": 140,
+                  "minX": 0,
+                  "maxX": 140,
+                  "width": 140,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 140,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 140,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 30,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P31",
+                  "sourceId": "P31",
+                  "start": 0,
+                  "end": 140,
+                  "minX": 0,
+                  "maxX": 140,
+                  "width": 140,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 140,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 150,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 140,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 31,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P32",
+                  "sourceId": "P32",
+                  "start": 0,
+                  "end": 140,
+                  "minX": 0,
+                  "maxX": 140,
+                  "width": 140,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 140,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 16.2,
+                  "placedWidth": 140,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 10,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P11.1",
+                  "sourceId": "P11",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 160.2,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 10,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P11.2",
+                  "sourceId": "P11",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 6,
+                  "y": 150,
+                  "placedWidth": 108,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 16,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P17.1",
+                  "sourceId": "P17",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 160.2,
+                  "placedWidth": 108,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 16,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P17.2",
+                  "sourceId": "P17",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 19,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P20.1",
+                  "sourceId": "P20",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 138.4,
+                  "placedWidth": 108,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 19,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P20.2",
+                  "sourceId": "P20",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 16.2,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 21,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P22.1",
+                  "sourceId": "P22",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 26.4,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 21,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P22.2",
+                  "sourceId": "P22",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 36.6,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 23,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P24.1",
+                  "sourceId": "P24",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 46.8,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 23,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P24.2",
+                  "sourceId": "P24",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 57,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 26,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P27.1",
+                  "sourceId": "P27",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 67.2,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 26,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P27.2",
+                  "sourceId": "P27",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 77.4,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 28,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P29.1",
+                  "sourceId": "P29",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 87.6,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 28,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P29.2",
+                  "sourceId": "P29",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 97.8,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 4,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P5.1",
+                  "sourceId": "P5",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 108,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 4,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P5.2",
+                  "sourceId": "P5",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 118.2,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 8,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P9.1",
+                  "sourceId": "P9",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 108,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 128.4,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 8,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P9.2",
+                  "sourceId": "P9",
+                  "start": 100,
+                  "end": 200,
+                  "minX": 92,
+                  "maxX": 200,
+                  "width": 108,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 200,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 138.6,
+                  "y": 26.4,
+                  "placedWidth": 6.2,
+                  "placedHeight": 108,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 18,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P19",
+                  "sourceId": "P19",
+                  "start": 0,
+                  "end": 54.667,
+                  "minX": 0,
+                  "maxX": 54.667,
+                  "width": 54.667,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 54.667,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 160.2,
+                  "y": 118,
+                  "placedWidth": 6.2,
+                  "placedHeight": 54.667,
+                  "rotated": true
+                },
+                {
+                  "type": "offset",
+                  "offsetIndex": 3,
+                  "id": "X_OFFSET4",
+                  "width": 37.833,
+                  "height": 22.5,
+                  "gap": 4,
+                  "connectorInset": 11.25,
+                  "minSourceX": 296,
+                  "minSourceY": 280,
+                  "x": 118,
+                  "y": 150,
+                  "placedWidth": 37.833,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "name": "Placa 2",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 2,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P3.1",
+                  "sourceId": "P3",
+                  "start": 0,
+                  "end": 80,
+                  "minX": 0,
+                  "maxX": 88,
+                  "width": 88,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 160,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 88,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 2,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P3.2",
+                  "sourceId": "P3",
+                  "start": 80,
+                  "end": 160,
+                  "minX": 72,
+                  "maxX": 160,
+                  "width": 88,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 160,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 98,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 88,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 13,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P14",
+                  "sourceId": "P14",
+                  "start": 0,
+                  "end": 80,
+                  "minX": 0,
+                  "maxX": 80,
+                  "width": 80,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 80,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 16.2,
+                  "placedWidth": 80,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 6,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P7",
+                  "sourceId": "P7",
+                  "start": 0,
+                  "end": 80,
+                  "minX": 0,
+                  "maxX": 80,
+                  "width": 80,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 80,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 26.4,
+                  "placedWidth": 80,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 12,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P13",
+                  "sourceId": "P13",
+                  "start": 0,
+                  "end": 66.667,
+                  "minX": 0,
+                  "maxX": 66.667,
+                  "width": 66.667,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 66.667,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 6,
+                  "y": 98,
+                  "placedWidth": 6.2,
+                  "placedHeight": 66.667,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 24,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P25",
+                  "sourceId": "P25",
+                  "start": 0,
+                  "end": 66.667,
+                  "minX": 0,
+                  "maxX": 66.667,
+                  "width": 66.667,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 66.667,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 16.2,
+                  "y": 98,
+                  "placedWidth": 6.2,
+                  "placedHeight": 66.667,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 29,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P30",
+                  "sourceId": "P30",
+                  "start": 0,
+                  "end": 66.666,
+                  "minX": 0,
+                  "maxX": 66.666,
+                  "width": 66.666,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 66.666,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 26.4,
+                  "y": 36.6,
+                  "placedWidth": 66.666,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 25,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P26",
+                  "sourceId": "P26",
+                  "start": 0,
+                  "end": 62.334,
+                  "minX": 0,
+                  "maxX": 62.334,
+                  "width": 62.334,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 62.334,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 108.2,
+                  "y": 6,
+                  "placedWidth": 62.334,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 27,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P28",
+                  "sourceId": "P28",
+                  "start": 0,
+                  "end": 62.333,
+                  "minX": 0,
+                  "maxX": 62.333,
+                  "width": 62.333,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 62.333,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 108.2,
+                  "y": 16.2,
+                  "placedWidth": 62.333,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 62,
+                  "minX": 0,
+                  "maxX": 62,
+                  "width": 62,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 62,
+                  "startConnected": false,
+                  "endConnected": true,
+                  "x": 108.2,
+                  "y": 26.4,
+                  "placedWidth": 62,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 15,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P16",
+                  "sourceId": "P16",
+                  "start": 0,
+                  "end": 62,
+                  "minX": 0,
+                  "maxX": 62,
+                  "width": 62,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 62,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 108.2,
+                  "y": 36.6,
+                  "placedWidth": 62,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 9,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P10",
+                  "sourceId": "P10",
+                  "start": 0,
+                  "end": 58.5,
+                  "minX": 0,
+                  "maxX": 58.5,
+                  "width": 58.5,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 58.5,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 108.2,
+                  "y": 46.8,
+                  "placedWidth": 58.5,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 17,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P18",
+                  "sourceId": "P18",
+                  "start": 0,
+                  "end": 58.5,
+                  "minX": 0,
+                  "maxX": 58.5,
+                  "width": 58.5,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 58.5,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 108.2,
+                  "y": 57,
+                  "placedWidth": 58.5,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 1,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P2",
+                  "sourceId": "P2",
+                  "start": 0,
+                  "end": 58.5,
+                  "minX": 0,
+                  "maxX": 58.5,
+                  "width": 58.5,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 58.5,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 108.2,
+                  "y": 67.2,
+                  "placedWidth": 58.5,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 7,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P8",
+                  "sourceId": "P8",
+                  "start": 0,
+                  "end": 58.5,
+                  "minX": 0,
+                  "maxX": 58.5,
+                  "width": 58.5,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 58.5,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 108.2,
+                  "y": 77.4,
+                  "placedWidth": 58.5,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 20,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P21",
+                  "sourceId": "P21",
+                  "start": 0,
+                  "end": 50.833,
+                  "minX": 0,
+                  "maxX": 50.833,
+                  "width": 50.833,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50.833,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 6,
+                  "y": 36.6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 50.833,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 22,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P23",
+                  "sourceId": "P23",
+                  "start": 0,
+                  "end": 47,
+                  "minX": 0,
+                  "maxX": 47,
+                  "width": 47,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 47,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 16.2,
+                  "y": 36.6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 47,
+                  "rotated": true
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 14,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P15",
+                  "sourceId": "P15",
+                  "start": 0,
+                  "end": 40,
+                  "minX": 0,
+                  "maxX": 40,
+                  "width": 40,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 40,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 16.2,
+                  "y": 87.6,
+                  "placedWidth": 40,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 5,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P6",
+                  "sourceId": "P6",
+                  "start": 0,
+                  "end": 36,
+                  "minX": 0,
+                  "maxX": 36,
+                  "width": 36,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 36,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 26.4,
+                  "y": 46.8,
+                  "placedWidth": 6.2,
+                  "placedHeight": 36,
+                  "rotated": true
+                },
+                {
+                  "type": "offset",
+                  "offsetIndex": 2,
+                  "id": "X_OFFSET3",
+                  "width": 34,
+                  "height": 22.5,
+                  "gap": 4,
+                  "connectorInset": 11.25,
+                  "minSourceX": 237.5,
+                  "minSourceY": 280,
+                  "x": 36.6,
+                  "y": 46.8,
+                  "placedWidth": 22.5,
+                  "placedHeight": 34,
+                  "rotated": true
+                },
+                {
+                  "type": "offset",
+                  "offsetIndex": 1,
+                  "id": "X_OFFSET2",
+                  "width": 30.167,
+                  "height": 22.5,
+                  "gap": 4,
+                  "connectorInset": 11.25,
+                  "minSourceX": 179,
+                  "minSourceY": 280,
+                  "x": 63.1,
+                  "y": 46.8,
+                  "placedWidth": 30.167,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "offset",
+                  "offsetIndex": 0,
+                  "id": "X_OFFSET1",
+                  "width": 26.333,
+                  "height": 22.5,
+                  "gap": 4,
+                  "connectorInset": 11.25,
+                  "minSourceX": 120.5,
+                  "minSourceY": 280,
+                  "x": 63.1,
+                  "y": 73.3,
+                  "placedWidth": 26.333,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 6,
+                  "id": "L7",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 26.4,
+                  "y": 97.8,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 0,
+                  "id": "T1",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 52.9,
+                  "y": 99.8,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 9,
+                  "id": "T10",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 26.4,
+                  "y": 124.3,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 10,
+                  "id": "T11",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 26.4,
+                  "y": 150.8,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 11,
+                  "id": "T12",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 52.9,
+                  "y": 126.3,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 1,
+                  "id": "T2",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 108.2,
+                  "y": 87.6,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 2,
+                  "id": "T3",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 79.4,
+                  "y": 99.8,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 3,
+                  "id": "T4",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 134.7,
+                  "y": 87.6,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 4,
+                  "id": "T5",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 79.4,
+                  "y": 126.3,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 5,
+                  "id": "T6",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 105.9,
+                  "y": 114.1,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 7,
+                  "id": "T8",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 105.9,
+                  "y": 140.6,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 8,
+                  "id": "T9",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 132.4,
+                  "y": 114.1,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 3,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P4",
+                  "sourceId": "P4",
+                  "start": 0,
+                  "end": 22.5,
+                  "minX": 0,
+                  "maxX": 22.5,
+                  "width": 22.5,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 22.5,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 52.9,
+                  "y": 167.1,
+                  "placedWidth": 22.5,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "input": {
+        "layout": {
+          "id": "root",
+          "type": "cell"
+        }
+      },
+      "expected": {
+        "document": {
+          "layout": {
+            "id": "root",
+            "type": "cell"
+          },
+          "version": 1,
+          "settings": {
+            "width": 436,
+            "depth": 480,
+            "height": 50,
+            "thickness": 3
+          },
+          "manufacturing": {
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          }
+        },
+        "cells": [
+          {
+            "id": "root",
+            "x": 0,
+            "y": 0,
+            "w": 436,
+            "h": 480
+          }
+        ],
+        "dividers": [],
+        "junctions": [],
+        "panels": [],
+        "offsets": [],
+        "logicalPanelCount": 0,
+        "physicalConnectorCount": 0,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 0,
+          "panelPieceCount": 0,
+          "connectorCount": 0,
+          "plates": []
+        }
+      }
+    },
+    {
+      "id": "half",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 80
+        },
+        "layout": {
+          "id": "root",
+          "type": "h",
+          "children": [
+            {
+              "id": "a",
+              "type": "cell"
+            },
+            {
+              "id": "b",
+              "type": "cell"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 80,
+            "height": 50,
+            "thickness": 3
+          },
+          "layout": {
+            "id": "root",
+            "type": "h",
+            "children": [
+              {
+                "id": "a",
+                "type": "cell"
+              },
+              {
+                "id": "b",
+                "type": "cell"
+              }
+            ]
+          },
+          "version": 1,
+          "manufacturing": {
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          }
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 40
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 40,
+            "w": 100,
+            "h": 40
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "h",
+            "c": 40,
+            "a": 0,
+            "b": 100,
+            "id": "h_40.000_0.000_100.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 0,
+            "y": 40,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 100,
+            "y": 40,
+            "mask": 2,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 0,
+            "y1": 40,
+            "x2": 100,
+            "y2": 40,
+            "length": 100,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 100,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 1,
+        "physicalConnectorCount": 0,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 1,
+          "panelPieceCount": 1,
+          "connectorCount": 0,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 100,
+                  "minX": 0,
+                  "maxX": 100,
+                  "width": 100,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 100,
+                  "startConnected": false,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 100,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "overflow",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 80
+        },
+        "layout": {
+          "id": "root",
+          "type": "v",
+          "children": [
+            {
+              "id": "a",
+              "type": "cell",
+              "fixed": 80
+            },
+            {
+              "id": "b",
+              "type": "cell",
+              "fixed": 60
+            },
+            {
+              "id": "c",
+              "type": "cell"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 80,
+            "height": 50,
+            "thickness": 3
+          },
+          "layout": {
+            "id": "root",
+            "type": "v",
+            "children": [
+              {
+                "id": "a",
+                "type": "cell",
+                "fixed": 80
+              },
+              {
+                "id": "b",
+                "type": "cell",
+                "fixed": 60
+              },
+              {
+                "id": "c",
+                "type": "cell"
+              }
+            ]
+          },
+          "version": 1,
+          "manufacturing": {
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          }
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 57.142857142857146,
+            "h": 80
+          },
+          {
+            "id": "b",
+            "x": 57.142857142857146,
+            "y": 0,
+            "w": 42.85714285714286,
+            "h": 80
+          },
+          {
+            "id": "c",
+            "x": 100,
+            "y": 0,
+            "w": 0,
+            "h": 80
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "v",
+            "c": 57.143,
+            "a": 0,
+            "b": 80,
+            "id": "v_57.143_0.000_80.000"
+          },
+          {
+            "axis": "v",
+            "c": 100,
+            "a": 0,
+            "b": 80,
+            "id": "v_100.000_0.000_80.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 57.143,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 57.143,
+            "y": 80,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j2",
+            "x": 100,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j3",
+            "x": 100,
+            "y": 80,
+            "mask": 8,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 57.143,
+            "y1": 0,
+            "x2": 57.143,
+            "y2": 80,
+            "length": 80,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 80,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P2",
+            "sourceId": "P2",
+            "x1": 100,
+            "y1": 0,
+            "x2": 100,
+            "y2": 80,
+            "length": 80,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 80,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 2,
+        "physicalConnectorCount": 0,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 2,
+          "panelPieceCount": 2,
+          "connectorCount": 0,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 80,
+                  "minX": 0,
+                  "maxX": 80,
+                  "width": 80,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 80,
+                  "startConnected": false,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 80,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 1,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P2",
+                  "sourceId": "P2",
+                  "start": 0,
+                  "end": 80,
+                  "minX": 0,
+                  "maxX": 80,
+                  "width": 80,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 80,
+                  "startConnected": false,
+                  "endConnected": false,
+                  "x": 90,
+                  "y": 6,
+                  "placedWidth": 80,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fixedRemainder",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 80
+        },
+        "layout": {
+          "id": "root",
+          "type": "v",
+          "children": [
+            {
+              "id": "a",
+              "type": "cell",
+              "fixed": 35
+            },
+            {
+              "id": "b",
+              "type": "cell",
+              "fixed": 15
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 80,
+            "height": 50,
+            "thickness": 3
+          },
+          "layout": {
+            "id": "root",
+            "type": "v",
+            "children": [
+              {
+                "id": "a",
+                "type": "cell",
+                "fixed": 35
+              },
+              {
+                "id": "b",
+                "type": "cell",
+                "fixed": 15
+              }
+            ]
+          },
+          "version": 1,
+          "manufacturing": {
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          }
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 35,
+            "h": 80
+          },
+          {
+            "id": "b",
+            "x": 35,
+            "y": 0,
+            "w": 65,
+            "h": 80
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "v",
+            "c": 35,
+            "a": 0,
+            "b": 80,
+            "id": "v_35.000_0.000_80.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 35,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 35,
+            "y": 80,
+            "mask": 8,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 35,
+            "y1": 0,
+            "x2": 35,
+            "y2": 80,
+            "length": 80,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 80,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 1,
+        "physicalConnectorCount": 0,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 1,
+          "panelPieceCount": 1,
+          "connectorCount": 0,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 80,
+                  "minX": 0,
+                  "maxX": 80,
+                  "width": 80,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 80,
+                  "startConnected": false,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 80,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "x",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 80
+        },
+        "layout": {
+          "id": "root",
+          "type": "v",
+          "children": [
+            {
+              "id": "l",
+              "type": "h",
+              "children": [
+                {
+                  "id": "a",
+                  "type": "cell"
+                },
+                {
+                  "id": "b",
+                  "type": "cell"
+                }
+              ]
+            },
+            {
+              "id": "r",
+              "type": "h",
+              "children": [
+                {
+                  "id": "c",
+                  "type": "cell"
+                },
+                {
+                  "id": "d",
+                  "type": "cell"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 80,
+            "height": 50,
+            "thickness": 3
+          },
+          "layout": {
+            "id": "root",
+            "type": "v",
+            "children": [
+              {
+                "id": "l",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "a",
+                    "type": "cell"
+                  },
+                  {
+                    "id": "b",
+                    "type": "cell"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "cell"
+                  },
+                  {
+                    "id": "d",
+                    "type": "cell"
+                  }
+                ]
+              }
+            ]
+          },
+          "version": 1,
+          "manufacturing": {
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          }
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 40,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "c",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "d",
+            "x": 50,
+            "y": 40,
+            "w": 50,
+            "h": 40
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "v",
+            "c": 50,
+            "a": 0,
+            "b": 80,
+            "id": "v_50.000_0.000_80.000"
+          },
+          {
+            "axis": "h",
+            "c": 40,
+            "a": 0,
+            "b": 100,
+            "id": "h_40.000_0.000_100.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 50,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 50,
+            "y": 40,
+            "mask": 15,
+            "kind": "X"
+          },
+          {
+            "id": "j2",
+            "x": 50,
+            "y": 80,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j3",
+            "x": 0,
+            "y": 40,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j4",
+            "x": 100,
+            "y": 40,
+            "mask": 2,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 50,
+            "y1": 0,
+            "x2": 50,
+            "y2": 40,
+            "length": 40,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P2",
+            "sourceId": "P2",
+            "x1": 50,
+            "y1": 40,
+            "x2": 50,
+            "y2": 80,
+            "length": 40,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P3",
+            "sourceId": "P3",
+            "x1": 50,
+            "y1": 40,
+            "x2": 0,
+            "y2": 40,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P4",
+            "sourceId": "P4",
+            "x1": 50,
+            "y1": 40,
+            "x2": 100,
+            "y2": 40,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 4,
+        "physicalConnectorCount": 1,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 5,
+          "panelPieceCount": 4,
+          "connectorCount": 1,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 2,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P3",
+                  "sourceId": "P3",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 3,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P4",
+                  "sourceId": "P4",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 60,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 40,
+                  "minX": 0,
+                  "maxX": 40,
+                  "width": 40,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 40,
+                  "startConnected": false,
+                  "endConnected": true,
+                  "x": 114,
+                  "y": 6,
+                  "placedWidth": 40,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 1,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P2",
+                  "sourceId": "P2",
+                  "start": 0,
+                  "end": 40,
+                  "minX": 0,
+                  "maxX": 40,
+                  "width": 40,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 40,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 158,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 40,
+                  "rotated": true
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 0,
+                  "id": "X1",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 6,
+                  "y": 50,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "offset-18",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 100
+        },
+        "manufacturing": {
+          "connectorMergeDistance": 18
+        },
+        "layout": {
+          "id": "root",
+          "type": "v",
+          "children": [
+            {
+              "id": "l",
+              "type": "h",
+              "children": [
+                {
+                  "id": "a",
+                  "type": "cell",
+                  "fixed": 40
+                },
+                {
+                  "id": "b",
+                  "type": "cell"
+                }
+              ]
+            },
+            {
+              "id": "r",
+              "type": "h",
+              "children": [
+                {
+                  "id": "c",
+                  "type": "cell",
+                  "fixed": 58
+                },
+                {
+                  "id": "d",
+                  "type": "cell"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 100,
+            "height": 50,
+            "thickness": 3
+          },
+          "manufacturing": {
+            "connectorMergeDistance": 18,
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          },
+          "layout": {
+            "id": "root",
+            "type": "v",
+            "children": [
+              {
+                "id": "l",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "a",
+                    "type": "cell",
+                    "fixed": 40
+                  },
+                  {
+                    "id": "b",
+                    "type": "cell"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "cell",
+                    "fixed": 58
+                  },
+                  {
+                    "id": "d",
+                    "type": "cell"
+                  }
+                ]
+              }
+            ]
+          },
+          "version": 1
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 40,
+            "w": 50,
+            "h": 60
+          },
+          {
+            "id": "c",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 58
+          },
+          {
+            "id": "d",
+            "x": 50,
+            "y": 58,
+            "w": 50,
+            "h": 42
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "v",
+            "c": 50,
+            "a": 0,
+            "b": 100,
+            "id": "v_50.000_0.000_100.000"
+          },
+          {
+            "axis": "h",
+            "c": 40,
+            "a": 0,
+            "b": 50,
+            "id": "h_40.000_0.000_50.000"
+          },
+          {
+            "axis": "h",
+            "c": 58,
+            "a": 50,
+            "b": 100,
+            "id": "h_58.000_50.000_100.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 50,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 50,
+            "y": 40,
+            "mask": 14,
+            "kind": "T"
+          },
+          {
+            "id": "j2",
+            "x": 50,
+            "y": 58,
+            "mask": 13,
+            "kind": "T"
+          },
+          {
+            "id": "j3",
+            "x": 50,
+            "y": 100,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j4",
+            "x": 0,
+            "y": 40,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j5",
+            "x": 100,
+            "y": 58,
+            "mask": 2,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 50,
+            "y1": 0,
+            "x2": 50,
+            "y2": 40,
+            "length": 40,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P2",
+            "sourceId": "P3",
+            "x1": 50,
+            "y1": 40,
+            "x2": 0,
+            "y2": 40,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P3",
+            "sourceId": "P4",
+            "x1": 50,
+            "y1": 58,
+            "x2": 50,
+            "y2": 100,
+            "length": 42,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 42,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P4",
+            "sourceId": "P5",
+            "x1": 50,
+            "y1": 58,
+            "x2": 100,
+            "y2": 58,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "XO1",
+            "plateId": "P2",
+            "x": 50,
+            "y": 49,
+            "length": 18,
+            "externalMaskA": 10,
+            "externalMaskB": 5
+          }
+        ],
+        "logicalPanelCount": 5,
+        "physicalConnectorCount": 1,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 5,
+          "panelPieceCount": 4,
+          "connectorCount": 1,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 1,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P2",
+                  "sourceId": "P2",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 3,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P4",
+                  "sourceId": "P4",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 60,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 2,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P3",
+                  "sourceId": "P3",
+                  "start": 0,
+                  "end": 42,
+                  "minX": 0,
+                  "maxX": 42,
+                  "width": 42,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 42,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 114,
+                  "y": 6,
+                  "placedWidth": 42,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "offset",
+                  "offsetIndex": 0,
+                  "id": "X_OFFSET1",
+                  "width": 22.5,
+                  "height": 40.5,
+                  "gap": 4,
+                  "connectorInset": 11.25,
+                  "minSourceX": 50,
+                  "minSourceY": 40,
+                  "x": 6,
+                  "y": 16.2,
+                  "placedWidth": 22.5,
+                  "placedHeight": 40.5,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 40,
+                  "minX": 0,
+                  "maxX": 40,
+                  "width": 40,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 40,
+                  "startConnected": false,
+                  "endConnected": true,
+                  "x": 160,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 40,
+                  "rotated": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "offset-17",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 100
+        },
+        "manufacturing": {
+          "connectorMergeDistance": 17
+        },
+        "layout": {
+          "id": "root",
+          "type": "v",
+          "children": [
+            {
+              "id": "l",
+              "type": "h",
+              "children": [
+                {
+                  "id": "a",
+                  "type": "cell",
+                  "fixed": 40
+                },
+                {
+                  "id": "b",
+                  "type": "cell"
+                }
+              ]
+            },
+            {
+              "id": "r",
+              "type": "h",
+              "children": [
+                {
+                  "id": "c",
+                  "type": "cell",
+                  "fixed": 58
+                },
+                {
+                  "id": "d",
+                  "type": "cell"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 100,
+            "height": 50,
+            "thickness": 3
+          },
+          "manufacturing": {
+            "connectorMergeDistance": 17,
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          },
+          "layout": {
+            "id": "root",
+            "type": "v",
+            "children": [
+              {
+                "id": "l",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "a",
+                    "type": "cell",
+                    "fixed": 40
+                  },
+                  {
+                    "id": "b",
+                    "type": "cell"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "cell",
+                    "fixed": 58
+                  },
+                  {
+                    "id": "d",
+                    "type": "cell"
+                  }
+                ]
+              }
+            ]
+          },
+          "version": 1
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 40,
+            "w": 50,
+            "h": 60
+          },
+          {
+            "id": "c",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 58
+          },
+          {
+            "id": "d",
+            "x": 50,
+            "y": 58,
+            "w": 50,
+            "h": 42
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "v",
+            "c": 50,
+            "a": 0,
+            "b": 100,
+            "id": "v_50.000_0.000_100.000"
+          },
+          {
+            "axis": "h",
+            "c": 40,
+            "a": 0,
+            "b": 50,
+            "id": "h_40.000_0.000_50.000"
+          },
+          {
+            "axis": "h",
+            "c": 58,
+            "a": 50,
+            "b": 100,
+            "id": "h_58.000_50.000_100.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 50,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 50,
+            "y": 40,
+            "mask": 14,
+            "kind": "T"
+          },
+          {
+            "id": "j2",
+            "x": 50,
+            "y": 58,
+            "mask": 13,
+            "kind": "T"
+          },
+          {
+            "id": "j3",
+            "x": 50,
+            "y": 100,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j4",
+            "x": 0,
+            "y": 40,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j5",
+            "x": 100,
+            "y": 58,
+            "mask": 2,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 50,
+            "y1": 0,
+            "x2": 50,
+            "y2": 40,
+            "length": 40,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P2",
+            "sourceId": "P2",
+            "x1": 50,
+            "y1": 40,
+            "x2": 50,
+            "y2": 58,
+            "length": 18,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 18,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P3",
+            "sourceId": "P3",
+            "x1": 50,
+            "y1": 40,
+            "x2": 0,
+            "y2": 40,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P4",
+            "sourceId": "P4",
+            "x1": 50,
+            "y1": 58,
+            "x2": 50,
+            "y2": 100,
+            "length": 42,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 42,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P5",
+            "sourceId": "P5",
+            "x1": 50,
+            "y1": 58,
+            "x2": 100,
+            "y2": 58,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 5,
+        "physicalConnectorCount": 2,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 7,
+          "panelPieceCount": 5,
+          "connectorCount": 2,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 2,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P3",
+                  "sourceId": "P3",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 4,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P5",
+                  "sourceId": "P5",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 60,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 3,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P4",
+                  "sourceId": "P4",
+                  "start": 0,
+                  "end": 42,
+                  "minX": 0,
+                  "maxX": 42,
+                  "width": 42,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 42,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 114,
+                  "y": 6,
+                  "placedWidth": 42,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 40,
+                  "minX": 0,
+                  "maxX": 40,
+                  "width": 40,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 40,
+                  "startConnected": false,
+                  "endConnected": true,
+                  "x": 160,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 40,
+                  "rotated": true
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 0,
+                  "id": "T1",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 6,
+                  "y": 50,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 1,
+                  "id": "T2",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 6,
+                  "y": 16.2,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 1,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P2",
+                  "sourceId": "P2",
+                  "start": 0,
+                  "end": 18,
+                  "minX": 0,
+                  "maxX": 18,
+                  "width": 18,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 18,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 6,
+                  "y": 76.5,
+                  "placedWidth": 6.2,
+                  "placedHeight": 18,
+                  "rotated": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "offset-0",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 100
+        },
+        "manufacturing": {
+          "connectorMergeDistance": 0
+        },
+        "layout": {
+          "id": "root",
+          "type": "v",
+          "children": [
+            {
+              "id": "l",
+              "type": "h",
+              "children": [
+                {
+                  "id": "a",
+                  "type": "cell",
+                  "fixed": 40
+                },
+                {
+                  "id": "b",
+                  "type": "cell"
+                }
+              ]
+            },
+            {
+              "id": "r",
+              "type": "h",
+              "children": [
+                {
+                  "id": "c",
+                  "type": "cell",
+                  "fixed": 58
+                },
+                {
+                  "id": "d",
+                  "type": "cell"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 100,
+            "height": 50,
+            "thickness": 3
+          },
+          "manufacturing": {
+            "connectorMergeDistance": 0,
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          },
+          "layout": {
+            "id": "root",
+            "type": "v",
+            "children": [
+              {
+                "id": "l",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "a",
+                    "type": "cell",
+                    "fixed": 40
+                  },
+                  {
+                    "id": "b",
+                    "type": "cell"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "cell",
+                    "fixed": 58
+                  },
+                  {
+                    "id": "d",
+                    "type": "cell"
+                  }
+                ]
+              }
+            ]
+          },
+          "version": 1
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 40,
+            "w": 50,
+            "h": 60
+          },
+          {
+            "id": "c",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 58
+          },
+          {
+            "id": "d",
+            "x": 50,
+            "y": 58,
+            "w": 50,
+            "h": 42
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "v",
+            "c": 50,
+            "a": 0,
+            "b": 100,
+            "id": "v_50.000_0.000_100.000"
+          },
+          {
+            "axis": "h",
+            "c": 40,
+            "a": 0,
+            "b": 50,
+            "id": "h_40.000_0.000_50.000"
+          },
+          {
+            "axis": "h",
+            "c": 58,
+            "a": 50,
+            "b": 100,
+            "id": "h_58.000_50.000_100.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 50,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 50,
+            "y": 40,
+            "mask": 14,
+            "kind": "T"
+          },
+          {
+            "id": "j2",
+            "x": 50,
+            "y": 58,
+            "mask": 13,
+            "kind": "T"
+          },
+          {
+            "id": "j3",
+            "x": 50,
+            "y": 100,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j4",
+            "x": 0,
+            "y": 40,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j5",
+            "x": 100,
+            "y": 58,
+            "mask": 2,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 50,
+            "y1": 0,
+            "x2": 50,
+            "y2": 40,
+            "length": 40,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P2",
+            "sourceId": "P2",
+            "x1": 50,
+            "y1": 40,
+            "x2": 50,
+            "y2": 58,
+            "length": 18,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 18,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P3",
+            "sourceId": "P3",
+            "x1": 50,
+            "y1": 40,
+            "x2": 0,
+            "y2": 40,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P4",
+            "sourceId": "P4",
+            "x1": 50,
+            "y1": 58,
+            "x2": 50,
+            "y2": 100,
+            "length": 42,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 42,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          },
+          {
+            "id": "P5",
+            "sourceId": "P5",
+            "x1": 50,
+            "y1": 58,
+            "x2": 100,
+            "y2": 58,
+            "length": 50,
+            "fit": {
+              "fits": true,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 5,
+        "physicalConnectorCount": 2,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 7,
+          "panelPieceCount": 5,
+          "connectorCount": 2,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 2,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P3",
+                  "sourceId": "P3",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 4,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P5",
+                  "sourceId": "P5",
+                  "start": 0,
+                  "end": 50,
+                  "minX": 0,
+                  "maxX": 50,
+                  "width": 50,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 50,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 60,
+                  "y": 6,
+                  "placedWidth": 50,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 3,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P4",
+                  "sourceId": "P4",
+                  "start": 0,
+                  "end": 42,
+                  "minX": 0,
+                  "maxX": 42,
+                  "width": 42,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 42,
+                  "startConnected": true,
+                  "endConnected": false,
+                  "x": 114,
+                  "y": 6,
+                  "placedWidth": 42,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 40,
+                  "minX": 0,
+                  "maxX": 40,
+                  "width": 40,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 40,
+                  "startConnected": false,
+                  "endConnected": true,
+                  "x": 160,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 40,
+                  "rotated": true
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 0,
+                  "id": "T1",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 6,
+                  "y": 50,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "connector",
+                  "connectorIndex": 1,
+                  "id": "T2",
+                  "width": 22.5,
+                  "height": 22.5,
+                  "gap": 4,
+                  "x": 6,
+                  "y": 16.2,
+                  "placedWidth": 22.5,
+                  "placedHeight": 22.5,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 1,
+                  "pieceIndex": 0,
+                  "pieceCount": 1,
+                  "id": "P2",
+                  "sourceId": "P2",
+                  "start": 0,
+                  "end": 18,
+                  "minX": 0,
+                  "maxX": 18,
+                  "width": 18,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 18,
+                  "startConnected": true,
+                  "endConnected": true,
+                  "x": 6,
+                  "y": 76.5,
+                  "placedWidth": 6.2,
+                  "placedHeight": 18,
+                  "rotated": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "differentSegmentation",
+      "input": {
+        "settings": {
+          "width": 210,
+          "depth": 90
+        },
+        "layout": {
+          "id": "root",
+          "type": "h",
+          "children": [
+            {
+              "id": "a",
+              "type": "cell"
+            },
+            {
+              "id": "b",
+              "type": "cell"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 210,
+            "depth": 90,
+            "height": 50,
+            "thickness": 3
+          },
+          "layout": {
+            "id": "root",
+            "type": "h",
+            "children": [
+              {
+                "id": "a",
+                "type": "cell"
+              },
+              {
+                "id": "b",
+                "type": "cell"
+              }
+            ]
+          },
+          "version": 1,
+          "manufacturing": {
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "bedMargin": 4,
+            "usableWidth": 172,
+            "usableDepth": 172,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          }
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 210,
+            "h": 45
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 45,
+            "w": 210,
+            "h": 45
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "h",
+            "c": 45,
+            "a": 0,
+            "b": 210,
+            "id": "h_45.000_0.000_210.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 0,
+            "y": 45,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 210,
+            "y": 45,
+            "mask": 2,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 0,
+            "y1": 45,
+            "x2": 210,
+            "y2": 45,
+            "length": 210,
+            "fit": {
+              "fits": true,
+              "angle": 36.8,
+              "width": 171.868,
+              "depth": 130.759,
+              "overflow": 0
+            },
+            "pieceCount": 1
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 1,
+        "physicalConnectorCount": 0,
+        "project": {
+          "printer": "a1-mini",
+          "printerName": "Bambu Lab A1 mini",
+          "bedWidth": 180,
+          "bedDepth": 180,
+          "usableWidth": 172,
+          "usableDepth": 172,
+          "margin": 4,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 2,
+          "panelPieceCount": 2,
+          "connectorCount": 0,
+          "plates": [
+            {
+              "index": 0,
+              "name": "Placa 1",
+              "items": [
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 0,
+                  "pieceCount": 2,
+                  "id": "P1.1",
+                  "sourceId": "P1",
+                  "start": 0,
+                  "end": 105,
+                  "minX": 0,
+                  "maxX": 113,
+                  "width": 113,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 210,
+                  "startConnected": false,
+                  "endConnected": false,
+                  "x": 6,
+                  "y": 6,
+                  "placedWidth": 113,
+                  "placedHeight": 6.2,
+                  "rotated": false
+                },
+                {
+                  "type": "panel",
+                  "panelIndex": 0,
+                  "pieceIndex": 1,
+                  "pieceCount": 2,
+                  "id": "P1.2",
+                  "sourceId": "P1",
+                  "start": 105,
+                  "end": 210,
+                  "minX": 97,
+                  "maxX": 210,
+                  "width": 113,
+                  "height": 6.2,
+                  "gap": 4,
+                  "length": 210,
+                  "startConnected": false,
+                  "endConnected": false,
+                  "x": 123,
+                  "y": 6,
+                  "placedWidth": 6.2,
+                  "placedHeight": 113,
+                  "rotated": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy",
+      "input": {
+        "settings": {
+          "height": 37,
+          "thickness": 9
+        },
+        "layout": {
+          "id": "root",
+          "type": "cell"
+        },
+        "manufacturing": {
+          "printer": "p1s",
+          "clearance": 0.35,
+          "lightweightPanels": true,
+          "connectorHeight": 99
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 436,
+            "depth": 480,
+            "height": 37,
+            "thickness": 9
+          },
+          "layout": {
+            "id": "root",
+            "type": "cell"
+          },
+          "manufacturing": {
+            "printer": "p1s",
+            "clearance": 0.35,
+            "lightweightPanels": true,
+            "connectorHeight": 37,
+            "printerName": "Bambu Lab P1S",
+            "bedWidth": 256,
+            "bedDepth": 256,
+            "bedMargin": 5,
+            "usableWidth": 246,
+            "usableDepth": 246,
+            "panelThickness": 2,
+            "connectorClearance": 0.35,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "honeycomb"
+          },
+          "version": 1
+        },
+        "cells": [
+          {
+            "id": "root",
+            "x": 0,
+            "y": 0,
+            "w": 436,
+            "h": 480
+          }
+        ],
+        "dividers": [],
+        "junctions": [],
+        "panels": [],
+        "offsets": [],
+        "logicalPanelCount": 0,
+        "physicalConnectorCount": 0,
+        "project": {
+          "printer": "p1s",
+          "printerName": "Bambu Lab P1S",
+          "bedWidth": 256,
+          "bedDepth": 256,
+          "usableWidth": 246,
+          "usableDepth": 246,
+          "margin": 5,
+          "gap": 4,
+          "jointLength": 8,
+          "panelFootprintDepth": 6.2,
+          "partCount": 0,
+          "panelPieceCount": 0,
+          "connectorCount": 0,
+          "plates": []
+        }
+      }
+    },
+    {
+      "id": "invalidBed",
+      "input": {
+        "settings": {
+          "width": 100,
+          "depth": 80
+        },
+        "manufacturing": {
+          "bedMargin": 100
+        },
+        "layout": {
+          "id": "root",
+          "type": "v",
+          "children": [
+            {
+              "id": "l",
+              "type": "h",
+              "children": [
+                {
+                  "id": "a",
+                  "type": "cell"
+                },
+                {
+                  "id": "b",
+                  "type": "cell"
+                }
+              ]
+            },
+            {
+              "id": "r",
+              "type": "h",
+              "children": [
+                {
+                  "id": "c",
+                  "type": "cell"
+                },
+                {
+                  "id": "d",
+                  "type": "cell"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "document": {
+          "settings": {
+            "width": 100,
+            "depth": 80,
+            "height": 50,
+            "thickness": 3
+          },
+          "manufacturing": {
+            "bedMargin": 100,
+            "printer": "a1-mini",
+            "printerName": "Bambu Lab A1 mini",
+            "bedWidth": 180,
+            "bedDepth": 180,
+            "usableWidth": 1,
+            "usableDepth": 1,
+            "panelThickness": 2,
+            "connectorClearance": 0.2,
+            "connectorHeight": 50,
+            "connectorMergeDistance": 18,
+            "minimumPanelSegment": 16,
+            "panelStructure": "solid",
+            "lightweightPanels": false
+          },
+          "layout": {
+            "id": "root",
+            "type": "v",
+            "children": [
+              {
+                "id": "l",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "a",
+                    "type": "cell"
+                  },
+                  {
+                    "id": "b",
+                    "type": "cell"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "type": "h",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "cell"
+                  },
+                  {
+                    "id": "d",
+                    "type": "cell"
+                  }
+                ]
+              }
+            ]
+          },
+          "version": 1
+        },
+        "cells": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 40,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "c",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 40
+          },
+          {
+            "id": "d",
+            "x": 50,
+            "y": 40,
+            "w": 50,
+            "h": 40
+          }
+        ],
+        "dividers": [
+          {
+            "axis": "v",
+            "c": 50,
+            "a": 0,
+            "b": 80,
+            "id": "v_50.000_0.000_80.000"
+          },
+          {
+            "axis": "h",
+            "c": 40,
+            "a": 0,
+            "b": 100,
+            "id": "h_40.000_0.000_100.000"
+          }
+        ],
+        "junctions": [
+          {
+            "id": "j0",
+            "x": 50,
+            "y": 0,
+            "mask": 4,
+            "kind": "END"
+          },
+          {
+            "id": "j1",
+            "x": 50,
+            "y": 40,
+            "mask": 15,
+            "kind": "X"
+          },
+          {
+            "id": "j2",
+            "x": 50,
+            "y": 80,
+            "mask": 8,
+            "kind": "END"
+          },
+          {
+            "id": "j3",
+            "x": 0,
+            "y": 40,
+            "mask": 1,
+            "kind": "END"
+          },
+          {
+            "id": "j4",
+            "x": 100,
+            "y": 40,
+            "mask": 2,
+            "kind": "END"
+          }
+        ],
+        "panels": [
+          {
+            "id": "P1",
+            "sourceId": "P1",
+            "x1": 50,
+            "y1": 0,
+            "x2": 50,
+            "y2": 40,
+            "length": 40,
+            "fit": {
+              "fits": false,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 44.2
+            },
+            "pieceCount": 40
+          },
+          {
+            "id": "P2",
+            "sourceId": "P2",
+            "x1": 50,
+            "y1": 40,
+            "x2": 50,
+            "y2": 80,
+            "length": 40,
+            "fit": {
+              "fits": false,
+              "angle": 0,
+              "width": 40,
+              "depth": 6.2,
+              "overflow": 44.2
+            },
+            "pieceCount": 40
+          },
+          {
+            "id": "P3",
+            "sourceId": "P3",
+            "x1": 50,
+            "y1": 40,
+            "x2": 0,
+            "y2": 40,
+            "length": 50,
+            "fit": {
+              "fits": false,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 54.2
+            },
+            "pieceCount": 50
+          },
+          {
+            "id": "P4",
+            "sourceId": "P4",
+            "x1": 50,
+            "y1": 40,
+            "x2": 100,
+            "y2": 40,
+            "length": 50,
+            "fit": {
+              "fits": false,
+              "angle": 0,
+              "width": 50,
+              "depth": 6.2,
+              "overflow": 54.2
+            },
+            "pieceCount": 50
+          }
+        ],
+        "offsets": [],
+        "logicalPanelCount": 4,
+        "physicalConnectorCount": 1,
+        "planningError": "A peça X1 não cabe orientada na área útil de 1 × 1 mm."
+      }
+    }
+  ]
+}
