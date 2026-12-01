@@ -1,4 +1,5 @@
 import { round, type Analysis, type Rect } from "./geometry.ts";
+import { wallBounds } from "./wall.ts";
 
 type Part = { id: string; width: number; height: number; gap: number };
 type PanelPart = Part & {
@@ -8,12 +9,18 @@ type PanelPart = Part & {
 };
 type ConnectorPart = Part & { type: "connector"; connectorIndex: number };
 type OffsetPart = Part & { type: "offset"; offsetIndex: number; connectorInset: number; minSourceX: number; minSourceY: number };
-type PrintPart = PanelPart | ConnectorPart | OffsetPart;
+type WallPart = Part & { type: "wall"; wallIndex: number; minX: number; half: number };
+type PrintPart = PanelPart | ConnectorPart | OffsetPart | WallPart;
 export type PlacedPart = PrintPart & { x: number; y: number; placedWidth: number; placedHeight: number; rotated: boolean };
 type Bin = { free: Rect[]; items: PlacedPart[] };
 type Placement = Rect & { rotated: boolean; shortSide: number; area: number; longSide: number };
 export const PRINT_GAP = 4;
 export const JOINT_LENGTH = 8;
+/**
+ * As sapatas são retângulos cheios: com 4 mm entre faces planas, as abas de aderência
+ * (brim de 3 mm) de duas peças vizinhas sobrepõem-se e o Bambu Studio acusa conflito.
+ */
+export const WALL_PRINT_GAP = 10;
 
 function findSpace(bin: Bin, part: PrintPart) {
   let best: Placement | undefined;
@@ -86,6 +93,14 @@ export function planPrint(analysis: Analysis) {
     connectorInset: connectorFootprint / 2, minSourceX: Math.min(a.x, b.x), minSourceY: Math.min(a.y, b.y),
   }));
 
+  analysis.wallConnectors.forEach(({ half }, wallIndex) => {
+    const bounds = wallBounds(m, half);
+    parts.push({
+      type: "wall", wallIndex, id: `W${wallIndex + 1}`, gap: WALL_PRINT_GAP, minX: bounds.minX, half,
+      width: round(bounds.maxX - bounds.minX), height: round(2 * half),
+    });
+  });
+
   parts.sort((a, b) => Math.max(b.width, b.height) - Math.max(a.width, a.height) ||
     b.width * b.height - a.width * a.height || a.id.localeCompare(b.id));
   const bins: Bin[] = [];
@@ -105,7 +120,7 @@ export function planPrint(analysis: Analysis) {
     const { bin, space } = best;
     bin.free = remainingSpace(bin.free, space);
     bin.items.push({
-      ...part, x: round(margin + space.x + gap / 2), y: round(margin + space.y + gap / 2),
+      ...part, x: round(margin + space.x + part.gap / 2), y: round(margin + space.y + part.gap / 2),
       placedWidth: space.rotated ? part.height : part.width, placedHeight: space.rotated ? part.width : part.height,
       rotated: space.rotated,
     });
