@@ -25,6 +25,8 @@ export type LayoutNode = Extra & {
 };
 
 const defaultSettings = { width: 436, depth: 480, height: 50, thickness: 3 };
+/** Valores de fabrico de um projeto novo. */
+export const defaultManufacturing = { printer: "a1", panelThickness: 1.3, connectorClearance: 0.4 } as const;
 export type Dimension = keyof typeof defaultSettings;
 export type Settings = Extra & typeof defaultSettings;
 export type Manufacturing = Extra & {
@@ -85,7 +87,7 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
     settings[key] = Math.max(1, (Number.isFinite(number) && number) || defaultSettings[key]);
   }
   const raw = fields(input.manufacturing);
-  const printer = typeof raw.printer === "string" && Object.hasOwn(printers, raw.printer) ? raw.printer as Printer : "a1-mini";
+  const printer = typeof raw.printer === "string" && Object.hasOwn(printers, raw.printer) ? raw.printer as Printer : defaultManufacturing.printer;
   const preset = printers[printer];
   const bedWidth = bounded(raw.bedWidth, preset.width, 1);
   const bedDepth = bounded(raw.bedDepth, preset.depth, 1);
@@ -106,8 +108,8 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
       bedMargin,
       usableWidth: Math.max(1, bedWidth - 2 * bedMargin),
       usableDepth: Math.max(1, bedDepth - 2 * bedMargin),
-      panelThickness: bounded(raw.panelThickness, 2, 0.5),
-      connectorClearance: bounded(raw.connectorClearance ?? raw.clearance, 0.2, 0),
+      panelThickness: bounded(raw.panelThickness, defaultManufacturing.panelThickness, 0.5),
+      connectorClearance: bounded(raw.connectorClearance ?? raw.clearance, defaultManufacturing.connectorClearance, 0),
       connectorHeight: settings.height,
       connectorMergeDistance: bounded(raw.connectorMergeDistance, 18, 0),
       minimumPanelSegment: bounded(raw.minimumPanelSegment, 16, 0),
