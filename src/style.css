@@ -241,7 +241,6 @@ button svg { flex: 0 0 auto; }
 .junction.selectable:hover circle { stroke: var(--accent); }
 .junction.picked circle { fill: var(--accent); stroke: var(--accent); }
 .junction.picked text { fill: var(--on-accent); }
-.wall-shoe { fill: var(--draw-2); opacity: .75; pointer-events: none; }
 .connector-highlight { pointer-events: none; }
 .connector-highlight circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
 .connector-highlight line { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }

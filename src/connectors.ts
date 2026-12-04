@@ -1,7 +1,7 @@
-import type { Analysis, Axis, Connector, Junction } from "./geometry.ts";
+import type { Analysis, Axis, Connector } from "./geometry.ts";
 import { connectorRotation } from "./scad.ts";
 
-export type ConnectorKind = Connector["kind"] | "offset" | "W";
+export type ConnectorKind = Connector["kind"] | "offset";
 export type ConnectorItem = {
   /** Same identifier the 3MF project uses for the printed part. */
   code: string;
@@ -10,7 +10,7 @@ export type ConnectorItem = {
   y: number;
   rotation: number;
   /** Graph nodes covered by the part: one for L/T/X, two for a composite T–T connector. */
-  nodes: Junction[];
+  nodes: Connector[];
   absorbed?: { panelId: string; length: number; axis: Axis };
 };
 
@@ -19,7 +19,6 @@ export const connectorNames: Record<ConnectorKind, string> = {
   T: "Junção T",
   X: "Cruzamento X",
   offset: "Composto T–T",
-  W: "Sapata de parede",
 };
 
 export function listConnectors(analysis: Analysis): ConnectorItem[] {
@@ -31,9 +30,6 @@ export function listConnectors(analysis: Analysis): ConnectorItem[] {
     ...analysis.offsets.map((offset, index): ConnectorItem => ({
       code: `X_OFFSET${index + 1}`, kind: "offset", x: offset.x, y: offset.y, rotation: 0, nodes: [offset.a, offset.b],
       absorbed: { panelId: offset.plateId, length: offset.length, axis: offset.axis },
-    })),
-    ...analysis.wallConnectors.map((wall, index): ConnectorItem => ({
-      code: `W${index + 1}`, kind: "W", x: wall.x, y: wall.y, rotation: wall.rotation, nodes: [wall.node],
     })),
   ];
 }

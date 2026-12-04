@@ -1,7 +1,7 @@
 import { createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import type { Analysis, Region } from "./geometry.ts";
-import { changeType, newCell, nodeNames, printers, structureNames, wallMode, wallModes, type WallMode, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
+import { frameInset, type Analysis, type Region } from "./geometry.ts";
+import { changeType, newCell, nodeNames, printers, structureNames, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
 import type { PrintProject } from "./packing.ts";
 import { connectorNames, type ConnectorItem } from "./connectors.ts";
 import { aria, Field, Icon, measure } from "./ui.tsx";
@@ -216,15 +216,9 @@ const structureNotes = {
   honeycomb: "Duas capas e uma rede hexagonal com células vazias no interior.",
 };
 
-const wallNotes: Record<WallMode, string> = {
-  spring: "Cada ponta encostada à parede encaixa numa sapata com base larga e lâmina flexível. A lâmina comprime cerca de 1 mm ao montar e mantém a grelha sob pressão entre as paredes.",
-  plate: "Cada ponta encostada à parede encaixa numa sapata de base larga e plana, rente à parede. Exige medidas internas exatas.",
-  none: "As pontas tocam a parede diretamente, sem peça de apoio.",
-};
-
 export function PrintEditor(props: {
   analysis: Analysis; project: PrintProject | undefined; preset: (printer: Printer) => void;
-  update: (key: keyof Manufacturing, value: string | number, draft?: boolean) => void;
+  update: (key: keyof Manufacturing, value: string | number | boolean, draft?: boolean) => void;
 }) {
   const manufacturing = () => props.analysis.document.manufacturing;
   return <div class="panel-content print-editor">
@@ -261,13 +255,16 @@ export function PrintEditor(props: {
       </div>
       <p class="note">{structureNotes[manufacturing().panelStructure]}</p>
       <div class="form-grid">
-        <Field label="Pontas na parede da gaveta" full>
-          <select value={wallMode(manufacturing())} onChange={event => props.update("wallConnectors", event.currentTarget.value)}>
-            <For each={Object.entries(wallModes)}>{([value, label]) => <option value={value}>{label}</option>}</For>
+        <Field label="Moldura exterior" full>
+          <select value={manufacturing().outerFrame ? "on" : "off"} onChange={event => props.update("outerFrame", event.currentTarget.value === "on")}>
+            <option value="off">Sem moldura</option>
+            <option value="on">Com moldura</option>
           </select>
         </Field>
       </div>
-      <p class="note">{wallNotes[wallMode(manufacturing())]}</p>
+      <p class="note">{manufacturing().outerFrame
+        ? `Quatro divisórias encostadas às paredes fecham a grelha numa caixa. As divisórias que chegam à parede encaixam num T da moldura e os cantos levam conectores L. O interior útil reduz ${measure(frameInset(manufacturing()))} mm de cada lado.`
+        : "As divisórias que chegam à parede terminam numa ponta livre encostada à gaveta."}</p>
     </section>
   </div>;
 }

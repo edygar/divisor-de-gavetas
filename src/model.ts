@@ -9,8 +9,6 @@ export const printers = {
 
 export const nodeNames = { cell: "Compartimento", h: "Linhas", v: "Colunas" } as const;
 export const structureNames = { solid: "Maciça", hollow: "Oca reforçada", honeycomb: "Honeycomb" } as const;
-export const wallModes = { none: "Sem sapata", spring: "Sapata com mola", plate: "Sapata plana" } as const;
-export type WallMode = keyof typeof wallModes;
 export type NodeType = keyof typeof nodeNames;
 export type Printer = keyof typeof printers;
 export type Structure = keyof typeof structureNames;
@@ -44,11 +42,9 @@ export type Manufacturing = Extra & {
   minimumPanelSegment: number;
   panelStructure: Structure;
   lightweightPanels: boolean;
-  /** Peça nas pontas que tocam as paredes da gaveta. Opcional; ausente equivale a "none". */
-  wallConnectors?: WallMode;
+  /** Moldura exterior encostada às paredes da gaveta. Opcional; ausente equivale a desligada. */
+  outerFrame?: boolean;
 };
-
-export const wallMode = (m: Manufacturing): WallMode => m.wallConnectors ?? "none";
 
 export type ProjectDocument = Extra & {
   version: 1;
@@ -117,8 +113,8 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
       lightweightPanels: panelStructure !== "solid",
     },
   };
-  // Opcional: só fica no documento quando é um modo válido, para manter os documentos de referência intactos.
-  if (!(typeof raw.wallConnectors === "string" && Object.hasOwn(wallModes, raw.wallConnectors))) delete document.manufacturing.wallConnectors;
+  // Só fica no documento quando ligada, para manter intactos os documentos de referência.
+  if (raw.outerFrame !== true) delete document.manufacturing.outerFrame;
   return document;
 }
 

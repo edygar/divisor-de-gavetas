@@ -79,8 +79,7 @@ module fitted_tip(reach) {
     }
 }
 
-// Pontas: 0 livre, 1 conector, 2 sapata de parede.
-function end_inset(kind) = kind == 2 ? wall_inset : kind == 1 ? socket_inset * scale_xy : 0;
+function end_inset(connected) = connected ? socket_inset * scale_xy : 0;
 
 module panel_shape(length, connected_start, connected_end) {
     begin = end_inset(connected_start);
@@ -152,44 +151,6 @@ module connector_model(row) {
         profile(row[2] == "L" ? l_profile : row[2] == "T" ? t_profile : x_profile);
 }
 
-// Sapata de parede. Referencial local: parede em x = 0, divisória a sair em +x.
-module wall_spring_leaf(half) {
-    back = wall_inset - wall_plate;
-    sag = back + wall_preload;
-    radius = (half * half + sag * sag) / (2 * sag);
-    if (sag > wall_leaf) intersection() {
-        translate([radius - wall_preload, 0]) difference() {
-            circle(r = radius, $fa = 1, $fs = 0.3);
-            circle(r = radius - wall_leaf, $fa = 1, $fs = 0.3);
-        }
-        translate([-wall_preload - 1, -half]) square([back + wall_preload + 1.5, 2 * half]);
-    }
-}
-
-module wall_profile(half) {
-    tip = tip_depth * scale_xy;
-    boss_half = 3.1 * scale_xy + wall_boss_wall;
-    boss_start = wall_inset - wall_plate / 2;
-    boss_end = wall_inset + tip + wall_collar;
-    difference() {
-        union() {
-            translate([wall_inset - wall_plate, -half]) square([wall_plate, 2 * half]);
-            translate([boss_start, -boss_half]) offset(r = 0.6) offset(delta = -0.6)
-                square([boss_end - boss_start, 2 * boss_half]);
-            if (wall_spring) wall_spring_leaf(half);
-        }
-        // Cavidade com a forma nominal da ponta: a ponta encaixada recua `fit`, que fica como folga.
-        translate([wall_inset, 0]) union() {
-            scale([scale_xy, scale_xy]) polygon(tip_profile);
-            translate([tip - 0.08, -panel_thickness / 2]) square([boss_end, panel_thickness]);
-        }
-    }
-}
-
-module wall_model(row) {
-    translate([row[0], row[1], 0]) rotate([0, 0, row[2]]) linear_extrude(panel_height) wall_profile(row[3]);
-}
-
 module offset_model(row) {
     a = row[0];
     b = row[1];
@@ -215,12 +176,6 @@ module scene(mode) {
         color([0.10, 0.35, 0.27])
             if (flat) connector_model([(i % 8) * 30, -40 - floor(i / 8) * 30, c[2], c[3]]);
             else translate([0, 0, raised ? (i % 3 + 1) * 22 : 0]) connector_model(c);
-    }
-    if (len(walls)) for (i = [0 : len(walls) - 1]) {
-        w = walls[i];
-        color([0.10, 0.35, 0.27])
-            if (flat) translate([(i % 8) * 30, -130 - floor(i / 8) * 30, 0]) wall_model([0, 0, 0, w[3]]);
-            else translate([0, 0, raised ? (i % 3 + 1) * 22 : 0]) wall_model(w);
     }
     if (len(offsets)) for (i = [0 : len(offsets) - 1]) {
         a = offsets[i][0];
