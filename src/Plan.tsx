@@ -1,5 +1,6 @@
 import { createEffect, createMemo, For, onSettled, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { createResizeObserver } from "@solid-primitives/resize-observer";
 import type { Analysis, Panel, Region } from "./geometry.ts";
 import { aria, Icon, measure } from "./ui.tsx";
 import { nodeNames } from "./model.ts";
@@ -109,14 +110,10 @@ export default function Plan(props: {
   }
   onSettled(() => {
     center();
-    const observer = new ResizeObserver(scheduleLabels);
-    observer.observe(svg);
     void document.fonts.ready.then(() => { if (svg.isConnected) scheduleLabels(); });
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(layoutFrame);
-    };
+    return () => cancelAnimationFrame(layoutFrame);
   });
+  createResizeObserver(() => svg, scheduleLabels);
   createEffect(() => [props.analysis, props.diagnostic, props.visible], scheduleLabels);
   createEffect(() => props.recenter, () => {
     const frame = requestAnimationFrame(center);
@@ -164,10 +161,6 @@ export default function Plan(props: {
               </Show>;
             }}</For>
           </g>}</Show>
-          <For each={props.analysis.wallConnectors}>{wall =>
-            <rect class="wall-shoe" aria-hidden="true" transform={`translate(${wall.x} ${wall.y}) rotate(${wall.rotation})`}
-              x="0.6" y={-wall.half} width="2.4" height={2 * wall.half} rx="0.6" />
-          }</For>
           <For each={props.analysis.cells}>{cell => <CellLabel cell={cell} />}</For>
           <g class="outer-dimension">
             <path d={`M0 -9V-21M0 -15H${width()}M${width()} -9V-21M-2 -13L2 -17M${width() - 2} -13L${width() + 2} -17`} />

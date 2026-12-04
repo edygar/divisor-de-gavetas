@@ -1,3 +1,5 @@
+import { writeClipboard } from "@solid-primitives/clipboard";
+
 export function download(filename: string, data: Blob | string, type = "text/plain;charset=utf-8") {
   const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
   const link = document.createElement("a");
@@ -10,9 +12,10 @@ export function download(filename: string, data: Blob | string, type = "text/pla
   setTimeout(() => URL.revokeObjectURL(url), 300_000);
 }
 
+/** Fora de um contexto seguro (ex.: http na rede local) a API do clipboard falha; recorre a execCommand. */
 export async function copy(text: string) {
   try {
-    await navigator.clipboard.writeText(text);
+    await writeClipboard(text);
   } catch {
     const active = document.activeElement;
     const field = document.createElement("textarea");

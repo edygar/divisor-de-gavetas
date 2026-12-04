@@ -1,4 +1,7 @@
 import { createEffect, createMemo, createSignal, For, onSettled, Show } from "solid-js";
+import { createEventListener } from "@solid-primitives/event-listener";
+import { createShortcut } from "@solid-primitives/keyboard";
+import { createMediaQuery } from "@solid-primitives/media";
 import { ExportEditor, LayoutEditor, PrintEditor, type EditNode, type Format, type Progress, type Section } from "./Editor.tsx";
 import { copy, download, downloadPortable } from "./files.ts";
 import { analyze } from "./geometry.ts";
@@ -46,8 +49,7 @@ export default function App() {
   const [recenter, setRecenter] = createSignal(0);
   const [progress, setProgress] = createSignal<Progress>();
   const [toast, setToast] = createSignal<{ message: string; tone: "info" | "success" | "error" }>();
-  const media = matchMedia("(max-width: 900px)");
-  const [compact, setCompact] = createSignal(media.matches);
+  const compact = createMediaQuery("(max-width: 900px)");
   const [sheet, setSheet] = createSignal(false);
   const sheetOpen = () => compact() && sheet();
   const analysis = createMemo(() => analyze(projectDocument()));
@@ -56,7 +58,6 @@ export default function App() {
     try { return { project: planPrint(analysis()), error: undefined }; }
     catch (error) { return { project: undefined, error: error instanceof Error ? error.message : String(error) }; }
   });
-  let noticeTimer: ReturnType<typeof setTimeout>;
   let revealTimer: ReturnType<typeof setTimeout> | undefined;
   let sheetTrigger: HTMLElement | null = null;
   let panel!: HTMLElement;
@@ -65,9 +66,7 @@ export default function App() {
   let busy = false;
 
   function notify(message: string, tone: "info" | "success" | "error" = "info") {
-    clearTimeout(noticeTimer);
     setToast({ message, tone });
-    noticeTimer = setTimeout(() => setToast(undefined), tone === "error" ? 8000 : 3500);
   }
 
   function commit(value: ProjectDocument, draft = false) {
@@ -91,7 +90,7 @@ export default function App() {
     const document = projectDocument();
     commit({ ...document, settings: { ...document.settings, [key]: Number(value) } }, draft);
   }
-  function setManufacturing(key: keyof Manufacturing, value: string | number, draft?: boolean) {
+  function setManufacturing(key: keyof Manufacturing, value: string | number | boolean, draft?: boolean) {
     const document = projectDocument();
     commit({ ...document, manufacturing: { ...document.manufacturing, [key]: value } }, draft);
   }
@@ -171,29 +170,22 @@ export default function App() {
   onSettled(() => {
     syncHash(initial.document);
     if (initial.invalid) notify("O estado do link era inválido. Foi carregado o layout inicial.", "error");
-    const onHash = () => {
-      try {
-        const shared = decodeHash(location.hash);
-        if (!shared) return;
-        load(shared, true);
-        notify("Layout carregado pelo link.", "success");
-      } catch { notify("O estado presente no link é inválido.", "error"); }
-    };
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && sheetOpen()) closeSheet(); };
-    const onMedia = (event: MediaQueryListEvent) => {
-      setCompact(event.matches);
-      if (!event.matches) setSheet(false);
-    };
-    window.addEventListener("hashchange", onHash);
-    window.addEventListener("keydown", onKey);
-    media.addEventListener("change", onMedia);
-    return () => {
-      window.removeEventListener("hashchange", onHash);
-      window.removeEventListener("keydown", onKey);
-      media.removeEventListener("change", onMedia);
-      clearTimeout(noticeTimer);
-      clearTimeout(revealTimer);
-    };
+    return () => clearTimeout(revealTimer);
+  });
+  createEventListener(window, "hashchange", () => {
+    try {
+      const shared = decodeHash(location.hash);
+      if (!shared) return;
+      load(shared, true);
+      notify("Layout carregado pelo link.", "success");
+    } catch { notify("O estado presente no link é inválido.", "error"); }
+  });
+  createShortcut(["Escape"], () => { if (sheetOpen()) closeSheet(); }, { preventDefault: false, ignoreWithinInputs: false });
+  createEffect(compact, isCompact => { if (!isCompact) setSheet(false); });
+  createEffect(toast, current => {
+    if (!current) return;
+    const timer = setTimeout(() => setToast(undefined), current.tone === "error" ? 8000 : 3500);
+    return () => clearTimeout(timer);
   });
   createEffect(sheetOpen, open => {
     document.body.classList.toggle("sheet-open", open);

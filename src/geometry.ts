@@ -1,5 +1,5 @@
-import { wallMode, type LayoutNode, type Manufacturing, type ProjectDocument } from "./model.ts";
-import { WALL } from "./wall.ts";
+import type { LayoutNode, Manufacturing, ProjectDocument } from "./model.ts";
+import { connectorBackReach, profiles } from "./profiles.ts";
 
 export type Axis = "h" | "v";
 export type Point = { x: number; y: number };
@@ -16,12 +16,8 @@ type LogicalPanel = {
 };
 export type Panel = LogicalPanel & {
   sourceId: string; startConnected: boolean; endConnected: boolean;
-  /** A ponta encaixa numa sapata de parede. */
-  startWall: boolean; endWall: boolean;
   fit: ReturnType<typeof bestBedFit>; pieceCount: number; manufacturingJoints: number;
 };
-/** Sapata numa ponta livre encostada à parede; `rotation` aponta da parede para dentro da gaveta. */
-export type WallConnector = Point & { node: Junction; rotation: number; half: number };
 export type Offset = Point & {
   id: string; plateId: string; axis: Axis; length: number;
   a: Connector; b: Connector; externalMaskA: number; externalMaskB: number;
@@ -30,6 +26,11 @@ export type Offset = Point & {
 const tolerance = 0.001;
 export const round = (value: number) => Math.round(value * 1000) / 1000;
 const key = (n: number) => n.toFixed(3);
+
+/** Distância da parede da gaveta ao eixo da moldura exterior: os conectores T e L ficam rentes à parede. */
+export function frameInset(m: Manufacturing) {
+  return m.outerFrame ? round(connectorBackReach * m.panelThickness / profiles.basePanelThickness) : 0;
+}
 
 function layout(document: ProjectDocument) {
   const regions: Region[] = [];
@@ -59,7 +60,17 @@ function layout(document: ProjectDocument) {
     });
     children.forEach((child, index) => visit(child, rectangles[index], node.id));
   }
-  visit(document.layout, { x: 0, y: 0, w: document.settings.width, h: document.settings.depth });
+  const { width, depth } = document.settings;
+  const inset = frameInset(document.manufacturing);
+  const inner = { x: inset, y: inset, w: Math.max(0, width - 2 * inset), h: Math.max(0, depth - 2 * inset) };
+  visit(document.layout, inner);
+  if (inset > 0) {
+    // A moldura são quatro divisórias no contorno interior: cada divisória que chega à parede
+    // passa a terminar num T da moldura, e os cantos ficam com conectores L.
+    const [x0, y0, x1, y1] = [inner.x, inner.y, inner.x + inner.w, inner.y + inner.h].map(round);
+    segments.push({ axis: "h", c: y0, a: x0, b: x1 }, { axis: "h", c: y1, a: x0, b: x1 },
+      { axis: "v", c: x0, a: y0, b: y1 }, { axis: "v", c: x1, a: y0, b: y1 });
+  }
   return { regions, dividers: mergeSegments(segments) };
 }
 
@@ -192,38 +203,11 @@ function bestBedFit(length: number, m: Manufacturing) {
   return best;
 }
 
-const wallDirections: Record<number, { rotation: number; along: "x" | "y" }> = {
-  1: { rotation: 0, along: "y" }, 2: { rotation: 180, along: "y" }, 4: { rotation: 90, along: "x" }, 8: { rotation: 270, along: "x" },
-};
-
-function wallConnectors(junctions: Junction[], document: ProjectDocument): WallConnector[] {
-  if (wallMode(document.manufacturing) === "none") return [];
-  const { width, depth } = document.settings;
-  const onWall = (node: Junction) => {
-    if (node.kind !== "END") return false;
-    const side = { 1: node.x, 2: width - node.x, 4: node.y, 8: depth - node.y }[node.mask];
-    return side !== undefined && Math.abs(side) <= tolerance;
-  };
-  const ends = junctions.filter(onWall);
-  return ends.map(node => {
-    const { rotation, along } = wallDirections[node.mask];
-    const position = node[along], limit = along === "x" ? width : depth;
-    // A base estende-se ao longo da parede até meio caminho da sapata vizinha, ou até ao canto.
-    let room = Math.min(position, limit - position) - 0.5;
-    for (const other of ends) {
-      if (other !== node && other.mask === node.mask) room = Math.min(room, Math.abs(other[along] - position) / 2 - 0.5);
-    }
-    return { x: node.x, y: node.y, node, rotation, half: round(Math.max(WALL.minHalf, Math.min(WALL.maxHalf, room))) };
-  });
-}
-
 export function analyze(document: ProjectDocument) {
   const { regions, dividers } = layout(document);
   const { logicalPanels, junctions, connectors } = topology(dividers);
   const m = document.manufacturing;
   const { offsets, absorbed, standaloneConnectors, connectorIds } = consolidate(logicalPanels, connectors, m.connectorMergeDistance);
-  const walls = wallConnectors(junctions, document);
-  const wallIds = new Set(walls.map(wall => wall.node.id));
   const panels: Panel[] = logicalPanels.filter(panel => !absorbed.has(panel.id)).map((panel, index) => {
     const fit = bestBedFit(panel.length, m);
     const pieceCount = fit.fits ? 1 : Math.ceil(panel.length / Math.max(1, Math.max(m.usableWidth, m.usableDepth) - 10));
@@ -231,13 +215,12 @@ export function analyze(document: ProjectDocument) {
       ...panel, id: `P${index + 1}`, sourceId: panel.id, fit, pieceCount,
       manufacturingJoints: Math.max(0, pieceCount - 1),
       startConnected: connectorIds.has(panel.path[0]), endConnected: connectorIds.has(panel.path.at(-1)!),
-      startWall: wallIds.has(panel.path[0]), endWall: wallIds.has(panel.path.at(-1)!),
     };
   });
   return {
-    document, regions, dividers, junctions, logicalPanels, panels, offsets, standaloneConnectors, wallConnectors: walls,
+    document, regions, dividers, junctions, logicalPanels, panels, offsets, standaloneConnectors,
     cells: regions.filter(region => region.node.type === "cell"),
-    physicalConnectorCount: standaloneConnectors.length + offsets.length + walls.length,
+    physicalConnectorCount: standaloneConnectors.length + offsets.length,
   };
 }
 

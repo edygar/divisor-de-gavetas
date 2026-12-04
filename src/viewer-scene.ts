@@ -3,8 +3,6 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import type { Analysis, Connector } from "./geometry.ts";
 import { connectorRotation, profiles, type ViewMode } from "./scad.ts";
-import { wallMode } from "./model.ts";
-import { WALL, wallBounds, wallInset } from "./wall.ts";
 
 type SceneRequest = { analysis: Analysis; mode: ViewMode };
 
@@ -32,7 +30,7 @@ function extrude(points: number[][], scale: number, height: number, material: TH
 }
 
 function quickModel({ analysis, mode }: SceneRequest) {
-  const { panels, standaloneConnectors, offsets, wallConnectors, document } = analysis;
+  const { panels, standaloneConnectors, offsets, document } = analysis;
   const height = document.settings.height, thickness = document.manufacturing.panelThickness;
   const scale = thickness / profiles.basePanelThickness;
   const root = new THREE.Group();
@@ -55,9 +53,8 @@ function quickModel({ analysis, mode }: SceneRequest) {
     const group = new THREE.Group();
     group.position.set(panel.x1, panel.y1, lift(index));
     group.rotation.z = Math.atan2(panel.y2 - panel.y1, panel.x2 - panel.x1);
-    const inset = (connected: boolean, wall: boolean) => wall ? wallInset(document.manufacturing) : connected ? profiles.socketAxisInset * scale : 0;
-    const start = inset(panel.startConnected, panel.startWall);
-    const end = panel.length - inset(panel.endConnected, panel.endWall);
+    const start = panel.startConnected ? profiles.socketAxisInset * scale : 0;
+    const end = panel.length - (panel.endConnected ? profiles.socketAxisInset * scale : 0);
     const tip = extrude(profiles.plateEnd, scale, height, wallMaterial);
     tip.position.x = start;
     const reverse = extrude(profiles.plateEnd, scale, height, wallMaterial);
@@ -92,28 +89,6 @@ function quickModel({ analysis, mode }: SceneRequest) {
     root.add(group);
   });
   standaloneConnectors.forEach((node, index) => fitting(node, lift(index, true)));
-  wallConnectors.forEach((wall, index) => {
-    const m = document.manufacturing;
-    const { maxX } = wallBounds(m, wall.half);
-    const back = wallInset(m) - WALL.plate, bossHalf = 3.1 * scale + WALL.bossWall;
-    const shape = new THREE.Shape()
-      .moveTo(back, -wall.half).lineTo(back + WALL.plate, -wall.half).lineTo(back + WALL.plate, -bossHalf)
-      .lineTo(maxX, -bossHalf).lineTo(maxX, bossHalf).lineTo(back + WALL.plate, bossHalf)
-      .lineTo(back + WALL.plate, wall.half).lineTo(back, wall.half).closePath();
-    const shapes = [shape];
-    if (wallMode(m) === "spring") {
-      // Lâmina: arco das pontas da base até ao ápice, que ultrapassa a parede em `preload`.
-      const sag = back + WALL.preload, radius = (wall.half ** 2 + sag ** 2) / (2 * sag), cx = radius - WALL.preload;
-      const sweep = Math.asin(Math.min(1, wall.half / radius));
-      shapes.push(new THREE.Shape()
-        .absarc(cx, 0, radius, Math.PI - sweep, Math.PI + sweep, false)
-        .absarc(cx, 0, radius - WALL.leaf, Math.PI + sweep, Math.PI - sweep, true));
-    }
-    const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shapes, { depth: height, bevelEnabled: false }), fittingMaterial);
-    mesh.rotation.z = THREE.MathUtils.degToRad(wall.rotation);
-    mesh.position.set(wall.x, wall.y, lift(index, true));
-    root.add(mesh);
-  });
   offsets.forEach(({ a, b, length }, index) => {
     const z = lift(index, true);
     fitting(a, z);
