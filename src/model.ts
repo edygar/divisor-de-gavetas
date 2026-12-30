@@ -9,6 +9,8 @@ export const printers = {
 
 export const nodeNames = { cell: "Compartimento", h: "Linhas", v: "Colunas" } as const;
 export const structureNames = { solid: "Maciça", hollow: "Oca reforçada", honeycomb: "Honeycomb" } as const;
+export const jointNames = { chevron: "Emenda em chevron", connector: "Conector de emenda" } as const;
+export type PanelJoint = keyof typeof jointNames;
 export type NodeType = keyof typeof nodeNames;
 export type Printer = keyof typeof printers;
 export type Structure = keyof typeof structureNames;
@@ -44,6 +46,10 @@ export type Manufacturing = Extra & {
   lightweightPanels: boolean;
   /** Moldura exterior encostada às paredes da gaveta. Opcional; ausente equivale a desligada. */
   outerFrame?: boolean;
+  /** Folga entre a grelha e cada parede da gaveta, em mm. Opcional; ausente equivale a 0. */
+  wallClearance?: number;
+  /** Como se unem as peças de uma divisória maior que a placa. Opcional; ausente equivale a "chevron". */
+  panelJoint?: PanelJoint;
 };
 
 export type ProjectDocument = Extra & {
@@ -115,6 +121,10 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
   };
   // Só fica no documento quando ligada, para manter intactos os documentos de referência.
   if (raw.outerFrame !== true) delete document.manufacturing.outerFrame;
+  if (raw.panelJoint !== "connector") delete document.manufacturing.panelJoint;
+  const wallClearance = Number(raw.wallClearance);
+  if (Number.isFinite(wallClearance) && wallClearance > 0) document.manufacturing.wallClearance = Math.min(20, Math.round(wallClearance * 1000) / 1000);
+  else delete document.manufacturing.wallClearance;
   return document;
 }
 

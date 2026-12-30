@@ -1,7 +1,7 @@
 import { deepStrictEqual, equal, throws } from "node:assert/strict";
 import { test } from "node:test";
 import reference from "./fixtures/referencia-divisorias-modulares.json" with { type: "json" };
-import { analyze, frameInset } from "../src/geometry.ts";
+import { analyze, boundaryInset, frameInset } from "../src/geometry.ts";
 import { changeType, decodeHash, encodeHash, newCell, normalizeDocument, parseDocument, updateNode } from "../src/model.ts";
 import { planPrint } from "../src/packing.ts";
 import { plateOrigin } from "../src/three-mf.ts";
@@ -82,4 +82,47 @@ test("Moldura exterior opcional fecha a grelha junto às paredes", () => {
   }
   equal(analysis.panels.every(panel => panel.startConnected && panel.endConnected), true);
   planPrint(analysis);
+});
+
+test("Folga à parede afasta a grelha das paredes, com e sem moldura", () => {
+  equal(normalizeDocument().manufacturing.wallClearance, undefined);
+  equal(normalizeDocument({ manufacturing: { wallClearance: -1 } }).manufacturing.wallClearance, undefined);
+  for (const outerFrame of [false, true]) {
+    const document = normalizeDocument({ manufacturing: { outerFrame, wallClearance: 0.5 } });
+    const inset = boundaryInset(document.manufacturing);
+    equal(inset, outerFrame ? 3.1 : 0.5);
+    const { width, depth } = document.settings;
+    const analysis = analyze(document);
+    const xs = analysis.junctions.map(node => node.x), ys = analysis.junctions.map(node => node.y);
+    deepStrictEqual([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], [inset, width - inset, inset, depth - inset]);
+    equal(analysis.junctions.some(node => node.kind === "END"), !outerFrame);
+  }
+});
+
+test("Conector de emenda divide divisórias maiores que a placa em peças com emenda reta", () => {
+  equal(normalizeDocument().manufacturing.panelJoint, undefined);
+  equal(normalizeDocument({ manufacturing: { panelJoint: "outra" } }).manufacturing.panelJoint, undefined);
+  // Gaveta de 600 × 520 com uma linha a meio e duas colunas: divisórias de 600 e 520 mm.
+  const layout = { id: "root", type: "h", children: [{ id: "a", type: "cell" }, { id: "b", type: "v", children: [{ id: "c", type: "cell" }, { id: "d", type: "cell" }] }] };
+  const input = { settings: { width: 600, depth: 520 }, layout };
+  const chevron = analyze(normalizeDocument(input));
+  const document = normalizeDocument({ ...input, manufacturing: { panelJoint: "connector" } });
+  const analysis = analyze(document);
+  const long = chevron.panels.filter(panel => panel.length > document.manufacturing.usableWidth - 4);
+  equal(long.length > 0, true);
+  equal(analysis.splices.length, long.reduce((total, panel) => total + Math.ceil(panel.length / (document.manufacturing.usableWidth - 4)) - 1, 0));
+  for (const source of long) {
+    const pieces = analysis.panels.filter(panel => panel.sourceId === source.sourceId);
+    equal(pieces.length > 1, true);
+    equal(pieces.every(piece => piece.fit.fits && piece.length <= document.manufacturing.usableWidth - 4), true);
+    equal(Math.abs(pieces.reduce((total, piece) => total + piece.length, 0) - source.length) < 0.01, true);
+    // As pontas interiores encaixam numa emenda que fica exatamente no corte.
+    for (const [a, b] of pieces.slice(1).map((piece, k) => [pieces[k], piece])) {
+      equal(a.endConnected && b.startConnected, true);
+      equal(analysis.splices.some(node => node.x === a.x2 && node.y === a.y2 && node.x === b.x1 && node.y === b.y1), true);
+    }
+  }
+  const project = planPrint(analysis);
+  equal(project.panelPieceCount, analysis.panels.length);
+  equal(project.connectorCount, analysis.physicalConnectorCount);
 });

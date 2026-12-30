@@ -198,7 +198,7 @@ export default function Plan(props: {
                 role="button" tabindex="0" aria-label={`${panel.id} · ${measure(panel.length)} mm`}
                 aria-pressed={aria(props.selectedPanel === panel.id)}
                 onClick={() => props.onPanel(panel.id)} onKeyDown={keyboard(() => props.onPanel(panel.id))}>
-                <rect x="-9" y="-5.5" width="18" height="11" rx="2" />
+                <rect x={-Math.max(9, panel.id.length * 2 + 3)} y="-5.5" width={Math.max(18, panel.id.length * 4 + 6)} height="11" rx="2" />
                 <text y=".4">{panel.id}</text>
                 <title>{panel.id} · {measure(panel.length)} mm</title>
               </g>

@@ -1,7 +1,7 @@
 import { createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { frameInset, type Analysis, type Region } from "./geometry.ts";
-import { changeType, newCell, nodeNames, printers, structureNames, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
+import { boundaryInset, type Analysis, type Region } from "./geometry.ts";
+import { changeType, jointNames, newCell, nodeNames, printers, structureNames, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
 import type { PrintProject } from "./packing.ts";
 import { connectorNames, type ConnectorItem } from "./connectors.ts";
 import { aria, Field, Icon, measure } from "./ui.tsx";
@@ -10,7 +10,7 @@ export type Section = "drawer" | "topology" | "panels" | "connectors";
 export type EditNode = (id: string, update: (node: LayoutNode) => LayoutNode | undefined, draft?: boolean) => void;
 export type Format = "project" | "scad" | "json";
 export type Progress = { done: number; total: number };
-type ManufacturingNumber = "bedMargin" | "panelThickness" | "connectorClearance" | "connectorMergeDistance";
+type ManufacturingNumber = "bedMargin" | "panelThickness" | "connectorClearance" | "wallClearance" | "connectorMergeDistance";
 
 const typeIcons = { h: "rows", v: "columns", cell: "cell" } as const;
 const dimensions: [Dimension, string][] = [["width", "Largura (mm)"], ["depth", "Profundidade (mm)"],
@@ -19,6 +19,7 @@ const parameters: [ManufacturingNumber, string, number, number][] = [
   ["bedMargin", "Margem (mm)", 0, 0.1],
   ["panelThickness", "Espessura física (mm)", 0.5, 0.1],
   ["connectorClearance", "Folga de encaixe (mm)", 0, 0.05],
+  ["wallClearance", "Folga à parede (mm)", 0, 0.1],
   ["connectorMergeDistance", "Consolidação T–T (mm)", 0, 0.1],
 ];
 
@@ -134,7 +135,11 @@ function PanelList(props: { analysis: Analysis; selected: string | undefined; se
       }</For>
     </div>
     <Show when={props.analysis.offsets.length}><p class="note">{props.analysis.offsets.length} {props.analysis.offsets.length === 1 ? "conector composto absorve" : "conectores compostos absorvem"} divisórias entre pares T próximos.</p></Show>
-    <p class="note">{joints()} {joints() === 1 ? "junta de fabrico prevista" : "juntas de fabrico previstas"}. O 3MF usa a sua própria segmentação e disposição em placas.</p>
+    <Show when={props.analysis.document.manufacturing.panelJoint === "connector"} fallback={
+      <p class="note">{joints()} {joints() === 1 ? "junta de fabrico prevista" : "juntas de fabrico previstas"}. O 3MF usa a sua própria segmentação e disposição em placas.</p>
+    }>
+      <p class="note">{props.analysis.splices.length} {props.analysis.splices.length === 1 ? "emenda reta une" : "emendas retas unem"} as peças das divisórias maiores que a placa.</p>
+    </Show>
   </div>;
 }
 
@@ -241,7 +246,7 @@ export function PrintEditor(props: {
           </select>
         </Field>
         <For each={parameters}>{([key, label, min, step]) =>
-          <NumberField label={label} value={manufacturing()[key]} min={min} step={step} update={(value, draft) => {
+          <NumberField label={label} value={manufacturing()[key] ?? 0} min={min} step={step} update={(value, draft) => {
             if (value !== "" || !draft) props.update(key, Number(value), draft);
           }} />
         }</For>
@@ -263,8 +268,18 @@ export function PrintEditor(props: {
         </Field>
       </div>
       <p class="note">{manufacturing().outerFrame
-        ? `Quatro divisórias encostadas às paredes fecham a grelha numa caixa. As divisórias que chegam à parede encaixam num T da moldura e os cantos levam conectores L. O interior útil reduz ${measure(frameInset(manufacturing()))} mm de cada lado.`
-        : "As divisórias que chegam à parede terminam numa ponta livre encostada à gaveta."}</p>
+        ? `Quatro divisórias encostadas às paredes fecham a grelha numa caixa. As divisórias que chegam à parede encaixam num T da moldura e os cantos levam conectores L. O eixo da moldura fica a ${measure(boundaryInset(manufacturing()))} mm de cada parede.`
+        : `As divisórias que chegam à parede terminam numa ponta livre${manufacturing().wallClearance ? ` a ${measure(manufacturing().wallClearance!)} mm da parede` : " encostada à gaveta"}.`}</p>
+      <div class="form-grid">
+        <Field label="Divisórias maiores que a placa" full>
+          <select value={manufacturing().panelJoint ?? "chevron"} onChange={event => props.update("panelJoint", event.currentTarget.value)}>
+            <For each={Object.entries(jointNames)}>{([value, label]) => <option value={value}>{label}</option>}</For>
+          </select>
+        </Field>
+      </div>
+      <p class="note">{manufacturing().panelJoint === "connector"
+        ? "A divisória divide-se em peças iguais (P1.1, P1.2…) e cada corte leva uma emenda reta impressa à parte, onde as duas pontas encaixam como num conector."
+        : "As peças encaixam uma na outra por uma emenda em chevron moldada na própria divisória."}</p>
     </section>
   </div>;
 }

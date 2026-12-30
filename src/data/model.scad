@@ -148,7 +148,7 @@ module panel_piece(length, first_connected, last_connected, start, end, index, c
 
 module connector_model(row) {
     translate([row[0], row[1], 0]) rotate([0, 0, row[3]])
-        profile(row[2] == "L" ? l_profile : row[2] == "T" ? t_profile : x_profile);
+        profile(row[2] == "L" ? l_profile : row[2] == "T" ? t_profile : row[2] == "E" ? e_profile : x_profile);
 }
 
 module offset_model(row) {

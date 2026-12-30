@@ -18,6 +18,7 @@ export const connectorNames: Record<ConnectorKind, string> = {
   L: "Canto L",
   T: "Junção T",
   X: "Cruzamento X",
+  E: "Emenda reta",
   offset: "Composto T–T",
 };
 

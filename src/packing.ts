@@ -1,4 +1,4 @@
-import { round, type Analysis, type Rect } from "./geometry.ts";
+import { PRINT_GAP, round, type Analysis, type Rect } from "./geometry.ts";
 
 type Part = { id: string; width: number; height: number; gap: number };
 type PanelPart = Part & {
@@ -12,7 +12,7 @@ type PrintPart = PanelPart | ConnectorPart | OffsetPart;
 export type PlacedPart = PrintPart & { x: number; y: number; placedWidth: number; placedHeight: number; rotated: boolean };
 type Bin = { free: Rect[]; items: PlacedPart[] };
 type Placement = Rect & { rotated: boolean; shortSide: number; area: number; longSide: number };
-export const PRINT_GAP = 4;
+export { PRINT_GAP };
 export const JOINT_LENGTH = 8;
 
 function findSpace(bin: Bin, part: PrintPart) {
@@ -60,7 +60,8 @@ export function planPrint(analysis: Analysis) {
 
   analysis.panels.forEach((panel, panelIndex) => {
     const { length, startConnected, endConnected } = panel;
-    const pieceCount = Math.max(1, Math.ceil(length / maxLength));
+    // Com conector de emenda, a análise já dividiu a divisória em peças que cabem na placa.
+    const pieceCount = m.panelJoint === "connector" ? 1 : Math.max(1, Math.ceil(length / maxLength));
     if (pieceCount > 65_529) throw new Error(`A divisória ${panel.id} excede o número de peças suportado pelo ficheiro 3MF.`);
     for (let pieceIndex = 0; pieceIndex < pieceCount; pieceIndex++) {
       const start = length * pieceIndex / pieceCount;

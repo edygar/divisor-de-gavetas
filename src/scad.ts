@@ -1,11 +1,11 @@
 import { type Analysis, type Connector, type Panel } from "./geometry.ts";
 import { JOINT_LENGTH, type PlacedPart } from "./packing.ts";
-import { profiles } from "./profiles.ts";
+import { profiles, spliceProfile } from "./profiles.ts";
 import template from "./data/model.scad?raw";
 
 export { profiles };
 
-const rotations: Record<number, number> = { 6: 0, 10: 90, 9: 180, 5: 270, 14: 0, 11: 90, 13: 180, 7: 270, 15: 0 };
+const rotations: Record<number, number> = { 3: 0, 12: 90, 6: 0, 10: 90, 9: 180, 5: 270, 14: 0, 11: 90, 13: 180, 7: 270, 15: 0 };
 export const connectorRotation = (mask: number) => rotations[mask] ?? 0;
 export type ViewMode = "assembly" | "exploded";
 
@@ -23,7 +23,7 @@ export function generateScad(analysis: Analysis, mode: ViewMode | "none" = "expl
     panel_height: document.settings.height, panel_thickness: m.panelThickness,
     panel_structure: m.panelStructure, connector_clearance: m.connectorClearance, joint_length: JOINT_LENGTH,
     base_thickness: profiles.basePanelThickness, tip_depth: profiles.tipDepth, socket_inset: profiles.socketAxisInset, connector_arm: 11.3,
-    tip_profile: profiles.plateEnd, l_profile: profiles.L, t_profile: profiles.T, x_profile: profiles.X,
+    tip_profile: profiles.plateEnd, l_profile: profiles.L, t_profile: profiles.T, x_profile: profiles.X, e_profile: spliceProfile,
     panels: panels.map(p => [p.x1, p.y1, p.x2, p.y2, p.length, ...panelEnds(p), p.id]),
     connectors: standaloneConnectors.map(connectorRow),
     offsets: offsets.map(({ a, b }) => [connectorRow(a), connectorRow(b)]),

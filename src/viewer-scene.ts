@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import type { Analysis, Connector } from "./geometry.ts";
 import { connectorRotation, profiles, type ViewMode } from "./scad.ts";
+import { spliceProfile } from "./profiles.ts";
 
 type SceneRequest = { analysis: Analysis; mode: ViewMode };
 
@@ -44,7 +45,7 @@ function quickModel({ analysis, mode }: SceneRequest) {
     return mesh;
   }
   function fitting(node: Connector, heightOffset: number) {
-    const mesh = extrude(profiles[node.kind], scale, height, fittingMaterial);
+    const mesh = extrude(node.kind === "E" ? spliceProfile : profiles[node.kind], scale, height, fittingMaterial);
     mesh.rotation.z = THREE.MathUtils.degToRad(connectorRotation(node.mask));
     mesh.position.set(node.x, node.y, heightOffset);
     root.add(mesh);
