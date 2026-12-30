@@ -1,19 +1,22 @@
 import demo from "./data/demo.json" with { type: "json" };
 
+/**
+ * `bedslinger`: a cama move-se em Y. As divisórias, altas e finas, ficam com o comprimento em Y
+ * para que a aceleração da cama as empurre no sentido rígido e não as faça abanar.
+ */
 export const printers = {
-  "a1-mini": { name: "Bambu Lab A1 mini", width: 180, depth: 180, margin: 4 },
-  a1: { name: "Bambu Lab A1", width: 256, depth: 256, margin: 5 },
-  p1s: { name: "Bambu Lab P1S", width: 256, depth: 256, margin: 5 },
-  x1c: { name: "Bambu Lab X1 Carbon", width: 256, depth: 256, margin: 5 },
+  "kobra-x": { name: "Anycubic Kobra X", width: 260, depth: 260, height: 260, margin: 7, bedslinger: true, slicer: "Anycubic Slicer Next" },
+  "a1-mini": { name: "Bambu Lab A1 mini", width: 180, depth: 180, height: 180, margin: 4, bedslinger: true, slicer: "Bambu Studio" },
+  a1: { name: "Bambu Lab A1", width: 256, depth: 256, height: 256, margin: 5, bedslinger: true, slicer: "Bambu Studio" },
+  p1s: { name: "Bambu Lab P1S", width: 256, depth: 256, height: 256, margin: 5, bedslinger: false, slicer: "Bambu Studio" },
+  x1c: { name: "Bambu Lab X1 Carbon", width: 256, depth: 256, height: 256, margin: 5, bedslinger: false, slicer: "Bambu Studio" },
 } as const;
 
 export const nodeNames = { cell: "Compartimento", h: "Linhas", v: "Colunas" } as const;
-export const structureNames = { solid: "Maciça", hollow: "Oca reforçada", honeycomb: "Honeycomb" } as const;
 export const jointNames = { chevron: "Emenda em chevron", connector: "Conector de emenda" } as const;
 export type PanelJoint = keyof typeof jointNames;
 export type NodeType = keyof typeof nodeNames;
 export type Printer = keyof typeof printers;
-export type Structure = keyof typeof structureNames;
 type Extra = Record<string, unknown>;
 
 export type LayoutNode = Extra & {
@@ -26,7 +29,7 @@ export type LayoutNode = Extra & {
 
 const defaultSettings = { width: 436, depth: 480, height: 50, thickness: 3 };
 /** Valores de fabrico de um projeto novo. */
-export const defaultManufacturing = { printer: "a1", panelThickness: 1.3, connectorClearance: 0.4 } as const;
+export const defaultManufacturing = { printer: "kobra-x", panelThickness: 1.3, connectorClearance: 0.4 } as const;
 export type Dimension = keyof typeof defaultSettings;
 export type Settings = Extra & typeof defaultSettings;
 export type Manufacturing = Extra & {
@@ -42,8 +45,6 @@ export type Manufacturing = Extra & {
   connectorHeight: number;
   connectorMergeDistance: number;
   minimumPanelSegment: number;
-  panelStructure: Structure;
-  lightweightPanels: boolean;
   /** Moldura exterior encostada às paredes da gaveta. Opcional; ausente equivale a desligada. */
   outerFrame?: boolean;
   /** Folga entre a grelha e cada parede da gaveta, em mm. Opcional; ausente equivale a 0. */
@@ -94,8 +95,6 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
   const bedWidth = bounded(raw.bedWidth, preset.width, 1);
   const bedDepth = bounded(raw.bedDepth, preset.depth, 1);
   const bedMargin = bounded(raw.bedMargin, preset.margin, 0);
-  const panelStructure = typeof raw.panelStructure === "string" && Object.hasOwn(structureNames, raw.panelStructure)
-    ? raw.panelStructure as Structure : raw.lightweightPanels === true ? "honeycomb" : "solid";
   const document: ProjectDocument = {
     ...input,
     version: 1,
@@ -115,10 +114,11 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
       connectorHeight: settings.height,
       connectorMergeDistance: bounded(raw.connectorMergeDistance, 18, 0),
       minimumPanelSegment: bounded(raw.minimumPanelSegment, 16, 0),
-      panelStructure,
-      lightweightPanels: panelStructure !== "solid",
     },
   };
+  // As divisórias são sempre maciças; o enchimento fica a cargo da fatiadora.
+  delete document.manufacturing.panelStructure;
+  delete document.manufacturing.lightweightPanels;
   // Só fica no documento quando ligada, para manter intactos os documentos de referência.
   if (raw.outerFrame !== true) delete document.manufacturing.outerFrame;
   if (raw.panelJoint !== "connector") delete document.manufacturing.panelJoint;

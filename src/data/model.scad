@@ -1,64 +1,8 @@
 scale_xy = panel_thickness / base_thickness;
-skin = min(panel_thickness / 2, max(0.4, 0.2 * panel_thickness));
-rib = max(0.8, 0.4 * panel_thickness);
-border = max(1.2, 1.5 * rib);
-core_depth = panel_thickness - 2 * skin;
 profile_lift = max([for (p = tip_profile) abs(p[1])]) * scale_xy;
 
 module wall(length, thickness, height) {
     translate([0, -thickness / 2, 0]) cube([length, thickness, height]);
-}
-
-module hex_ring(radius) {
-    difference() {
-        circle(r = radius, $fn = 6);
-        circle(r = max(0.01, radius - rib), $fn = 6);
-    }
-}
-
-module honeycomb_grid(length) {
-    inside_height = panel_height - 2 * border;
-    count = max(1, round(inside_height / (sqrt(3) * 6)));
-    vertical_step = inside_height / count;
-    radius = vertical_step / sqrt(3);
-    horizontal_step = 1.5 * radius;
-    intersection() {
-        translate([border - 0.04, border - 0.04])
-            square([length - 2 * border + 0.08, inside_height + 0.08]);
-        offset(delta = 0.04) union() {
-            for (column = [-1 : ceil(length / horizontal_step) + 2], row = [-1 : count + 2])
-                translate([border + column * horizontal_step,
-                    border + row * vertical_step + (column % 2 == 0 ? 0 : vertical_step / 2)])
-                    hex_ring(radius);
-        }
-    }
-}
-
-module hollow_ribs(length, depth) {
-    inside_length = length - 2 * border;
-    amount = floor(inside_length / 16);
-    if (amount > 0) for (index = [1 : amount])
-        translate([border + index * inside_length / (amount + 1), -depth / 2, border - 0.04])
-            cube([rib, depth, panel_height - 2 * border + 0.08]);
-}
-
-module wall_body(length) {
-    if (panel_structure == "solid" || core_depth <= 0 ||
-        min(length, panel_height) <= 2 * border + rib) {
-        wall(length, panel_thickness, panel_height);
-    } else {
-        depth = core_depth + 0.08;
-        translate([0, -(panel_thickness - skin) / 2, 0]) wall(length, skin, panel_height);
-        translate([0, (panel_thickness - skin) / 2, 0]) wall(length, skin, panel_height);
-        wall(length, panel_thickness, border);
-        translate([0, 0, panel_height - border]) wall(length, panel_thickness, border);
-        wall(border, panel_thickness, panel_height);
-        translate([length - border, 0, 0]) wall(border, panel_thickness, panel_height);
-        if (panel_structure == "honeycomb")
-            translate([0, depth / 2, 0]) rotate([90, 0, 0])
-                linear_extrude(depth) honeycomb_grid(length);
-        else hollow_ribs(length, depth);
-    }
 }
 
 module profile(points) {
@@ -67,15 +11,22 @@ module profile(points) {
 
 // Folga por lado entre a ponta da divisória e a ranhura do conector.
 fit = min(max(0, connector_clearance), 0.3 * panel_thickness);
+// O pescoço tem de caber em duas linhas de um bico de 0,4 mm: mais fino, a fatiadora mete lá plástico
+// a mais ou uma linha só. Aí a folga cede, até um mínimo de 0,15 mm por lado; a âncora mantém-na inteira.
+neck = max(panel_thickness - 2 * fit, min(0.84, panel_thickness - 2 * min(fit, 0.15)));
 // Comprimento da ponta que fica dentro do braço do conector (inclui margem).
 fit_reach = (connector_arm - socket_inset) * scale_xy + 0.4;
 
-// Ponta encaixada: perfil e pescoço até sair do braço, recuados `fit` em todo o contorno.
+// Ponta encaixada: âncora recuada `fit` em todo o contorno e pescoço até sair do braço.
 module fitted_tip(reach) {
-    linear_extrude(panel_height) offset(delta = -fit) union() {
-        scale([scale_xy, scale_xy]) polygon(tip_profile);
-        translate([tip_depth * scale_xy - 0.08, -panel_thickness / 2])
-            square([reach + fit - tip_depth * scale_xy + 0.08, panel_thickness]);
+    neck_start = 0.75 * tip_depth * scale_xy;
+    linear_extrude(panel_height) union() {
+        offset(delta = -fit) union() {
+            scale([scale_xy, scale_xy]) polygon(tip_profile);
+            translate([tip_depth * scale_xy - 0.08, -panel_thickness / 2])
+                square([reach + fit - tip_depth * scale_xy + 0.08, panel_thickness]);
+        }
+        translate([neck_start, -neck / 2]) square([reach - neck_start, neck]);
     }
 }
 
@@ -90,7 +41,7 @@ module panel_shape(length, connected_start, connected_end) {
     fitted_end = connected_end && fit > 0;
     first = begin + (fitted_start ? reach : tip) - 0.08;
     last = end - (fitted_end ? reach : tip) + 0.08;
-    if (last > first) translate([first, 0, 0]) wall_body(last - first);
+    if (last > first) translate([first, 0, 0]) wall(last - first, panel_thickness, panel_height);
     if (fitted_start) translate([begin, 0, 0]) fitted_tip(reach);
     else translate([begin, 0, 0]) profile(tip_profile);
     if (fitted_end) translate([end, 0, 0]) rotate([0, 0, 180]) fitted_tip(reach);
@@ -99,7 +50,7 @@ module panel_shape(length, connected_start, connected_end) {
 
 module engraving(label, x) {
     size = max(2, min(5, panel_height * 0.12));
-    depth = min(0.30, panel_structure == "solid" ? 0.20 * panel_thickness : 0.55 * skin);
+    depth = min(0.30, 0.20 * panel_thickness);
     multmatrix([[1,0,0,x], [0,0,1,-panel_thickness/2-0.01], [0,1,0,2], [0,0,0,1]])
         linear_extrude(depth + 0.02)
             text(label, size=size, halign="center", valign="bottom", font="Liberation Sans:style=Bold");
@@ -146,20 +97,49 @@ module panel_piece(length, first_connected, last_connected, start, end, index, c
     }
 }
 
+module connector_outline(row) {
+    translate([row[0], row[1]]) rotate(row[3]) scale([scale_xy, scale_xy])
+        polygon(row[2] == "L" ? l_profile : row[2] == "T" ? t_profile : row[2] == "E" ? e_profile : x_profile);
+}
+
 module connector_model(row) {
-    translate([row[0], row[1], 0]) rotate([0, 0, row[3]])
-        profile(row[2] == "L" ? l_profile : row[2] == "T" ? t_profile : row[2] == "E" ? e_profile : x_profile);
+    linear_extrude(panel_height) connector_outline(row);
+}
+
+// Lugar de uma divisória no conector: âncora nominal e ranhura até à boca do braço.
+module seat() {
+    inset = socket_inset * scale_xy;
+    translate([inset, 0]) {
+        scale([scale_xy, scale_xy]) polygon(tip_profile);
+        translate([tip_depth * scale_xy - 0.08, -panel_thickness / 2])
+            square([connector_arm * scale_xy + 1 - inset - tip_depth * scale_xy, panel_thickness]);
+    }
+}
+
+// Bits da máscara: 1 = +x, 2 = -x, 4 = +y, 8 = -y.
+module seats(node, mask) {
+    for (arm = [[1, 0], [2, 180], [4, 90], [8, 270]])
+        if (floor(mask / arm[0]) % 2 == 1) translate([node[0], node[1]]) rotate(arm[1]) seat();
 }
 
 module offset_model(row) {
     a = row[0];
     b = row[1];
-    connector_model(a);
-    connector_model(b);
     dx = b[0] - a[0];
     dy = b[1] - a[1];
-    translate([a[0], a[1], 0]) rotate([0, 0, atan2(dy, dx)])
-        wall(norm([dx, dy]), panel_thickness, panel_height);
+    // Com os dois T próximos, o corpo de um invade as cavidades do outro: reabrem-se os lugares.
+    // A travessa excede a ranhura em 0,05 mm por lado: com arestas coincidentes ficariam fendas.
+    bridge = panel_thickness + 0.1;
+    linear_extrude(panel_height) difference() {
+        union() {
+            connector_outline(a);
+            connector_outline(b);
+            translate([a[0], a[1]]) rotate(atan2(dy, dx)) translate([0, -bridge / 2])
+                square([norm([dx, dy]), bridge]);
+        }
+        seats(a, row[2]);
+        seats(b, row[3]);
+    }
 }
 
 module scene(mode) {

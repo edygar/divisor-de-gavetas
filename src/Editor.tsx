@@ -1,7 +1,7 @@
 import { createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { boundaryInset, type Analysis, type Region } from "./geometry.ts";
-import { changeType, jointNames, newCell, nodeNames, printers, structureNames, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
+import { changeType, jointNames, newCell, nodeNames, printers, type Dimension, type LayoutNode, type Manufacturing, type NodeType, type Printer } from "./model.ts";
 import type { PrintProject } from "./packing.ts";
 import { connectorNames, type ConnectorItem } from "./connectors.ts";
 import { aria, Field, Icon, measure } from "./ui.tsx";
@@ -215,12 +215,6 @@ export function LayoutEditor(props: TreeProps & {
   </div>;
 }
 
-const structureNotes = {
-  solid: "Corpo preenchido em toda a espessura.",
-  hollow: "Duas capas contínuas ligadas por moldura e nervuras internas.",
-  honeycomb: "Duas capas e uma rede hexagonal com células vazias no interior.",
-};
-
 export function PrintEditor(props: {
   analysis: Analysis; project: PrintProject | undefined; preset: (printer: Printer) => void;
   update: (key: keyof Manufacturing, value: string | number | boolean, draft?: boolean) => void;
@@ -252,13 +246,9 @@ export function PrintEditor(props: {
         }</For>
         <Field label="Área útil"><input value={`${measure(manufacturing().usableWidth)} × ${measure(manufacturing().usableDepth)} mm`} readonly /></Field>
         <Field label="Altura dos conectores"><input value={`${measure(manufacturing().connectorHeight)} mm`} readonly /></Field>
-        <Field label="Estrutura da divisória" full>
-          <select value={manufacturing().panelStructure} onChange={event => props.update("panelStructure", event.currentTarget.value)}>
-            <For each={Object.entries(structureNames)}>{([value, label]) => <option value={value}>{label}</option>}</For>
-          </select>
-        </Field>
       </div>
-      <p class="note">{structureNotes[manufacturing().panelStructure]}</p>
+      <p class="note">As divisórias são maciças; o enchimento e as paredes ficam a cargo da fatiadora.{printers[manufacturing().printer].bedslinger
+        ? " Como a cama desta impressora se move em Y, as divisórias são dispostas ao comprido nesse eixo." : ""}</p>
       <div class="form-grid">
         <Field label="Moldura exterior" full>
           <select value={manufacturing().outerFrame ? "on" : "off"} onChange={event => props.update("outerFrame", event.currentTarget.value === "on")}>
@@ -309,7 +299,7 @@ export function ExportEditor(props: {
       </div>
     </>}>
       <Show when={props.project} fallback={<p class="error-box" role="status">{props.error}</p>}>{project => <>
-        <div class="export-intro"><span class="export-symbol"><Icon name="cube" size={24} /></span><div><h3>Projeto para Bambu Studio</h3>
+        <div class="export-intro"><span class="export-symbol"><Icon name="cube" size={24} /></span><div><h3>Projeto para {printers[project().printer].slicer}</h3>
           <p>As peças são segmentadas e posicionadas nas placas de impressão.</p></div></div>
         <div class="metrics project-facts">
           <div><strong>{project().printerName}</strong><span>{measure(project().bedWidth)} × {measure(project().bedDepth)} mm</span></div>

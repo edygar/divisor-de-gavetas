@@ -4,7 +4,7 @@ import reference from "./fixtures/referencia-divisorias-modulares.json" with { t
 import { analyze, boundaryInset, frameInset } from "../src/geometry.ts";
 import { changeType, decodeHash, encodeHash, newCell, normalizeDocument, parseDocument, updateNode } from "../src/model.ts";
 import { planPrint } from "../src/packing.ts";
-import { plateOrigin } from "../src/three-mf.ts";
+import { plateOrigin, printerSettings } from "../src/three-mf.ts";
 
 /** A referência foi calculada com os valores de fabrico antigos (A1 mini, 2 mm, folga 0,2). */
 const referenceDefaults = (input: unknown) => {
@@ -13,13 +13,18 @@ const referenceDefaults = (input: unknown) => {
   return { ...value, manufacturing: { printer: "a1-mini", panelThickness: 2,
     ...(m.clearance === undefined ? { connectorClearance: 0.2 } : {}), ...m } };
 };
-const DEFAULT_HASH = "#state=eyJ2ZXJzaW9uIjoxLCJzZXR0aW5ncyI6eyJ3aWR0aCI6NDM2LCJkZXB0aCI6NDgwLCJoZWlnaHQiOjUwLCJ0aGlja25lc3MiOjN9LCJsYXlvdXQiOnsiaWQiOiJyb290IiwidHlwZSI6ImgiLCJjaGlsZHJlbiI6W3siaWQiOiJsZWZ0LXN0cmlwIiwidHlwZSI6InYiLCJmaXhlZCI6ODAsImNoaWxkcmVuIjpbeyJpZCI6ImxlZnQtdG9wIiwidHlwZSI6ImNlbGwifSx7ImlkIjoibGVmdC1taWRkbGUiLCJ0eXBlIjoiY2VsbCIsImZpeGVkIjoyOTN9LHsiaWQiOiJsZWZ0LWJvdHRvbSIsInR5cGUiOiJjZWxsIiwiZml4ZWQiOjB9XX0seyJpZCI6Im1haW4tYXJlYSIsInR5cGUiOiJ2IiwiY2hpbGRyZW4iOlt7ImlkIjoidG9wLXJvdyIsInR5cGUiOiJoIiwiZml4ZWQiOjYyLCJjaGlsZHJlbiI6W3siaWQiOiJ0b3AtZW1wdHkiLCJ0eXBlIjoiY2VsbCJ9LHsiaWQiOiJ0YWJsZS1rbml2ZXMiLCJ0eXBlIjoiY2VsbCIsImZpeGVkIjoyNDAsImxhYmVsIjoiRmFjYXMgZGUgbWVzYSJ9XX0seyJpZCI6Im1haW4tcm93IiwidHlwZSI6ImgiLCJjaGlsZHJlbiI6W3siaWQiOiJkZXNzZXJ0LWFyZWEiLCJ0eXBlIjoidiIsImZpeGVkIjoyMDAsImNoaWxkcmVuIjpbeyJpZCI6ImRlc3NlcnQtc3RhY2siLCJ0eXBlIjoidiIsImNoaWxkcmVuIjpbeyJpZCI6ImRlc3NlcnQtZm9ya3MiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiR2FyZm9zIHNvYnJlbWVzYSJ9LHsiaWQiOiJkZXNzZXJ0LXNwb29ucyIsInR5cGUiOiJjZWxsIiwibGFiZWwiOiJDb2xoZXJlcyBzb2JyZW1lc2EifSx7ImlkIjoiZGVzc2VydC1rbml2ZXMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiRmFjYXMgc29icmVtZXNhIn0seyJpZCI6ImJ1dHRlci1zcGF0dWxhIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkVzcMOhdHVsYSBkZSBtYW50ZWlnYSJ9XX0seyJpZCI6InNtYWxsLXNwb29ucyIsInR5cGUiOiJoIiwiZml4ZWQiOjE0MCwiY2hpbGRyZW4iOlt7ImlkIjoic21hbGwtZW1wdHkiLCJ0eXBlIjoiY2VsbCJ9LHsiaWQiOiJjb2ZmZWUtc3Bvb25zIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkNvbGhlcmVzIGRlIGNhZsOpIn0seyJpZCI6InRlYS1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgZGUgY2jDoSJ9XX1dfSx7ImlkIjoidGFibGUtYXJlYSIsInR5cGUiOiJ2IiwiZml4ZWQiOjIwMCwiY2hpbGRyZW4iOlt7ImlkIjoidGFibGUtZm9ya3MiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiR2FyZm9zIGRlIG1lc2EifSx7ImlkIjoidGFibGUtc3Bvb25zIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkNvbGhlcmVzIGRlIG1lc2EifSx7ImlkIjoiY2hpbGQta25pdmVzIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkZhY2FzIGluZmFudGlzIn0seyJpZCI6ImNoaWxkLWZvcmtzIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkdhcmZvcyBpbmZhbnRpcyJ9LHsiaWQiOiJjaGlsZC1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgaW5mYW50aXMifSx7ImlkIjoibG9uZy1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgYWxvbmdhZGFzIn1dfV19XX1dfSwibWFudWZhY3R1cmluZyI6eyJwcmludGVyIjoiYTEiLCJwcmludGVyTmFtZSI6IkJhbWJ1IExhYiBBMSIsImJlZFdpZHRoIjoyNTYsImJlZERlcHRoIjoyNTYsImJlZE1hcmdpbiI6NSwidXNhYmxlV2lkdGgiOjI0NiwidXNhYmxlRGVwdGgiOjI0NiwicGFuZWxUaGlja25lc3MiOjEuMywiY29ubmVjdG9yQ2xlYXJhbmNlIjowLjQsImNvbm5lY3RvckhlaWdodCI6NTAsImNvbm5lY3Rvck1lcmdlRGlzdGFuY2UiOjE4LCJtaW5pbXVtUGFuZWxTZWdtZW50IjoxNiwicGFuZWxTdHJ1Y3R1cmUiOiJzb2xpZCIsImxpZ2h0d2VpZ2h0UGFuZWxzIjpmYWxzZX19";
+/** A referência ainda guardava a estrutura da divisória, que deixou de existir: são sempre maciças. */
+const withoutStructure = <T extends { manufacturing: object }>(document: T) => {
+  const { panelStructure, lightweightPanels, ...manufacturing } = document.manufacturing as Record<string, unknown>;
+  return { ...document, manufacturing };
+};
+const DEFAULT_HASH = "#state=eyJ2ZXJzaW9uIjoxLCJzZXR0aW5ncyI6eyJ3aWR0aCI6NDM2LCJkZXB0aCI6NDgwLCJoZWlnaHQiOjUwLCJ0aGlja25lc3MiOjN9LCJsYXlvdXQiOnsiaWQiOiJyb290IiwidHlwZSI6ImgiLCJjaGlsZHJlbiI6W3siaWQiOiJsZWZ0LXN0cmlwIiwidHlwZSI6InYiLCJmaXhlZCI6ODAsImNoaWxkcmVuIjpbeyJpZCI6ImxlZnQtdG9wIiwidHlwZSI6ImNlbGwifSx7ImlkIjoibGVmdC1taWRkbGUiLCJ0eXBlIjoiY2VsbCIsImZpeGVkIjoyOTN9LHsiaWQiOiJsZWZ0LWJvdHRvbSIsInR5cGUiOiJjZWxsIiwiZml4ZWQiOjB9XX0seyJpZCI6Im1haW4tYXJlYSIsInR5cGUiOiJ2IiwiY2hpbGRyZW4iOlt7ImlkIjoidG9wLXJvdyIsInR5cGUiOiJoIiwiZml4ZWQiOjYyLCJjaGlsZHJlbiI6W3siaWQiOiJ0b3AtZW1wdHkiLCJ0eXBlIjoiY2VsbCJ9LHsiaWQiOiJ0YWJsZS1rbml2ZXMiLCJ0eXBlIjoiY2VsbCIsImZpeGVkIjoyNDAsImxhYmVsIjoiRmFjYXMgZGUgbWVzYSJ9XX0seyJpZCI6Im1haW4tcm93IiwidHlwZSI6ImgiLCJjaGlsZHJlbiI6W3siaWQiOiJkZXNzZXJ0LWFyZWEiLCJ0eXBlIjoidiIsImZpeGVkIjoyMDAsImNoaWxkcmVuIjpbeyJpZCI6ImRlc3NlcnQtc3RhY2siLCJ0eXBlIjoidiIsImNoaWxkcmVuIjpbeyJpZCI6ImRlc3NlcnQtZm9ya3MiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiR2FyZm9zIHNvYnJlbWVzYSJ9LHsiaWQiOiJkZXNzZXJ0LXNwb29ucyIsInR5cGUiOiJjZWxsIiwibGFiZWwiOiJDb2xoZXJlcyBzb2JyZW1lc2EifSx7ImlkIjoiZGVzc2VydC1rbml2ZXMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiRmFjYXMgc29icmVtZXNhIn0seyJpZCI6ImJ1dHRlci1zcGF0dWxhIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkVzcMOhdHVsYSBkZSBtYW50ZWlnYSJ9XX0seyJpZCI6InNtYWxsLXNwb29ucyIsInR5cGUiOiJoIiwiZml4ZWQiOjE0MCwiY2hpbGRyZW4iOlt7ImlkIjoic21hbGwtZW1wdHkiLCJ0eXBlIjoiY2VsbCJ9LHsiaWQiOiJjb2ZmZWUtc3Bvb25zIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkNvbGhlcmVzIGRlIGNhZsOpIn0seyJpZCI6InRlYS1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgZGUgY2jDoSJ9XX1dfSx7ImlkIjoidGFibGUtYXJlYSIsInR5cGUiOiJ2IiwiZml4ZWQiOjIwMCwiY2hpbGRyZW4iOlt7ImlkIjoidGFibGUtZm9ya3MiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiR2FyZm9zIGRlIG1lc2EifSx7ImlkIjoidGFibGUtc3Bvb25zIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkNvbGhlcmVzIGRlIG1lc2EifSx7ImlkIjoiY2hpbGQta25pdmVzIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkZhY2FzIGluZmFudGlzIn0seyJpZCI6ImNoaWxkLWZvcmtzIiwidHlwZSI6ImNlbGwiLCJsYWJlbCI6IkdhcmZvcyBpbmZhbnRpcyJ9LHsiaWQiOiJjaGlsZC1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgaW5mYW50aXMifSx7ImlkIjoibG9uZy1zcG9vbnMiLCJ0eXBlIjoiY2VsbCIsImxhYmVsIjoiQ29saGVyZXMgYWxvbmdhZGFzIn1dfV19XX1dfSwibWFudWZhY3R1cmluZyI6eyJwcmludGVyIjoia29icmEteCIsInByaW50ZXJOYW1lIjoiQW55Y3ViaWMgS29icmEgWCIsImJlZFdpZHRoIjoyNjAsImJlZERlcHRoIjoyNjAsImJlZE1hcmdpbiI6NywidXNhYmxlV2lkdGgiOjI0NiwidXNhYmxlRGVwdGgiOjI0NiwicGFuZWxUaGlja25lc3MiOjEuMywiY29ubmVjdG9yQ2xlYXJhbmNlIjowLjQsImNvbm5lY3RvckhlaWdodCI6NTAsImNvbm5lY3Rvck1lcmdlRGlzdGFuY2UiOjE4LCJtaW5pbXVtUGFuZWxTZWdtZW50IjoxNn19";
 
 for (const { id, input, expected } of reference.cases) {
   test(`Geometria e plano de impressão: ${id}`, () => {
     const document = normalizeDocument(referenceDefaults(input));
     const analysis = analyze(document);
-    deepStrictEqual(document, expected.document);
+    deepStrictEqual(document, withoutStructure(expected.document));
     deepStrictEqual(analysis.cells.map(({ node, x, y, w, h }) => ({ id: node.id, x, y, w, h })), expected.cells);
     deepStrictEqual(analysis.dividers, expected.dividers);
     deepStrictEqual(analysis.junctions, expected.junctions);
@@ -29,8 +34,9 @@ for (const { id, input, expected } of reference.cases) {
       ({ id, plateId, x, y, length, externalMaskA, externalMaskB })), expected.offsets);
     equal(analysis.logicalPanels.length, expected.logicalPanelCount);
     equal(analysis.physicalConnectorCount, expected.physicalConnectorCount);
-    if (expected.planningError) throws(() => planPrint(analysis), { message: expected.planningError });
-    else deepStrictEqual(planPrint(analysis), expected.project);
+    if (expected.planningError) throws(() => planPrint(analysis, false), { message: expected.planningError });
+    // A referência rodava as divisórias livremente, sem as alinhar com o movimento da cama.
+    else deepStrictEqual(planPrint(analysis, false), expected.project);
   });
 }
 
@@ -125,4 +131,37 @@ test("Conector de emenda divide divisórias maiores que a placa em peças com em
   const project = planPrint(analysis);
   equal(project.panelPieceCount, analysis.panels.length);
   equal(project.connectorCount, analysis.physicalConnectorCount);
+});
+
+test("Impressoras com cama móvel dispõem as divisórias ao comprido em Y", () => {
+  for (const [printer, aligned] of [["kobra-x", true], ["a1", true], ["a1-mini", true], ["p1s", false]] as const) {
+    const project = planPrint(analyze(normalizeDocument({ manufacturing: { printer } })));
+    const panels = project.plates.flatMap(plate => plate.items).filter(item => item.type === "panel");
+    equal(panels.every(item => item.rotated), aligned);
+    for (const item of project.plates.flatMap(plate => plate.items)) {
+      equal(item.x >= project.margin && item.x + item.placedWidth <= project.bedWidth - project.margin, true);
+      equal(item.y >= project.margin && item.y + item.placedHeight <= project.bedDepth - project.margin, true);
+    }
+  }
+  // Numa cama pouco profunda, o que não cabe em Y continua a ser colocado em X.
+  const shallow = planPrint(analyze(normalizeDocument({ manufacturing: { bedDepth: 120 } })));
+  equal(shallow.plates.flatMap(plate => plate.items).some(item => item.type === "panel" && !item.rotated), true);
+});
+
+test("O 3MF declara todas as definições de processo que altera e mantém o brim na placa", () => {
+  for (const printer of ["kobra-x", "a1-mini", "a1", "p1s", "x1c"] as const) {
+    const project = planPrint(analyze(normalizeDocument({ manufacturing: { printer } })));
+    const settings: Record<string, unknown> = printerSettings(project);
+    const [process, ...others] = settings.different_settings_to_system as string[];
+    const declared = process.split(";");
+    for (const key of ["brim_type", "brim_width", "brim_object_gap", "skirt_loops", "enable_support"]) equal(declared.includes(key), true);
+    for (const key of declared) equal(typeof settings[key], "string");
+    equal(others.length, (settings.filament_settings_id as string[]).length + 1);
+    equal(Number(settings.brim_width) < project.margin + project.gap / 2, true);
+  }
+});
+
+test("Documentos antigos com estrutura oca passam a maciços", () => {
+  const { manufacturing } = normalizeDocument({ manufacturing: { panelStructure: "honeycomb", lightweightPanels: true } });
+  equal("panelStructure" in manufacturing || "lightweightPanels" in manufacturing, false);
 });

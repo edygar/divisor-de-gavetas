@@ -21,12 +21,12 @@ export function generateScad(analysis: Analysis, mode: ViewMode | "none" = "expl
   const variables = {
     render_mode: mode, panel_index: 0, connector_index: 0, offset_index: 0,
     panel_height: document.settings.height, panel_thickness: m.panelThickness,
-    panel_structure: m.panelStructure, connector_clearance: m.connectorClearance, joint_length: JOINT_LENGTH,
+    connector_clearance: m.connectorClearance, joint_length: JOINT_LENGTH,
     base_thickness: profiles.basePanelThickness, tip_depth: profiles.tipDepth, socket_inset: profiles.socketAxisInset, connector_arm: 11.3,
     tip_profile: profiles.plateEnd, l_profile: profiles.L, t_profile: profiles.T, x_profile: profiles.X, e_profile: spliceProfile,
     panels: panels.map(p => [p.x1, p.y1, p.x2, p.y2, p.length, ...panelEnds(p), p.id]),
     connectors: standaloneConnectors.map(connectorRow),
-    offsets: offsets.map(({ a, b }) => [connectorRow(a), connectorRow(b)]),
+    offsets: offsets.map(({ a, b, externalMaskA, externalMaskB }) => [connectorRow(a), connectorRow(b), externalMaskA, externalMaskB]),
   };
   const definitions = Object.entries(variables).map(([name, value]) => `${name} = ${JSON.stringify(value)};`).join("\n");
   return "// Divisórias Modulares · milímetros\n// Modos: assembly, exploded, flat, panel, connector, offset\n" + definitions + "\n\n" + template;

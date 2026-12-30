@@ -1,6 +1,8 @@
+import { printers } from "./model.ts";
 import { PRINT_GAP, round, type Analysis, type Rect } from "./geometry.ts";
 
 type Part = { id: string; width: number; height: number; gap: number };
+type Orientations = readonly boolean[];
 type PanelPart = Part & {
   type: "panel"; panelIndex: number; pieceIndex: number; pieceCount: number; sourceId: string;
   start: number; end: number; minX: number; maxX: number; length: number;
@@ -15,10 +17,10 @@ type Placement = Rect & { rotated: boolean; shortSide: number; area: number; lon
 export { PRINT_GAP };
 export const JOINT_LENGTH = 8;
 
-function findSpace(bin: Bin, part: PrintPart) {
+function findSpace(bin: Bin, part: PrintPart, orientations: Orientations) {
   let best: Placement | undefined;
   for (const rect of bin.free) {
-    for (const rotated of part.width === part.height ? [false] : [false, true]) {
+    for (const rotated of orientations) {
       const w = (rotated ? part.height : part.width) + part.gap;
       const h = (rotated ? part.width : part.height) + part.gap;
       if (w > rect.w + 0.001 || h > rect.h + 0.001) continue;
@@ -48,7 +50,8 @@ function remainingSpace(free: Rect[], used: Rect) {
     rect.x >= other.x && rect.y >= other.y && rect.x + rect.w <= other.x + other.w && rect.y + rect.h <= other.y + other.h));
 }
 
-export function planPrint(analysis: Analysis) {
+/** `alignPanels` põe as divisórias ao comprido em Y; por omissão, só nas impressoras cuja cama se move nesse eixo. */
+export function planPrint(analysis: Analysis, alignPanels: boolean = printers[analysis.document.manufacturing.printer].bedslinger) {
   const m = analysis.document.manufacturing;
   const { usableWidth, usableDepth } = m;
   const margin = m.bedMargin;
@@ -89,16 +92,23 @@ export function planPrint(analysis: Analysis) {
 
   parts.sort((a, b) => Math.max(b.width, b.height) - Math.max(a.width, a.height) ||
     b.width * b.height - a.width * a.height || a.id.localeCompare(b.id));
+  const orientationsOf = (part: PrintPart): Orientations => {
+    if (part.width === part.height) return [false];
+    // Numa cama não quadrada, uma divisória que não cabe em Y fica na orientação possível.
+    if (alignPanels && part.type === "panel" && part.width + part.gap <= usableDepth + 0.001) return [true];
+    return [false, true];
+  };
   const bins: Bin[] = [];
   for (const part of parts) {
+    const orientations = orientationsOf(part);
     let best: { bin: Bin; space: Placement } | undefined;
     for (const bin of bins) {
-      const space = findSpace(bin, part);
+      const space = findSpace(bin, part, orientations);
       if (space && (!best || (space.shortSide - best.space.shortSide || space.area - best.space.area) < 0)) best = { bin, space };
     }
     if (!best) {
       const bin: Bin = { free: [{ x: 0, y: 0, w: usableWidth, h: usableDepth }], items: [] };
-      const space = findSpace(bin, part);
+      const space = findSpace(bin, part, orientations);
       if (!space) throw new Error(`A peça ${part.id} não cabe orientada na área útil de ${round(usableWidth)} × ${round(usableDepth)} mm.`);
       bins.push(bin);
       best = { bin, space };
