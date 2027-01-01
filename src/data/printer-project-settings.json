@@ -37,8 +37,6 @@
       "1"
     ],
     "process": {
-      "enable_support": "0",
-      "brim_object_gap": "0",
       "wall_generator": "arachne",
       "reduce_crossing_wall": "1",
       "initial_layer_speed": "30",
@@ -95,12 +93,7 @@
     "filament_map": [
       "1"
     ],
-    "process": {
-      "enable_support": "1",
-      "support_type": "normal(auto)",
-      "support_on_build_plate_only": "1",
-      "support_threshold_angle": "30"
-    }
+    "process": {}
   },
   "a1": {
     "from": "project",
@@ -145,12 +138,7 @@
     "filament_map": [
       "1"
     ],
-    "process": {
-      "enable_support": "1",
-      "support_type": "normal(auto)",
-      "support_on_build_plate_only": "1",
-      "support_threshold_angle": "30"
-    }
+    "process": {}
   },
   "p1s": {
     "from": "project",
@@ -195,12 +183,7 @@
     "filament_map": [
       "1"
     ],
-    "process": {
-      "enable_support": "1",
-      "support_type": "normal(auto)",
-      "support_on_build_plate_only": "1",
-      "support_threshold_angle": "30"
-    }
+    "process": {}
   },
   "x1c": {
     "from": "project",
@@ -245,11 +228,6 @@
     "filament_map": [
       "1"
     ],
-    "process": {
-      "enable_support": "1",
-      "support_type": "normal(auto)",
-      "support_on_build_plate_only": "1",
-      "support_threshold_angle": "30"
-    }
+    "process": {}
   }
 }

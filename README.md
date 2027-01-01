@@ -4,6 +4,12 @@
 
 O Modular é um editor paramétrico de divisórias para gavetas. Edite a topologia em 2D, inspecione as peças em 3D e exporte o documento em JSON, a geometria em OpenSCAD ou um projeto 3MF com as peças distribuídas pelas placas de impressão.
 
+## Encaixe
+
+As divisórias são placas retangulares lisas, impressas deitadas. Cada extremidade entra 8 mm numa ranhura reta de um conector em L, T ou X. Uma divisória maior que a placa de impressão divide-se em peças unidas por emendas retas. Os conectores imprimem-se de pé, em placas próprias; as emendas imprimem-se de topo.
+
+**Folga por lado** (0,15 mm por defeito) só altera os conectores: para a afinar não é preciso reimprimir as divisórias.
+
 ## Executar
 
 Requer Node.js 22.18 ou posterior.
@@ -21,4 +27,4 @@ O documento é guardado no fragmento do endereço. Para transportar o layout, us
 
 ## Verificar
 
-`npm test` compara a normalização, os identificadores, a geometria e o empacotamento dos 12 casos da versão de referência. `npm run typecheck` verifica os tipos. A aplicação usa SolidJS 2 e o renderer `@solidjs/web` com o [plugin oficial para Vite](https://docs.solidjs.com/getting-started/manual-setup).
+`npm test` compara a normalização, os identificadores e a topologia com os 12 casos da versão de referência e verifica o encaixe e o plano de impressão. `npm run typecheck` verifica os tipos. A aplicação usa SolidJS 2 e o renderer `@solidjs/web` com o [plugin oficial para Vite](https://docs.solidjs.com/getting-started/manual-setup).

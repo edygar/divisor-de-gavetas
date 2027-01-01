@@ -1,5 +1,7 @@
 import type { Analysis, Axis, Connector } from "./geometry.ts";
-import { connectorRotation } from "./scad.ts";
+
+/** Rotação face à orientação base de cada tipo, em graus. */
+const rotations: Record<number, number> = { 12: 90, 10: 90, 9: 180, 5: 270, 11: 90, 13: 180, 7: 270 };
 
 export type ConnectorKind = Connector["kind"] | "offset";
 export type ConnectorItem = {
@@ -26,7 +28,7 @@ export function listConnectors(analysis: Analysis): ConnectorItem[] {
   return [
     ...analysis.standaloneConnectors.map((node, index): ConnectorItem => ({
       code: `${node.kind}${index + 1}`, kind: node.kind, x: node.x, y: node.y,
-      rotation: connectorRotation(node.mask), nodes: [node],
+      rotation: rotations[node.mask] ?? 0, nodes: [node],
     })),
     ...analysis.offsets.map((offset, index): ConnectorItem => ({
       code: `X_OFFSET${index + 1}`, kind: "offset", x: offset.x, y: offset.y, rotation: 0, nodes: [offset.a, offset.b],

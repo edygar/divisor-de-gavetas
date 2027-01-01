@@ -1,26 +1,19 @@
-import { printers } from "./model.ts";
+import { joint, MIN_SEAT_DEPTH, MIN_WEB } from "./joint.ts";
 import { PRINT_GAP, round, type Analysis, type Rect } from "./geometry.ts";
 
 type Part = { id: string; width: number; height: number; gap: number };
-type Orientations = readonly boolean[];
-type PanelPart = Part & {
-  type: "panel"; panelIndex: number; pieceIndex: number; pieceCount: number; sourceId: string;
-  start: number; end: number; minX: number; maxX: number; length: number;
-  startConnected: boolean; endConnected: boolean;
-};
+type PanelPart = Part & { type: "panel"; panelIndex: number };
 type ConnectorPart = Part & { type: "connector"; connectorIndex: number };
-type OffsetPart = Part & { type: "offset"; offsetIndex: number; connectorInset: number; minSourceX: number; minSourceY: number };
+type OffsetPart = Part & { type: "offset"; offsetIndex: number; originX: number; originY: number };
 type PrintPart = PanelPart | ConnectorPart | OffsetPart;
 export type PlacedPart = PrintPart & { x: number; y: number; placedWidth: number; placedHeight: number; rotated: boolean };
 type Bin = { free: Rect[]; items: PlacedPart[] };
 type Placement = Rect & { rotated: boolean; shortSide: number; area: number; longSide: number };
-export { PRINT_GAP };
-export const JOINT_LENGTH = 8;
 
-function findSpace(bin: Bin, part: PrintPart, orientations: Orientations) {
+function findSpace(bin: Bin, part: PrintPart) {
   let best: Placement | undefined;
   for (const rect of bin.free) {
-    for (const rotated of orientations) {
+    for (const rotated of part.width === part.height ? [false] : [false, true]) {
       const w = (rotated ? part.height : part.width) + part.gap;
       const h = (rotated ? part.width : part.height) + part.gap;
       if (w > rect.w + 0.001 || h > rect.h + 0.001) continue;
@@ -50,83 +43,74 @@ function remainingSpace(free: Rect[], used: Rect) {
     rect.x >= other.x && rect.y >= other.y && rect.x + rect.w <= other.x + other.w && rect.y + rect.h <= other.y + other.h));
 }
 
-/** `alignPanels` põe as divisórias ao comprido em Y; por omissão, só nas impressoras cuja cama se move nesse eixo. */
-export function planPrint(analysis: Analysis, alignPanels: boolean = printers[analysis.document.manufacturing.printer].bedslinger) {
-  const m = analysis.document.manufacturing;
-  const { usableWidth, usableDepth } = m;
-  const margin = m.bedMargin;
-  const gap = PRINT_GAP, jointLength = JOINT_LENGTH;
-  const panelFootprintDepth = round(Math.max(m.panelThickness, 3.1 * m.panelThickness));
-  const connectorFootprint = round(22.5 * (m.panelThickness / 2));
-  const maxLength = Math.max(1, Math.max(usableWidth, usableDepth) - gap - 2 * jointLength);
-  const parts: PrintPart[] = [];
-
-  analysis.panels.forEach((panel, panelIndex) => {
-    const { length, startConnected, endConnected } = panel;
-    // Com conector de emenda, a análise já dividiu a divisória em peças que cabem na placa.
-    const pieceCount = m.panelJoint === "connector" ? 1 : Math.max(1, Math.ceil(length / maxLength));
-    if (pieceCount > 65_529) throw new Error(`A divisória ${panel.id} excede o número de peças suportado pelo ficheiro 3MF.`);
-    for (let pieceIndex = 0; pieceIndex < pieceCount; pieceIndex++) {
-      const start = length * pieceIndex / pieceCount;
-      const end = length * (pieceIndex + 1) / pieceCount;
-      const minX = start - (pieceIndex > 0 ? jointLength : 0);
-      const maxX = end + (pieceIndex < pieceCount - 1 ? jointLength : 0);
-      parts.push({
-        type: "panel", panelIndex, pieceIndex, pieceCount,
-        id: pieceCount === 1 ? panel.id : `${panel.id}.${pieceIndex + 1}`, sourceId: panel.id,
-        start: round(start), end: round(end), minX: round(minX), maxX: round(maxX),
-        width: round(maxX - minX), height: panelFootprintDepth, gap, length, startConnected, endConnected,
-      });
-    }
-  });
-  analysis.standaloneConnectors.forEach((node, connectorIndex) => parts.push({
-    type: "connector", connectorIndex, id: `${node.kind}${connectorIndex + 1}`,
-    width: connectorFootprint, height: connectorFootprint, gap,
-  }));
-  analysis.offsets.forEach(({ a, b }, offsetIndex) => parts.push({
-    type: "offset", offsetIndex, id: `X_OFFSET${offsetIndex + 1}`, gap,
-    width: round(Math.abs(a.x - b.x) + connectorFootprint),
-    height: round(Math.abs(a.y - b.y) + connectorFootprint),
-    connectorInset: connectorFootprint / 2, minSourceX: Math.min(a.x, b.x), minSourceY: Math.min(a.y, b.y),
-  }));
-
+function pack(parts: PrintPart[], usableWidth: number, usableDepth: number, margin: number) {
   parts.sort((a, b) => Math.max(b.width, b.height) - Math.max(a.width, a.height) ||
     b.width * b.height - a.width * a.height || a.id.localeCompare(b.id));
-  const orientationsOf = (part: PrintPart): Orientations => {
-    if (part.width === part.height) return [false];
-    // Numa cama não quadrada, uma divisória que não cabe em Y fica na orientação possível.
-    if (alignPanels && part.type === "panel" && part.width + part.gap <= usableDepth + 0.001) return [true];
-    return [false, true];
-  };
   const bins: Bin[] = [];
   for (const part of parts) {
-    const orientations = orientationsOf(part);
     let best: { bin: Bin; space: Placement } | undefined;
     for (const bin of bins) {
-      const space = findSpace(bin, part, orientations);
+      const space = findSpace(bin, part);
       if (space && (!best || (space.shortSide - best.space.shortSide || space.area - best.space.area) < 0)) best = { bin, space };
     }
     if (!best) {
       const bin: Bin = { free: [{ x: 0, y: 0, w: usableWidth, h: usableDepth }], items: [] };
-      const space = findSpace(bin, part, orientations);
-      if (!space) throw new Error(`A peça ${part.id} não cabe orientada na área útil de ${round(usableWidth)} × ${round(usableDepth)} mm.`);
+      const space = findSpace(bin, part);
+      if (!space) throw new Error(`A peça ${part.id} (${round(part.width)} × ${round(part.height)} mm) não cabe na área útil de ${round(usableWidth)} × ${round(usableDepth)} mm.`);
       bins.push(bin);
       best = { bin, space };
     }
     const { bin, space } = best;
     bin.free = remainingSpace(bin.free, space);
     bin.items.push({
-      ...part, x: round(margin + space.x + gap / 2), y: round(margin + space.y + gap / 2),
+      ...part, x: round(margin + space.x + part.gap / 2), y: round(margin + space.y + part.gap / 2),
       placedWidth: space.rotated ? part.height : part.width, placedHeight: space.rotated ? part.width : part.height,
       rotated: space.rotated,
     });
   }
-  const panelPieceCount = parts.filter(part => part.type === "panel").length;
+  return bins;
+}
+
+/** As divisórias vão deitadas; os conectores ficam em placas próprias, porque são muito mais altos. */
+export function planPrint(analysis: Analysis) {
+  const m = analysis.document.manufacturing;
+  const { usableWidth, usableDepth, bedMargin: margin } = m;
+  const height = analysis.document.settings.height;
+  const gap = PRINT_GAP;
+  const { slot, body, arm } = joint(m);
+
+  const panels = analysis.panels.map((panel, panelIndex): PrintPart => {
+    if (panel.seat < MIN_SEAT_DEPTH && (panel.startNode ?? panel.endNode) !== undefined) {
+      throw new Error(`A divisória ${panel.id} (${panel.length} mm) é curta demais para encaixar nos conectores. Afaste as junções vizinhas ou aumente a consolidação T–T.`);
+    }
+    return { type: "panel", panelIndex, id: panel.id, width: panel.bodyLength, height, gap };
+  });
+  const connectors = [
+    ...analysis.standaloneConnectors.map((node, connectorIndex): PrintPart => ({
+      type: "connector", connectorIndex, id: `${node.kind}${connectorIndex + 1}`, gap,
+      // A emenda é estreita: imprime-se de topo, com as ranhuras na vertical.
+      width: node.kind === "E" ? height : round(2 * arm), height: node.kind === "E" ? body : round(2 * arm),
+    })),
+    ...analysis.offsets.map(({ a, b, length, externalMaskA, externalMaskB }, offsetIndex): PrintPart => {
+      const sideways = a.y === b.y ? 12 : 3;
+      if (externalMaskA & externalMaskB & sideways && length < slot + MIN_WEB) {
+        throw new Error(`As divisórias unidas por X_OFFSET${offsetIndex + 1} estão a ${round(length)} mm uma da outra; são precisos pelo menos ${round(slot + MIN_WEB)} mm.`);
+      }
+      return {
+        type: "offset", offsetIndex, id: `X_OFFSET${offsetIndex + 1}`, gap,
+        width: round(Math.abs(a.x - b.x) + 2 * arm), height: round(Math.abs(a.y - b.y) + 2 * arm),
+        originX: round(arm - Math.min(a.x, b.x)), originY: round(arm - Math.min(a.y, b.y)),
+      };
+    }),
+  ];
+  const plates = [["Divisórias", panels], ["Conectores", connectors]] as const;
   return {
     printer: m.printer, printerName: m.printerName, bedWidth: m.bedWidth, bedDepth: m.bedDepth, usableWidth, usableDepth,
-    margin, gap, jointLength, panelFootprintDepth, partCount: parts.length, panelPieceCount,
-    connectorCount: parts.length - panelPieceCount,
-    plates: bins.map(({ items }, index) => ({ index, name: `Placa ${index + 1}`, items })),
+    margin, gap, partCount: panels.length + connectors.length, panelPieceCount: panels.length, connectorCount: connectors.length,
+    plates: plates.flatMap(([name, parts]) => {
+      const bins = pack([...parts], usableWidth, usableDepth, margin);
+      return bins.map(({ items }, index) => ({ name: bins.length > 1 ? `${name} ${index + 1}` : name, items }));
+    }).map((plate, index) => ({ index, ...plate })),
   };
 }
 

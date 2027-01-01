@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import type { Analysis, Connector } from "./geometry.ts";
-import { connectorRotation, profiles, type ViewMode } from "./scad.ts";
-import { spliceProfile } from "./profiles.ts";
+import { directions, joint } from "./joint.ts";
+import type { ViewMode } from "./scad.ts";
 
 type SceneRequest = { analysis: Analysis; mode: ViewMode };
 
@@ -24,48 +24,49 @@ function palette() {
   };
 }
 
-function extrude(points: number[][], scale: number, height: number, material: THREE.Material) {
-  const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x * scale, y * scale)));
-  const geometry = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
-  return new THREE.Mesh(geometry, material);
-}
-
 function quickModel({ analysis, mode }: SceneRequest) {
   const { panels, standaloneConnectors, offsets, document } = analysis;
   const height = document.settings.height, thickness = document.manufacturing.panelThickness;
-  const scale = thickness / profiles.basePanelThickness;
+  const { slot, body, inset, wall } = joint(document.manufacturing);
   const root = new THREE.Group();
   const colors = palette();
   const wallMaterial = new THREE.MeshStandardMaterial({ color: colors.wall, roughness: 0.8 });
   const fittingMaterial = new THREE.MeshStandardMaterial({ color: colors.fitting, roughness: 0.7 });
   const lift = (index: number, connector = false) => mode === "assembly" ? 0 : (index % 3 + Number(connector)) * 22;
-  function box(length: number, material: THREE.Material) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(length, thickness, height), material);
+  function box(length: number, width: number, material: THREE.Material) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(length, width, height), material);
     mesh.position.set(length / 2, 0, height / 2);
     return mesh;
   }
   function fitting(node: Connector, heightOffset: number) {
-    const mesh = extrude(node.kind === "E" ? spliceProfile : profiles[node.kind], scale, height, fittingMaterial);
-    mesh.rotation.z = THREE.MathUtils.degToRad(connectorRotation(node.mask));
-    mesh.position.set(node.x, node.y, heightOffset);
-    root.add(mesh);
+    const group = new THREE.Group();
+    group.position.set(node.x, node.y, heightOffset);
+    const hub = box(body, body, fittingMaterial);
+    hub.position.x = 0;
+    group.add(hub);
+    directions.forEach(([, angle], index) => {
+      const depth = node.seats?.[index] ?? 0;
+      if (!depth) return;
+      const arm = new THREE.Group();
+      arm.rotation.z = THREE.MathUtils.degToRad(angle);
+      for (const side of [1, -1]) {
+        const cheek = box(depth, wall, fittingMaterial);
+        cheek.position.x += inset;
+        cheek.position.y = side * (slot + wall) / 2;
+        arm.add(cheek);
+      }
+      group.add(arm);
+    });
+    root.add(group);
   }
   panels.forEach((panel, index) => {
     const group = new THREE.Group();
     group.position.set(panel.x1, panel.y1, lift(index));
     group.rotation.z = Math.atan2(panel.y2 - panel.y1, panel.x2 - panel.x1);
-    const start = panel.startConnected ? profiles.socketAxisInset * scale : 0;
-    const end = panel.length - (panel.endConnected ? profiles.socketAxisInset * scale : 0);
-    const tip = extrude(profiles.plateEnd, scale, height, wallMaterial);
-    tip.position.x = start;
-    const reverse = extrude(profiles.plateEnd, scale, height, wallMaterial);
-    reverse.position.x = end;
-    reverse.rotation.z = Math.PI;
-    group.add(tip, reverse);
-    if (end > start) {
-      const body = box(end - start, wallMaterial);
-      body.position.x += start;
-      group.add(body);
+    if (panel.bodyLength > 0) {
+      const plate = box(panel.bodyLength, thickness, wallMaterial);
+      plate.position.x += panel.bodyStart;
+      group.add(plate);
     }
     if (panel.length > 10) {
       const canvas = window.document.createElement("canvas");
@@ -97,7 +98,7 @@ function quickModel({ analysis, mode }: SceneRequest) {
     const bridge = new THREE.Group();
     bridge.position.set(a.x, a.y, z);
     bridge.rotation.z = Math.atan2(b.y - a.y, b.x - a.x);
-    bridge.add(box(length, fittingMaterial));
+    bridge.add(box(length, body, fittingMaterial));
     root.add(bridge);
   });
   return root;

@@ -1,5 +1,5 @@
 import type { LayoutNode, Manufacturing, ProjectDocument } from "./model.ts";
-import { connectorBackReach, profiles } from "./profiles.ts";
+import { joint } from "./joint.ts";
 
 export type Axis = "h" | "v";
 export type Point = { x: number; y: number };
@@ -9,15 +9,22 @@ export type Divider = { axis: Axis; c: number; a: number; b: number; id: string 
 /** "E" é a emenda reta que une duas peças de uma divisória maior que a placa. */
 type JunctionKind = "END" | "I" | "L" | "T" | "X" | "E" | "NONE";
 export type Junction = Point & { id: string; mask: number; kind: JunctionKind };
-export type Connector = Junction & { kind: "L" | "T" | "X" | "E" };
+/** `seats`: profundidade da ranhura em cada direção da máscara (+x, -x, +y, -y), em mm. */
+export type Connector = Junction & { kind: "L" | "T" | "X" | "E"; seats?: Seats };
+export type Seats = [number, number, number, number];
 type GraphNode = Junction & { edges: Edge[] };
 type Edge = { a: GraphNode; b: GraphNode };
 type LogicalPanel = {
   id: string; axis: Axis; x1: number; y1: number; x2: number; y2: number; length: number; path: string[];
 };
 export type Panel = LogicalPanel & {
-  sourceId: string; startConnected: boolean; endConnected: boolean;
-  fit: ReturnType<typeof bestBedFit>; pieceCount: number; manufacturingJoints: number;
+  sourceId: string;
+  /** Conectores onde a divisória encaixa; ausentes nas pontas livres, encostadas à parede. */
+  startNode?: string; endNode?: string;
+  /** Profundidade das ranhuras onde encaixa, em mm. */
+  seat: number;
+  /** Placa a imprimir: começa a `bodyStart` da origem da divisória e mede `bodyLength`. */
+  bodyStart: number; bodyLength: number;
 };
 export type Offset = Point & {
   id: string; plateId: string; axis: Axis; length: number;
@@ -30,9 +37,9 @@ export const PRINT_GAP = 4;
 export const round = (value: number) => Math.round(value * 1000) / 1000;
 const key = (n: number) => n.toFixed(3);
 
-/** Distância da parede da gaveta ao eixo da moldura exterior: os conectores T e L ficam rentes à parede. */
+/** Distância da parede da gaveta ao eixo da moldura exterior: os conectores ficam rentes à parede. */
 export function frameInset(m: Manufacturing) {
-  return m.outerFrame ? round(connectorBackReach * m.panelThickness / profiles.basePanelThickness) : 0;
+  return m.outerFrame ? joint(m).inset : 0;
 }
 
 /** Distância de cada parede da gaveta ao contorno da grelha: folga à parede mais a moldura, se houver. */
@@ -196,59 +203,56 @@ function consolidate(panels: LogicalPanel[], connectors: Connector[], limit: num
   return { offsets, absorbed, standaloneConnectors: connectors.filter(node => !used.has(node.id)), connectorIds: byId };
 }
 
-function bestBedFit(length: number, m: Manufacturing) {
-  const breadth = Math.max(3.1 * m.panelThickness, 6.18);
-  let best = { fits: false, angle: 0, width: 0, depth: 0, overflow: Infinity };
-  for (let step = 0; step <= 900; step++) {
-    const angle = step / 10;
-    const radians = angle * Math.PI / 180;
-    const width = Math.abs(length * Math.cos(radians)) + Math.abs(breadth * Math.sin(radians));
-    const depth = Math.abs(length * Math.sin(radians)) + Math.abs(breadth * Math.cos(radians));
-    const overflow = Math.max(0, width - m.usableWidth) + Math.max(0, depth - m.usableDepth);
-    if (overflow < best.overflow) best = { fits: overflow <= tolerance, angle, width: round(width), depth: round(depth), overflow };
-    if (best.fits) break;
-  }
-  return best;
-}
+/** Limite de peças por divisória; acima dele não se divide e o plano de impressão acusa a falta de espaço. */
+const MAX_PIECES = 200;
 
 export function analyze(document: ProjectDocument) {
   const { regions, dividers } = layout(document);
   const { logicalPanels, junctions, connectors } = topology(dividers);
   const m = document.manufacturing;
+  const { inset, depth, endGap } = joint(m);
   const { offsets, absorbed, standaloneConnectors, connectorIds } = consolidate(logicalPanels, connectors, m.connectorMergeDistance);
-  // Com conector de emenda, uma divisória maior que a placa divide-se em peças iguais que
-  // cabem a direito na área útil; cada corte leva uma emenda reta e as pontas encaixam nela.
-  const spliceLimit = Math.max(1, Math.max(m.usableWidth, m.usableDepth) - PRINT_GAP);
+  // Uma divisória maior que a placa divide-se em peças iguais; cada corte leva uma emenda reta.
+  const limit = Math.max(1, Math.max(m.usableWidth, m.usableDepth) - PRINT_GAP);
   const splices: Connector[] = [];
-  const panels: Panel[] = logicalPanels.filter(panel => !absorbed.has(panel.id)).flatMap((panel, index) => {
-    const id = `P${index + 1}`;
-    const startConnected = connectorIds.has(panel.path[0]), endConnected = connectorIds.has(panel.path.at(-1)!);
-    const splits = m.panelJoint === "connector" ? Math.ceil(panel.length / spliceLimit - tolerance) : 1;
-    if (splits <= 1) {
-      const fit = bestBedFit(panel.length, m);
-      const pieceCount = fit.fits ? 1 : Math.ceil(panel.length / Math.max(1, Math.max(m.usableWidth, m.usableDepth) - 10));
-      return [{
-        ...panel, id, sourceId: panel.id, fit, pieceCount,
-        manufacturingJoints: Math.max(0, pieceCount - 1), startConnected, endConnected,
-      }];
-    }
-    const at = (k: number) => ({ x: round(panel.x1 + (panel.x2 - panel.x1) * k / splits), y: round(panel.y1 + (panel.y2 - panel.y1) * k / splits) });
-    for (let k = 1; k < splits; k++) {
-      splices.push({ id: `e${splices.length + 1}`, ...at(k), mask: panel.axis === "h" ? 3 : 12, kind: "E" });
-    }
-    return Array.from({ length: splits }, (_, k): Panel => {
+  const pieces = logicalPanels.filter(panel => !absorbed.has(panel.id)).flatMap((panel, index) => {
+    const needed = Math.ceil(panel.length / limit - tolerance);
+    const count = needed > MAX_PIECES ? 1 : Math.max(1, needed);
+    const at = (k: number) => ({ x: round(panel.x1 + (panel.x2 - panel.x1) * k / count), y: round(panel.y1 + (panel.y2 - panel.y1) * k / count) });
+    const nodes = [panel.path[0], panel.path.at(-1)!].map(id => connectorIds.has(id) ? id : undefined);
+    const cuts = Array.from({ length: count - 1 }, (_, k): Connector =>
+      ({ id: `e${splices.length + k + 1}`, ...at(k + 1), mask: panel.axis === "h" ? 3 : 12, kind: "E" }));
+    splices.push(...cuts);
+    return Array.from({ length: count }, (_, k) => {
       const { x: x1, y: y1 } = at(k), { x: x2, y: y2 } = at(k + 1);
-      const length = round(Math.hypot(x2 - x1, y2 - y1));
       return {
-        ...panel, id: `${id}.${k + 1}`, sourceId: panel.id, x1, y1, x2, y2, length,
-        fit: bestBedFit(length, m), pieceCount: 1, manufacturingJoints: 0,
-        startConnected: k > 0 || startConnected, endConnected: k < splits - 1 || endConnected,
+        ...panel, id: count > 1 ? `P${index + 1}.${k + 1}` : `P${index + 1}`, sourceId: panel.id, x1, y1, x2, y2,
+        length: count > 1 ? round(Math.hypot(x2 - x1, y2 - y1)) : panel.length,
+        startNode: k > 0 ? cuts[k - 1].id : nodes[0], endNode: k < count - 1 ? cuts[k].id : nodes[1],
       };
     });
   });
-  const connectorsToPrint = [...standaloneConnectors, ...splices];
+
+  const seats = new Map<string, Seats>();
+  const panels = pieces.map((panel): Panel => {
+    const connected = Number(panel.startNode !== undefined) + Number(panel.endNode !== undefined);
+    // Entre conectores próximos os braços encurtam, para não se tocarem a meio da divisória.
+    const seat = connected ? round(Math.max(0, Math.min(depth, (panel.length - connected * inset - endGap) / connected))) : 0;
+    const forward = panel.axis === "h" ? (panel.x2 > panel.x1 ? 0 : 1) : panel.y2 > panel.y1 ? 2 : 3;
+    for (const [node, direction] of [[panel.startNode, forward], [panel.endNode, forward ^ 1]] as const) {
+      if (node === undefined) continue;
+      if (!seats.has(node)) seats.set(node, [0, 0, 0, 0]);
+      seats.get(node)![direction] = seat;
+    }
+    const bodyStart = panel.startNode === undefined ? 0 : round(inset + endGap);
+    const bodyEnd = panel.length - (panel.endNode === undefined ? 0 : inset + endGap);
+    return { ...panel, seat, bodyStart, bodyLength: round(Math.max(0, bodyEnd - bodyStart)) };
+  });
+  const seated = <T extends Connector>(node: T): T => ({ ...node, seats: seats.get(node.id) ?? [0, 0, 0, 0] });
+  const connectorsToPrint = [...standaloneConnectors, ...splices].map(seated);
   return {
-    document, regions, dividers, junctions: [...junctions, ...splices], logicalPanels, panels, offsets,
+    document, regions, dividers, junctions: [...junctions, ...splices], logicalPanels, panels,
+    offsets: offsets.map(offset => ({ ...offset, a: seated(offset.a), b: seated(offset.b) })),
     standaloneConnectors: connectorsToPrint, splices,
     cells: regions.filter(region => region.node.type === "cell"),
     physicalConnectorCount: connectorsToPrint.length + offsets.length,

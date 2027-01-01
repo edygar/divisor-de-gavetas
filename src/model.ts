@@ -1,20 +1,14 @@
 import demo from "./data/demo.json" with { type: "json" };
 
-/**
- * `bedslinger`: a cama move-se em Y. As divisórias, altas e finas, ficam com o comprimento em Y
- * para que a aceleração da cama as empurre no sentido rígido e não as faça abanar.
- */
 export const printers = {
-  "kobra-x": { name: "Anycubic Kobra X", width: 260, depth: 260, height: 260, margin: 7, bedslinger: true, slicer: "Anycubic Slicer Next" },
-  "a1-mini": { name: "Bambu Lab A1 mini", width: 180, depth: 180, height: 180, margin: 4, bedslinger: true, slicer: "Bambu Studio" },
-  a1: { name: "Bambu Lab A1", width: 256, depth: 256, height: 256, margin: 5, bedslinger: true, slicer: "Bambu Studio" },
-  p1s: { name: "Bambu Lab P1S", width: 256, depth: 256, height: 256, margin: 5, bedslinger: false, slicer: "Bambu Studio" },
-  x1c: { name: "Bambu Lab X1 Carbon", width: 256, depth: 256, height: 256, margin: 5, bedslinger: false, slicer: "Bambu Studio" },
+  "kobra-x": { name: "Anycubic Kobra X", width: 260, depth: 260, height: 260, margin: 7, slicer: "Anycubic Slicer Next" },
+  "a1-mini": { name: "Bambu Lab A1 mini", width: 180, depth: 180, height: 180, margin: 4, slicer: "Bambu Studio" },
+  a1: { name: "Bambu Lab A1", width: 256, depth: 256, height: 256, margin: 5, slicer: "Bambu Studio" },
+  p1s: { name: "Bambu Lab P1S", width: 256, depth: 256, height: 256, margin: 5, slicer: "Bambu Studio" },
+  x1c: { name: "Bambu Lab X1 Carbon", width: 256, depth: 256, height: 256, margin: 5, slicer: "Bambu Studio" },
 } as const;
 
 export const nodeNames = { cell: "Compartimento", h: "Linhas", v: "Colunas" } as const;
-export const jointNames = { chevron: "Emenda em chevron", connector: "Conector de emenda" } as const;
-export type PanelJoint = keyof typeof jointNames;
 export type NodeType = keyof typeof nodeNames;
 export type Printer = keyof typeof printers;
 type Extra = Record<string, unknown>;
@@ -28,8 +22,12 @@ export type LayoutNode = Extra & {
 };
 
 const defaultSettings = { width: 436, depth: 480, height: 50, thickness: 3 };
+/** Altura de camada usada no 3MF, em mm. */
+export const LAYER_HEIGHT = 0.2;
 /** Valores de fabrico de um projeto novo. */
-export const defaultManufacturing = { printer: "kobra-x", panelThickness: 1.3, connectorClearance: 0.4 } as const;
+export const defaultManufacturing = { printer: "kobra-x", panelThickness: 1.4, slotClearance: 0.15 } as const;
+/** As divisórias imprimem-se deitadas: a espessura é sempre um número inteiro de camadas. */
+const wholeLayers = (thickness: number) => Math.round(Math.round(thickness / LAYER_HEIGHT + 1e-6) * LAYER_HEIGHT * 1000) / 1000;
 export type Dimension = keyof typeof defaultSettings;
 export type Settings = Extra & typeof defaultSettings;
 export type Manufacturing = Extra & {
@@ -41,7 +39,8 @@ export type Manufacturing = Extra & {
   usableWidth: number;
   usableDepth: number;
   panelThickness: number;
-  connectorClearance: number;
+  /** Folga de cada lado da divisória dentro da ranhura do conector, em mm. */
+  slotClearance: number;
   connectorHeight: number;
   connectorMergeDistance: number;
   minimumPanelSegment: number;
@@ -49,8 +48,6 @@ export type Manufacturing = Extra & {
   outerFrame?: boolean;
   /** Folga entre a grelha e cada parede da gaveta, em mm. Opcional; ausente equivale a 0. */
   wallClearance?: number;
-  /** Como se unem as peças de uma divisória maior que a placa. Opcional; ausente equivale a "chevron". */
-  panelJoint?: PanelJoint;
 };
 
 export type ProjectDocument = Extra & {
@@ -109,8 +106,8 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
       bedMargin,
       usableWidth: Math.max(1, bedWidth - 2 * bedMargin),
       usableDepth: Math.max(1, bedDepth - 2 * bedMargin),
-      panelThickness: bounded(raw.panelThickness, defaultManufacturing.panelThickness, 0.5),
-      connectorClearance: bounded(raw.connectorClearance ?? raw.clearance, defaultManufacturing.connectorClearance, 0),
+      panelThickness: wholeLayers(bounded(raw.panelThickness, defaultManufacturing.panelThickness, 0.8)),
+      slotClearance: bounded(raw.slotClearance, defaultManufacturing.slotClearance, 0),
       connectorHeight: settings.height,
       connectorMergeDistance: bounded(raw.connectorMergeDistance, 18, 0),
       minimumPanelSegment: bounded(raw.minimumPanelSegment, 16, 0),
@@ -119,9 +116,12 @@ export function normalizeDocument(value: unknown = {}): ProjectDocument {
   // As divisórias são sempre maciças; o enchimento fica a cargo da fatiadora.
   delete document.manufacturing.panelStructure;
   delete document.manufacturing.lightweightPanels;
+  // Folga e emenda do encaixe em âncora antigo: não se aplicam à ranhura reta.
+  delete document.manufacturing.clearance;
+  delete document.manufacturing.connectorClearance;
+  delete document.manufacturing.panelJoint;
   // Só fica no documento quando ligada, para manter intactos os documentos de referência.
   if (raw.outerFrame !== true) delete document.manufacturing.outerFrame;
-  if (raw.panelJoint !== "connector") delete document.manufacturing.panelJoint;
   const wallClearance = Number(raw.wallClearance);
   if (Number.isFinite(wallClearance) && wallClearance > 0) document.manufacturing.wallClearance = Math.min(20, Math.round(wallClearance * 1000) / 1000);
   else delete document.manufacturing.wallClearance;

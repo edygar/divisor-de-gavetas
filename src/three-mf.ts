@@ -1,6 +1,6 @@
 import { strToU8, strFromU8, zipSync } from "fflate";
 import profiles from "./data/printer-project-settings.json" with { type: "json" };
-import { printers } from "./model.ts";
+import { LAYER_HEIGHT, printers } from "./model.ts";
 import type { PlacedPart, PrintProject } from "./packing.ts";
 
 type Triple = [number, number, number];
@@ -178,11 +178,10 @@ export function printerSettings(project: PrintProject) {
   const { printer, bedWidth: w, bedDepth: d } = project;
   const { process, ...profile } = profiles[printer];
   const overrides: Record<string, string> = {
-    // Skirt and brim must stay on the bed: parts sit margin + gap/2 from its edge.
+    // Flat panels need no brim, and on the connectors it would fill the slots.
     skirt_loops: "0",
-    brim_type: "outer_only",
-    brim_width: String(Math.max(0, Math.min(8, Math.floor(project.margin + project.gap / 2 - 1)))),
-    brim_object_gap: "0.1",
+    brim_type: "no_brim",
+    enable_support: "0",
     ...process,
   };
   return {
@@ -194,7 +193,7 @@ export function printerSettings(project: PrintProject) {
     version: bambuProjectVersion,
     printer_technology: "FFF",
     printer_variant: "0.4",
-    layer_height: "0.2",
+    layer_height: String(LAYER_HEIGHT),
     printable_height: String(printers[printer].height),
     printable_area: ["0x0", `${w}x0`, `${w}x${d}`, `0x${d}`],
   };
